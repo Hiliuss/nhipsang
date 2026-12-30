@@ -64,7 +64,7 @@ async function world(){
  return rows
 }
 await Promise.all([job('indices',indices),job('stocks',stocks),job('coins',coins),job('world',world),
-job('gold',async()=>{const a=await get('https://edge-api.pnj.io/ecom-frontend/v1/get-gold-price?zone=11'),s=a.data.find(x=>x.masp==='SJC');return s?.giamua>0&&s.giaban>0?[{buy:s.giamua/100,sell:s.giaban/100,time:a.updateDate}]:[]}),
+job('gold',async()=>{const a=await get('https://edge-api.pnj.io/ecom-frontend/v1/get-gold-price'),s=a.data.find(x=>x.masp==='SJC');return s?.giamua>0&&s.giaban>0?[{buy:s.giamua/100,sell:s.giaban/100,area:a.chinhanh,time:a.updateDate}]:[]}),
 job('fx',async()=>{const a=await get('https://www.vietcombank.com.vn/api/exchangerates?date='+date),x=a.Data.find(x=>x.currencyCode==='USD');return +x?.transfer>0&&+x.sell>0?[{buy:+x.transfer,sell:+x.sell,time:a.UpdatedDate}]:[]}),
 job('events',async()=>{const a=await get('https://nfs.faireconomy.media/ff_calendar_thisweek.json');return a.filter(x=>x.country==='USD'||(['JPY','CNY','EUR'].includes(x.country)&&x.impact==='High')).filter(x=>new Date(x.date)>now).slice(0,8)})])
 if(!['indices','stocks','coins','world'].some(k=>out[k]?.at===out.at))throw Error('No fresh prices')

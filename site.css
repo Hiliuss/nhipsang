@@ -76,3 +76,4 @@ dialog[open],details[open]>p,.weather[open] div,.title,.hero,.copy>*,.panel,.tas
 .study .widgets{width:100%;margin-top:0}
 @media(max-width:620px){.intro h1 span{display:block}.intro h1{letter-spacing:-.045em}.copy p{max-width:265px}.hero .skyline{mask-image:none}}
 @media(max-width:355px){.shell .actions{gap:1px}.shell .brand{font-size:16px}.shell .round{width:28px}}
+#google{overflow:hidden;color-scheme:light}

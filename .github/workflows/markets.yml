@@ -4,7 +4,7 @@ on:
     - cron: '53 23,8 * * *'
   workflow_dispatch:
   push:
-    paths: ['scripts/markets.mjs']
+    paths: ['scripts/markets.mjs','scripts/insights.mjs']
 permissions:
   contents: write
 concurrency: daily-markets
@@ -17,7 +17,8 @@ jobs:
       - run: |
           if [ -f scripts/markets.mjs ]; then
             node scripts/markets.mjs
-            git add market.json
+            node scripts/insights.mjs
+            git add market.json insights.json
             git config user.name "Nhịp Sáng"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git diff --cached --quiet || (git commit -m "Refresh market data" && git push)

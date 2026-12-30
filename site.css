@@ -257,3 +257,114 @@ dialog::backdrop{background:#122f394c;backdrop-filter:blur(7px);animation:fade .
 @media(max-width:900px){.shell .desk .widgets{margin:0}}
 @media(min-width:901px){.shell .event:not(:last-of-type):after{left:58px}}
 
+
+/* Illustrated edition */
+.shell:not(.dark),#welcome{--bg:#faf8f3;--line:#eae6dc;--ink:#253333;--sub:#626b6a;--blue:#126a62;--soft:#edf5ee}
+.shell .wrap{width:min(1390px,94%)}
+.shell .cockpit{display:block;margin:18px 0}
+.shell .cockpit .hero{min-height:clamp(270px,24vw,365px);padding:26px 4%;background:#ffe9c6;box-shadow:0 6px 19px #97563412}
+.shell .cockpit .scene,#welcome .intro .scene{position:absolute;inset:0;height:100%;width:100%;opacity:1;overflow:hidden}
+.shell .cockpit .scene:after,#welcome .intro .scene:after{background:linear-gradient(90deg,#fff3dbef,#fff1d4ba 23%,#ffe6c000 51%)}
+.scene .coast{mask-image:none!important;inset:0;width:100%!important;height:100%!important;overflow:hidden}
+.coast>img{width:100%;height:100%;object-fit:cover;object-position:63% 44%}
+.shell .cockpit .hero h1,#welcome h1{font:600 clamp(46px,5vw,78px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.055em;color:#1c393b;margin:14px 0 9px}
+.shell .cockpit .hero h1 span{color:#dd683c}
+.shell .cockpit .date{font-size:14px}
+.shell .cockpit .weather{max-width:min(480px,55%);margin-top:24px}
+.shell .cockpit .weather summary{background:#fffaf1dd;padding:10px 15px;color:#233c42;border:1px solid #fffc;backdrop-filter:blur(12px)}
+.shell .cockpit .place{color:#364746}
+#root .cockpit .weather div{background:#fffaf3f5}
+#root .cockpit .hero:has(.weather[open]) .scene{height:100%}
+#root .cockpit .hero:has(.weather[open]){justify-content:flex-start}
+.petal{display:block;width:13px;height:9px;position:absolute;top:-18px;background:linear-gradient(40deg,#df3666,#ffa9c1);border-radius:100% 6% 100% 18%;animation:fall5 11s linear infinite}
+.sparkle i{position:absolute;width:8px;height:8px;background:#fffce5;clip-path:polygon(50% 0%,61% 40%,100% 50%,60% 59%,50% 100%,42% 60%,0 50%,39% 40%);animation:glint5 3.1s ease infinite}
+.flock5{position:absolute;width:10%;left:34%;top:9%;animation:soar5 21s ease-in-out infinite alternate}
+.flock5 .bird{transform-box:fill-box;transform-origin:center}
+@keyframes fall5{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(-6vw,15vh) rotate(170deg) rotateX(57deg)}60%{transform:translate(-3vw,32vh) rotate(310deg)}100%{transform:translate(-14vw,86vh) rotate(490deg) rotateX(75deg)}}
+@keyframes glint5{0%,58%,100%{opacity:0;transform:scale(.3)}74%{opacity:1;transform:scale(1.6) rotate(45deg)}}
+@keyframes soar5{to{transform:translate(17vw,12px)}}
+.editions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.poster{display:block;position:relative;isolation:isolate;overflow:hidden;color:#fff;aspect-ratio:1.96;width:100%;border-radius:20px;box-shadow:0 4px 12px #39251610;text-shadow:0 2px 9px #14152270}
+.poster .painting{position:absolute;inset:-1px;background-image:url(./journal.jpg);background-size:201% auto;background-position:0 0;z-index:-2;transition:transform .8s cubic-bezier(.2,.82,.22,1)}
+.shot1 .painting{background-position:100% 0}
+.shot2 .painting{background-position:0 100%}
+.shot3 .painting{background-position:100% 100%}
+.poster:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0c1c28d9,transparent 68%)}
+.poster .words{position:absolute;left:18px;bottom:15px;right:9px;display:grid;gap:1px}
+.poster small{color:white;font-size:12px;font-weight:500}
+.poster b{font-size:clamp(16px,1.55vw,24px);letter-spacing:-.5px;line-height:1.25}
+.jump{position:absolute;right:13px;top:13px;background:#fffdf4ec;color:#172d34;border-radius:50%;display:grid;place-items:center;width:32px;height:32px;transition:transform .45s,background .3s}
+button.poster:hover,button.poster:focus-visible{color:white;transform:translateY(-4px);box-shadow:0 12px 20px #35241922}
+button.poster:hover .painting,button.poster:focus-visible .painting{transform:scale(1.09)}
+button.poster:hover .jump{transform:rotate(45deg);background:#ffdb91}
+.stack .poster{aspect-ratio:3.3;margin-bottom:20px}
+.stack .poster:after{display:none}
+.stack .shot0 .painting,.stack .shot1 .painting{background-position-y:13%}
+.stack .shot2 .painting,.stack .shot3 .painting{background-position-y:83%}
+.stack .shot3 .painting{background-position-y:72%}
+.back5{background:var(--paper);padding:9px 17px;border-radius:99px;border:1px solid var(--line)}
+.shell .grid{align-items:start}
+.grid .tasks{position:relative}
+.grid .tasks .meter{position:absolute;top:15px;left:200px;background:none;box-shadow:none;border:0;border-radius:0;display:flex;align-items:center;padding:0;gap:5px;font-size:12px;color:var(--sub)}
+.grid .meter h2{display:none}
+.grid .meter .gauge{width:47px;height:47px}
+.grid .meter .gauge b,.grid .meter .gauge small{font-size:12px;letter-spacing:0}
+.grid .meter .gauge small{margin-left:0}
+.grid .meter .gauge path,.grid .meter div:last-child svg{display:none}
+.grid .tasks .task{background:none;border:0;border-radius:0;margin:0;border-bottom:1px solid var(--line);padding:14px 0;box-shadow:none}
+.grid .tasks .heading{margin-bottom:6px}
+.grid .tasks .meta{margin-top:6px}
+.grid .tasks .meta em:not(.complete){display:none}
+.grid .symbol{align-self:center}
+.grid .desk{margin-top:15px}
+.grid .desk .widgets .focus{flex-direction:row;align-items:center;min-height:72px;gap:8px;padding:12px 18px;border-radius:16px}
+.grid .desk .digits{font-size:34px}
+.grid .desk .focusTitle{gap:10px}
+.grid .desk .focusTitle select{font-size:12px}
+.grid .desk .focusTitle h2{font-size:14px}
+.grid .desk .tides{height:100%;opacity:.6}
+.grid .desk .begin{padding:8px 12px}
+.grid .desk .actions{gap:7px}
+.grid .desk .round{width:31px;height:31px}
+.shell .grid .event summary div{padding-block:8px}
+.shell .grid .weekline{margin:9px 0}
+.shell .grid .schedule .calendarInfo{margin-bottom:10px}
+.shell .grid .schedule .event:not(.next){--tint:var(--bg)}
+.shell .grid .schedule .event small{display:none}
+.shell .grid .schedule .event[open] small,.shell .grid .schedule .event.next small{display:block}
+.shell .grid .schedule .event p{margin-block:6px}
+.shell .grid .schedule .event[open] p{padding-bottom:8px}
+.shell .grid .schedule .event.confirmed small{display:block}
+@media(min-width:901px) and (max-width:1130px){.grid .meter div:last-child,.grid .desk .focusTitle h2{display:none}.grid .tasks .meter{top:10px}.shell .cockpit .hero h1{font-size:47px}}
+@media(max-width:900px){.editions{gap:10px}.poster .words{left:12px;bottom:11px}.poster{aspect-ratio:1.6}.jump{width:25px;height:25px;right:9px;top:9px}.grid .tasks .meter{top:10px}.poster b{font-size:15px}.shell .cockpit .hero{min-height:240px}.shell .cockpit .hero h1{font-size:41px}}
+@media(max-width:700px){.shell .cockpit .hero{min-height:254px;padding:20px 15px;justify-content:flex-start}.shell .cockpit .hero h1{font-size:34px}.shell .cockpit .hero .place,.shell .cockpit .hero .date{font-size:12px}.shell .cockpit .hero .weather{max-width:100%;margin-top:auto;padding-top:30px}.shell .cockpit .hero .weather summary{padding:7px 9px;font-size:12px}.shell .cockpit .hero .weather b{font-size:14px}.shell .cockpit .scene:after{background:linear-gradient(115deg,#fff4d9ed,#fff4d992 41%,transparent 65%)}.coast>img{object-position:70% center}.editions{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}.poster{aspect-ratio:1.65;border-radius:15px}.poster small{font-size:11px}.poster b{font-size:14px}.shell .cockpit{margin:12px 0}.grid .desk .focusTitle h2,.grid .tasks .meter div:last-child{display:none}.grid .desk .widgets .focus{padding:9px;min-height:60px}.grid .desk .begin{font-size:12px;padding:8px;gap:3px}.grid .desk .digits{font-size:27px}.grid .tasks .meter{left:170px;top:9px}.grid .desk .actions{gap:3px}.stack .poster{aspect-ratio:2.1}.stack .shot3 .painting{background-position-y:90%}.shell .grid .tasks .plain{font-size:11px}.back5{margin-bottom:12px}}
+@media(max-width:365px){.grid .tasks .meter{left:155px}.grid .desk .widgets .focus{gap:3px;padding-inline:5px}.grid .desk .begin svg{display:none}.grid .desk .digits{font-size:24px}.poster b{font-size:12px}.shell .cockpit .hero h1{font-size:30px}}
+
+#see{display:none}
+#welcome .intro{min-height:clamp(475px,60vh,650px)}
+#welcome .copy p{color:#233c42}
+@media(max-width:700px){#welcome .intro .scene{height:60vw;top:auto}#welcome .intro .scene:after{background:linear-gradient(#e5f6f9,transparent 30%)}#welcome .copy{padding:28px 0 62vw}#welcome .intro h1{font-size:42px}}
+
+
+::view-transition{pointer-events:none}
+.reading{display:flex;flex-direction:column}
+.reading .stack{width:min(900px,100%)}
+.reading .below{order:2;margin:20px auto 0;width:min(100%,1050px)}
+.reading footer{order:3}
+.editions .shot3 .painting{background-position-y:82%}
+.editions .poster{transition:box-shadow .35s,transform .44s cubic-bezier(.2,.9,.25,1)}
+.shell .cockpit .scene:after,#welcome .intro .scene:after{background:linear-gradient(90deg,#fff2d9f5 3%,#fff0d7b8 31%,transparent 54%)}
+.shell .cockpit .hero h1{font-size:clamp(45px,4.7vw,72px)}
+.cat5{position:absolute;left:75%;top:36%;width:11%;height:51%;border-radius:50%;cursor:grab;display:block}
+.cat5 span{position:absolute;top:0;left:50%;font-size:24px;color:#e83462;text-shadow:0 1px 3px white;opacity:0;pointer-events:none}
+.cat5:active{cursor:grabbing}
+@media(max-width:900px){.shell .cockpit .hero h1{font-size:38px}.editions .shot3 .painting{background-position-y:95%}}
+@media(max-width:700px){.shell .cockpit .hero h1{font-size:clamp(28px,8vw,38px)}.shell .cockpit .scene:after{background:linear-gradient(127deg,#fff4d9ef 4%,#fff4d9b8 42%,transparent 71%)}.cat5{left:80%;width:19%;height:32%}.shell .cockpit .hero .place{background:#fff7e98c;width:fit-content;padding:2px 5px;border-radius:8px}.grid .tasks .meter{top:8px}#welcome .intro .scene:after{background:linear-gradient(#e5f6f9,transparent 30%)}}
+@media(max-width:450px){.shell .coast>img{object-position:74% center}}
+@media(min-width:701px) and (max-width:1020px){.shell .cockpit .scene:after{background:linear-gradient(90deg,#fff4d9ef 6%,#fff4d9c9 36%,transparent 60%)}}
+
+
+.shell main:has(.editions),.shell main.reading{animation:none}
+.shell main.reading .stack,.shell main.reading .below{animation:fade .33s ease-out}
+.shell main.reading .stories details{animation-delay:.13s}
+

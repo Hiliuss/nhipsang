@@ -3,23 +3,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nhịp Sáng · Bản tin cá nhân</title>
-<link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./site.css">
-<style>
-body{background:#f4f7fb}
-#welcome{max-width:900px;margin:10vh auto;text-align:center;padding:16px}
-.login{border-radius:24px;box-shadow:0 8px 32px #36568010;background:#fff;overflow:hidden;padding-bottom:36px}
-.sky{height:180px;background:#def url(./saigon.svg) center right/cover;display:flex;align-items:center;padding:32px;gap:12px;color:#112f52}
-.sky img{width:44px}
-.login h2{justify-content:center;margin:32px auto 12px}
-.login p{padding:0 16px;color:#48617b}
-#google{display:grid;place-items:center;margin-top:20px}
-#message{color:#a14122}
-@media(max-width:580px){.sky{height:128px;background-position:70%;padding:16px}.sky h1{font-size:24px;background:#e3f2ffed;padding:5px 10px;border-radius:12px}}
-</style></head>
-<body><main id="welcome"><section class="login">
-<div class="sky"><img src="./favicon.svg" alt=""><h1>Nhịp Sáng</h1></div>
-<h2>Bản tin cá nhân</h2>
-<p>Đăng nhập bằng tài khoản Google của bạn để xem công việc, lịch trình và tin tức.</p>
-<div id="google"></div><p id="message" role="status"></p>
-<noscript>Hãy bật JavaScript để đăng nhập.</noscript>
-</section></main><div id="root"></div><script defer src="./app.js"></script></body></html>
+<link rel="icon" href="./favicon.svg?v=rise1"><link rel="stylesheet" href="./site.css?v=rise1">
+<meta name="theme-color" content="#080a0d"></head>
+<body><div id="welcome">
+<header><div class="wrap bar"><div class="brand"><img src="./favicon.svg?v=rise1" width="42" alt="">Nhịp Sáng</div>
+<div class="actions"><span class="location">TP. Hồ Chí Minh</span><button id="motion" class="round" aria-label="Tạm dừng hiệu ứng"></button></div></div></header>
+<main><section class="intro">
+<canvas class="skyline" aria-hidden="true"></canvas>
+<div class="copy"><div class="kicker">Bản tin cá nhân mỗi sáng</div>
+<h1>Ngày mới. <span>Nhịp mới.</span></h1>
+<p>Điểm tin, xem lịch và chọn 3 việc ưu tiên trong ngày.</p>
+<div id="google"></div><div id="message" role="status"></div>
+<noscript>Hãy bật JavaScript để đăng nhập.</noscript></div></section>
+<div class="wrap widgets" id="widgets"></div>
+</main></div><div id="root"></div><script defer src="./app.js?v=rise1"></script></body></html>

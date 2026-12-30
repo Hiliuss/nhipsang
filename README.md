@@ -1,5 +1,5 @@
 # Nhịp Sáng
 
-[Truy cập trang chủ](https://hiliuss.github.io/nhipsang/)
+[Mở bản tin](https://hiliuss.github.io/nhipsang/)
 
-Kho này chỉ chứa trang chuyển hướng. Bản tin yêu cầu đăng nhập.
+Đăng nhập Google bằng tài khoản được cấp quyền. Kho này chỉ chứa giao diện tĩnh. Máy chủ xác minh tài khoản trước khi trả dữ liệu công việc, lịch và bản tin.

@@ -150,6 +150,14 @@ await Promise.all([job('indices',indices),job('stocks',()=>stocks().then(enrichV
 job('gold',async()=>{const a=await get('https://edge-api.pnj.io/ecom-frontend/v1/get-gold-price'),s=a.data.find(x=>x.masp==='SJC');return s?.giamua>0&&s.giaban>0?[{buy:s.giamua/100,sell:s.giaban/100,area:a.chinhanh,time:a.updateDate}]:[]}),
 job('fx',async()=>{const a=await get('https://www.vietcombank.com.vn/api/exchangerates?date='+date),x=a.Data.find(x=>x.currencyCode==='USD');return +x?.transfer>0&&+x.sell>0?[{buy:+x.transfer,sell:+x.sell,time:a.UpdatedDate}]:[]}),
 job('events',async()=>{const a=await get('https://nfs.faireconomy.media/ff_calendar_thisweek.json');return a.filter(x=>x.country==='USD'||(['JPY','CNY','EUR'].includes(x.country)&&x.impact==='High')).filter(x=>new Date(x.date)>now).slice(0,8)})])
+// Preserve the most recent complete SSI snapshot when an upstream source is unavailable.
+if(fs.existsSync('vn30.json')){
+ const saved=JSON.parse(fs.readFileSync('vn30.json','utf8'))
+ if(saved?.at&&(!out.stocks||out.stocks.at<saved.at))out.stocks=saved
+ if(out.stocks&&!out.stocks.data.some(x=>x.peDate)){
+  try{out.stocks.data=await enrichVN(out.stocks.data)}catch(e){console.warn('VN30 ratios',e.message)}
+ }
+}
 if(!['indices','stocks','coins','world'].some(k=>out[k]?.at===out.at))throw Error('No fresh prices')
 fs.writeFileSync('market.json',JSON.stringify(out))
 console.log(Object.entries(out).map(([k,v])=>[k,v.data?.length]))

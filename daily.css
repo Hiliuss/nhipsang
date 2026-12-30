@@ -1,0 +1,134 @@
+html[data-night=true]{color-scheme:dark;background:#07090e}
+html[data-night=false]{color-scheme:light;background:#f0f3f7}
+html[data-night] body{background:inherit}
+.daily14{--accent:var(--blue);--tone:var(--mint);--hot:var(--neg);--green:var(--mint);--danger:var(--neg);font-family:var(--ui9);font-variant-numeric:tabular-nums}
+.daily14.dark{color-scheme:dark}
+.daily14 header .round,.daily14 .focus .round,.daily14 dialog .round{background:var(--tile);color:var(--ink);border:1px solid var(--line);width:44px;height:44px;display:grid;place-items:center}
+.theme14{position:relative;cursor:pointer}
+.theme14 select{cursor:pointer;position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.theme14:focus-within{outline:2px solid var(--cool)}
+.theme14:hover,.daily14 header .round:hover{color:var(--blue);border-color:var(--blue)}
+html[data-mode=auto] .theme14:after{content:'';pointer-events:none;position:absolute;right:6px;bottom:4px;background:var(--blue);width:7px;height:7px;border:2px solid var(--tile);border-radius:50%}
+.daily14 :is(.panel:not(.meter),.press .rail6,dialog:not(.profile12) article){background:radial-gradient(ellipse 72% 215px at 100% -50px,color-mix(in srgb,var(--accent) 10%,transparent),transparent),var(--paper);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);color:var(--ink)}
+.daily14 :is(.schedule,.focus,.shot1,.f1){--accent:var(--violet)}
+.daily14 :is(.local,.side6,.shot0,.f0){--accent:var(--cool)}
+.daily14 :is(.week,.shot2,.press){--accent:var(--mint)}
+.daily14 .shot3{--accent:var(--gold)}
+.daily14 :is(h1,h2,h3,.digits,.poster b),.daily14 .press .copy6 h2,#welcome.daily14 h1,.shell.daily14 .cockpit .hero h1{font-family:var(--ui9);letter-spacing:-.038em;font-weight:800}
+.daily14 :is(.panel,.press,dialog:not(.profile12)) h2 svg{color:var(--accent)}
+.daily14 :is(.panel,.press,dialog:not(.profile12)) :is(p,small),.daily14 footer,.daily14 .title .date,#welcome.daily14 .location{color:var(--sub)}
+.daily14 .title h1{font-size:clamp(24px,2.4vw,36px)}
+.daily14 :is(.plain,.feature a,.press a.original,dialog:not(.profile12) a){color:var(--blue)}
+.daily14 .cockpit .hero,#welcome.daily14 .intro{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:25px;isolation:isolate;overflow:hidden}
+#welcome.daily14 .intro{width:min(94%,1440px);margin:22px auto}
+.daily14.dark .scene .coast img{filter:brightness(.58) saturate(.76) hue-rotate(204deg)}
+.shell.daily14 .cockpit .scene:after,#welcome.daily14 .intro .scene:after{background:linear-gradient(90deg,var(--paper) 4%,color-mix(in srgb,var(--paper) 96%,transparent) 32%,transparent 76%),linear-gradient(0deg,#080e2326,transparent)}
+.daily14 .cockpit .hero:before,#welcome.daily14 .intro:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,black,transparent 80%)}
+.shell.daily14 .cockpit .hero .date,#welcome.daily14 .kicker{color:var(--blue);font-weight:750;background:none}
+.shell.daily14 .cockpit .hero .place,#welcome.daily14 .copy p{color:var(--sub);background:none}
+.shell.daily14 .cockpit .hero h1,#welcome.daily14 .copy h1{color:var(--ink);font-family:var(--ui9);font-size:clamp(34px,4vw,64px);line-height:1.24;letter-spacing:-.045em;text-shadow:none}
+.shell.daily14 .cockpit .hero h1 span,#welcome.daily14 .copy h1 span{color:var(--blue);font:inherit;letter-spacing:inherit}
+.clock14{color:var(--ink);font-weight:800;border-right:1px solid var(--line);padding-right:10px;margin-right:4px}
+.daily14 .hero .weather :is(summary,div){background:var(--tile);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.daily14 .hero .weather summary span{color:var(--sub)}
+.daily14 .hero .weather a{color:var(--blue)}
+.daily14 .editions .poster{border-radius:19px;border:1px solid var(--line);background:var(--tile);box-shadow:var(--shadow)}
+.daily14 .editions .poster:after{background:linear-gradient(180deg,transparent 5%,#070b16ed 98%);pointer-events:none}
+.daily14 .editions .poster .words{color:white}
+.daily14 .editions .poster .words small{color:#f6f8ff}
+.daily14 .editions .poster .jump{color:var(--accent);background:var(--paper);border:1px solid var(--line)}
+.daily14 .tasks .heading .meter{background:transparent;color:var(--ink);box-shadow:none;border:none}
+.daily14 .gauge .value,.daily14 .ring circle:nth-child(2){stroke:var(--accent)}
+.daily14 .gauge circle:first-child,.daily14 .ring circle:first-child{stroke:var(--line)}
+.daily14 .meter .gauge b,.daily14 .meter [aria-live]{color:var(--blue)}
+.daily14 .progress i,.daily14 .timebar i{background:var(--accent)}
+.daily14 .progress small{color:var(--blue)}
+.daily14 .filters{background:var(--tile);border-radius:15px;padding:5px;gap:4px}
+.daily14 .filters button{background:transparent;color:var(--sub);min-height:44px;border-radius:12px;justify-content:center;border:0}
+.daily14 .filters button.chosen,.daily14 .controls button.primary,.daily14 .weekline button[aria-pressed=true],.daily14 .focus button.begin,.daily14 .days .today,.daily14 .days .today strong{color:var(--paper);background:var(--blue)}
+.daily14 [data-tone="0"]{--tone:var(--mint)}
+.daily14 [data-tone="1"]{--tone:var(--cool)}
+.daily14 [data-tone="2"]{--tone:var(--violet)}
+.daily14 .tasks .task,.daily14 .side6 button:not(.plain),.daily14 .schedule details.event,.daily14 dialog .day{padding:15px 13px;margin:11px 0;border:1px solid var(--line);background:var(--tile);border-radius:16px;transition:background .2s,border-color .2s;min-width:0}
+.daily14 .tasks .task strong,.daily14 .side6 button:not(.plain),.daily14 .schedule details.event summary,.daily14 .schedule details.event b{color:var(--ink)}
+.daily14 .task .taskbody .symbol,.daily14 .event summary em,.daily14 .meta em,.daily14 .schedule .idea,.daily14 dialog:not(.profile12) em{background:color-mix(in srgb,var(--tone) 12%,transparent);color:var(--tone);border-radius:9px}
+.daily14 .task .meta,.daily14 .task .meta span{color:var(--sub)}
+.daily14 .task .meta span.due{color:var(--neg)}
+.daily14 .task button.box{border-color:var(--sub)}
+.daily14 .task button.box[aria-checked=true]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.daily14 .event summary i{background:var(--tone);box-shadow:0 0 0 5px color-mix(in srgb,var(--tone) 12%,transparent)}
+.daily14 .schedule details.next{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 6%,var(--tile))}
+.daily14 .schedule .calendarInfo,.daily14 .notice,.daily14 .weekline button{background:var(--tile);color:var(--sub);border:1px solid var(--line)}
+.daily14 .event time,.daily14 .side6 time{color:var(--accent);font-weight:750}
+.daily14 .press .copy6 h2{line-height:1.24}
+.daily14 .press .copy6 :is(h2,h3),.daily14 .press a:not(.original,.more6){color:var(--ink)}
+.daily14 .press .copy6 small,.daily14 .press .more6,.daily14 .press .listHead10{color:var(--accent)}
+.daily14 .press .original,.daily14 .press .tag10{background:var(--chip);color:var(--blue)}
+.daily14 .press .photo6{border:1px solid var(--line);border-radius:15px}
+.daily14 .press .lead .photo6{border-radius:23px}
+.daily14 .press .sectionbar button{color:var(--ink);background:var(--tile);border-color:var(--line)}
+.daily14 .press .sectionbar button[aria-pressed=true]{background:var(--chip);color:var(--blue)}
+.daily14 .feature h3{font-size:clamp(21px,2vw,30px);line-height:1.3}
+.daily14 .feature pre{background:var(--tile);color:var(--mint);border:1px solid var(--line)}
+.daily14 .widgets .digits,.daily14 .widgets .duration,.daily14 .widgets .days strong{color:var(--ink)}
+.daily14 .widgets .days .today strong{color:var(--paper)}
+.daily14 .widgets :is(select,.dial){color:var(--ink);background-color:var(--tile);border-color:var(--line)}
+.daily14 .widgets .tides{color:var(--violet);opacity:.14}
+.daily14 dialog:not(.profile12){border:0;background:none;color:var(--ink)}
+.daily14 dialog:not(.profile12)::backdrop{background:#02050cc2;backdrop-filter:blur(5px)}
+.daily14 dialog:not(.profile12) article{padding:28px}
+.daily14 dialog:not(.profile12) li::marker{color:var(--mint);font-weight:800}
+.daily14 .controls button:not(.primary){background:var(--tile);color:var(--ink)}
+.daily14 .controls button,.daily14 .event summary{min-height:44px}
+@media(hover:hover){
+.daily14 .tasks .task:hover,.daily14 .schedule details.event:hover,.daily14 .side6 button:not(.plain):hover,.daily14 dialog .day:hover{border-color:var(--tone)}
+.daily14 .press a:hover h3,.daily14 .press a:hover h2{color:var(--mint)}
+}
+@media(max-width:760px){
+.daily14 .title{flex-wrap:wrap;gap:6px}
+.daily14 .actions{gap:6px}
+.daily14 .cockpit .hero h1,#welcome.daily14 .copy h1{font-size:clamp(28px,7vw,40px)}
+.shell.daily14 .cockpit .scene:after{background:linear-gradient(130deg,var(--paper) 12%,color-mix(in srgb,var(--paper) 90%,transparent) 41%,transparent 90%)}
+#welcome.daily14 .intro .scene:after{background:linear-gradient(var(--paper),transparent 45%)}
+.daily14 .cockpit .place{flex-wrap:wrap}
+.daily14 .tasks .task,.daily14 .schedule details.event{padding:12px 8px}
+.daily14 .filters{flex-wrap:wrap}
+.daily14 .filters button{font-size:13px;flex:1 1 auto}
+.daily14 dialog:not(.profile12) article{padding:20px}
+.daily14 .panel:not(.meter){border-radius:18px}
+}
+@media(max-width:380px){.daily14 .bar .brand{font-size:17px;gap:4px}.daily14 header .round{width:38px;height:40px}.daily14 .bar .brand img{width:30px}.daily14 .bar .plain{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .daily14{transition:background-color .32s,color .2s}}
+
+.shell.daily14 .cockpit .hero .weather{background:none;border:none;box-shadow:none}
+.shell.daily14 .weekline button[aria-pressed=true] b{color:var(--paper)}
+.shell.daily14 .grid .desk .focus .tides{inset:auto 0 0;width:100%;max-width:100%;transform:none}
+.shell.daily14 .schedule .event summary>div{background:transparent}
+.daily14 .tasks .task .meta em:not(.complete){color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,transparent)}
+.daily14 .widgets .dial{border-color:var(--line);background:radial-gradient(circle,var(--tile) 61%,transparent 62%),repeating-conic-gradient(var(--sub) 0deg 1deg,transparent 1deg 6deg)}
+.daily14 .widgets .dial i{background:var(--ink)}
+.daily14 .widgets .dial i:last-child{background:var(--accent)}
+.daily14 .focusTitle select{min-height:38px}
+@media(max-width:600px){.daily14 .bar nav button{min-height:44px}.shell.daily14 .cockpit .hero .place{background:color-mix(in srgb,var(--paper) 87%,transparent);padding:4px 6px;font-size:12px}}
+
+#welcome.daily14 header{background:var(--bg)}
+#welcome.daily14 :is(.brand,.bar .round,.widgets .panel,.widgets .focusTitle select,.widgets .digits,.widgets .days strong,.widgets .duration){color:var(--ink)}
+#welcome.daily14 .widgets .days .today strong{color:var(--paper)}
+#welcome.daily14 .widgets .panel{background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 62%),var(--paper);border-color:var(--line);box-shadow:var(--shadow)}
+#welcome.daily14 .widgets{margin-top:18px}
+#welcome.daily14 #message{color:var(--neg)}
+#welcome.daily14 .copy{background:transparent}
+#welcome.daily14 .intro h1{font-size:clamp(40px,4.7vw,74px)}
+@media(max-width:760px){#welcome.daily14 .copy h1{font-size:clamp(30px,7.8vw,40px)}#welcome.daily14 .intro{margin:12px auto;min-height:0;padding-bottom:0}}
+
+.daily14.dark .radar12 .lookup12 input::placeholder{color:#becadb}
+.daily14:not(.dark) .economy8 :is(.radar12,.hero8){background:radial-gradient(ellipse at 80% 0%,#dfefc8,transparent 60%),var(--paper);color:var(--ink);border-color:var(--line)}
+.daily14:not(.dark) .economy8 .radar12{--lime:var(--blue);--pink:var(--neg);--hint:var(--sub)}
+.daily14:not(.dark) .economy8 :is(.radar12,.hero8) h2,.daily14:not(.dark) .economy8 .lookup12 input,.daily14:not(.dark) .hero8 button{color:var(--ink)}
+.daily14:not(.dark) .radar12 :is(.intro12 p,.lookup12 input::placeholder){color:var(--sub)}
+.daily14:not(.dark) .radar12 .lookup12,.daily14:not(.dark) .radar12 .quick12 button{color:var(--ink);background:var(--tile);border-color:var(--line)}
+.daily14:not(.dark) .radar12 .quick12 button:hover{border-color:var(--blue)}
+.daily14:not(.dark) .radar12 .gauge12{--lime:#c4fa67;--hint:#d0d6e4;color:white}
+.daily14:not(.dark) .hero8 :is(.eyebrow8,.axis8){color:var(--blue)}
+.daily14:not(.dark) .hero8 button{border-color:var(--line)}
+.daily14:not(.dark) .hero8 button:focus-visible{outline-color:var(--cool)}

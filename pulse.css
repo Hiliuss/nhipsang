@@ -1,6 +1,6 @@
 /* Market dashboard */
-.shell.finance13{--ink:#161e2b;--paper:#fff;--bg:#f0f3f7;--line:#d9e0e9;--soft:#edf2f7;--blue:#366300;--sub:#48576b;--pos:#166239;--neg:#b1264b;--cool:#1958b0;--violet:#7435b8;--gold:#914900;--mint:#007062;--tile:#f7f9fc;--chip:#e9f6cf;--shadow:0 5px 18px #09142206;--grid:#09324f08;background:var(--bg);color:var(--ink)}
-.shell.finance13.dark{--ink:#f5f7fc;--paper:#10131b;--bg:#07090e;--line:#292e39;--soft:#1b202c;--blue:#c0f95d;--sub:#afb9cb;--pos:#b5f357;--neg:#ff708a;--cool:#80b9ff;--violet:#be98ff;--gold:#ffbd69;--mint:#4de2bd;--tile:#151925;--chip:#213021;--shadow:0 9px 28px #0002;--grid:#bccfff08}
+.shell.finance13,#welcome.finance13{--ink:#161e2b;--paper:#fff;--bg:#f0f3f7;--line:#d9e0e9;--soft:#edf2f7;--blue:#366300;--sub:#48576b;--pos:#166239;--neg:#b1264b;--cool:#1958b0;--violet:#7435b8;--gold:#914900;--mint:#007062;--tile:#f7f9fc;--chip:#e9f6cf;--shadow:0 5px 18px #09142206;--grid:#09324f08;background:var(--bg);color:var(--ink)}
+.shell.finance13.dark,#welcome.finance13.dark{--ink:#f5f7fc;--paper:#10131b;--bg:#07090e;--line:#292e39;--soft:#1b202c;--blue:#c0f95d;--sub:#afb9cb;--pos:#b5f357;--neg:#ff708a;--cool:#80b9ff;--violet:#be98ff;--gold:#ffbd69;--mint:#4de2bd;--tile:#151925;--chip:#213021;--shadow:0 9px 28px #0002;--grid:#bccfff08}
 .finance13 .economy8{--gain:var(--pos);--loss:var(--neg);--accent:var(--blue);gap:20px;font-size:15px;line-height:1.55}
 .finance13 .wrap{width:min(94%,1440px)}
 .finance13 header{background:var(--bg)}

@@ -125,3 +125,135 @@ dialog::backdrop{background:#122f394c;backdrop-filter:blur(7px);animation:fade .
 .hero .coast{height:100%}
 @media(max-width:700px){.intro .coast{width:100%;mask-image:none}.intro .scene{height:55vw}.hero .scene{height:185px;opacity:.24}.intro .copy{padding-bottom:48vw}}
 @media(min-width:701px) and (max-width:970px){.intro .scene{height:44vw;top:auto;right:-5%;left:0}.intro .scene:after{background:linear-gradient(90deg,#f7faf1 22%,transparent 62%)}}
+
+/* Daily workspace */
+.shell:not(.dark){--bg:#f2f6f8;--ink:#162e42;--sub:#53687a;--line:#e1e9ef;--blue:#087c73;--soft:#ecf6f5}
+.shell .wrap{width:min(1320px,94%)}
+.shell .bar{height:68px}
+.shell header{box-shadow:0 3px 18px #32445504}
+.shell nav{gap:6px}
+.shell nav button{height:40px;border:none;padding:0 14px;border-radius:13px;font-size:14px}
+.shell nav .active{background:var(--soft)}
+.shell .grid,.cockpit{gap:18px}
+.shell .grid{grid-template-columns:minmax(0,1.27fr) minmax(0,1fr)}
+.shell .panel,.cockpit .hero{border-radius:24px;box-shadow:0 6px 20px #14384906,0 1px 2px #14384906}
+.shell .panel:hover{border-color:var(--line)}
+.cockpit{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(190px,.79fr) minmax(252px,1fr);margin:21px 0 18px}
+.cockpit .hero{margin:0;padding:25px 26px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(165deg,#d8f4ff,#fff2d9);overflow:hidden}
+.cockpit .scene{height:100%;min-height:228px;opacity:1}
+.cockpit .scene:after{background:linear-gradient(90deg,#fff7e6 0%,#fff7e6e8 24%,#fff7e600 72%)}
+.cockpit .hero h1{font:750 clamp(31px,3.1vw,48px)/1.12 'Segoe UI',Arial,sans-serif;letter-spacing:-.055em;margin:13px 0;color:#153849}
+.cockpit .hero h1 span{color:#ee8954}
+.cockpit .date,.cockpit .place{font-size:13px}
+.cockpit .weather{margin-top:21px;max-width:82%}
+.cockpit .weather summary{background:#fffc;border:1px solid white;gap:8px;font-size:13px;padding:8px 12px;border-radius:15px;box-shadow:0 2px 8px #2248660a}
+.cockpit .weather b{font-size:17px;white-space:nowrap}
+.cockpit .weather summary svg:first-child{width:26px;height:26px}
+.cockpit .weather span{padding-left:9px}
+.cockpit .weather div{font-size:14px}
+.cockpit .meter{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:16px 8px;gap:6px;background:linear-gradient(150deg,var(--paper) 35%,var(--soft))}
+.meter h2,.focusTitle h2{font-size:16px;letter-spacing:-.35px}
+.meter h2 svg,.focusTitle h2 svg{width:19px}
+.gauge{position:relative;display:grid;place-items:center;width:124px;height:124px}
+.gauge svg{width:100%;position:absolute;transform:rotate(-90deg);fill:none;stroke-width:11;stroke:color-mix(in srgb,#199d97 14%,var(--paper))}
+.gauge path{stroke-width:1.4;stroke:#89aea8}
+.gauge .value{stroke:#13a28e;stroke-linecap:round;transition:stroke-dashoffset .85s cubic-bezier(.16,1,.3,1)}
+.gauge b{display:flex;align-items:baseline;font-size:36px;letter-spacing:-1.7px;animation:flipIn .45s cubic-bezier(.23,1.32,.4,1)}
+.gauge small{font-size:18px;margin-left:3px;font-weight:500}
+.meter div:last-child{font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:center}
+.desk .widgets{margin:0;padding:0;width:100%;height:100%;display:grid;grid-template-columns:1fr}
+.desk .widgets>:not(.focus),.desk .duration,.desk .ring,.tides,.timebar{display:none}
+.focusTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.focusTitle select{font:600 12px 'Segoe UI',sans-serif;padding:5px 6px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.desk .widgets .focus{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:20px;min-height:204px;background:radial-gradient(ellipse at 110% 110%,#5fc4b0,transparent 68%),linear-gradient(135deg,#15394d,#116666);color:white;border:0}
+.desk .focus h2,.desk .focus h2 svg,.desk .digits,.desk .round{color:white}
+.desk select,.desk .round{background:#ffffff18;border:1px solid #ffffff38;color:white}
+.desk option{background:#193947;color:white}
+.desk .begin{background:#f3ffef;color:#164844;gap:9px;border-radius:30px;padding:9px 18px}
+.desk .digits{font-size:clamp(46px,4.8vw,65px);font-weight:550;letter-spacing:-.06em;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+.desk .actions{gap:12px}
+.desk .tides{display:block;position:absolute;bottom:-3px;left:-15%;width:130%;height:65%;fill:none;stroke:#92ffe659;stroke-width:1;z-index:-1;animation:tide 13s ease-in-out infinite alternate}
+.desk .running .tides{stroke:#9dffed96}
+.desk .timebar{display:block;position:absolute;bottom:0;left:0;width:100%;height:5px}
+.desk .timebar i{display:block;background:#f4d58e;height:100%;transition:width 1s linear}
+@keyframes tide{from{transform:translate(-6%,12%) rotate(-5deg)}to{transform:translate(9%,-10%) rotate(6deg)}}
+@keyframes flipIn{from{opacity:.35;transform:translateY(6px) scale(.84)}}
+.shell .panel:is(.tasks,.schedule,.stories,.feature){padding:22px}
+.shell .heading h2,.shell .feature h2{font-size:20px;letter-spacing:-.65px}
+.shell .heading h2 svg,.shell .feature h2 svg{padding:7px;background:color-mix(in srgb,currentColor 10%,transparent);width:35px;height:35px;border-radius:12px}
+.shell .heading .plain,.schedule .plain{font-size:13px}
+.shell .heading em{font-size:12px;border-radius:30px;padding:5px 11px}
+[data-tone="0"]{--tint:#e7f4ff;--tone:#3271bb}
+[data-tone="1"]{--tint:#f1edff;--tone:#7953c9}
+[data-tone="2"]{--tint:#fff1dc;--tone:#b46515}
+.dark [data-tone]{--tint:var(--soft);--tone:#b0e7dc}
+.shell .task{position:relative;align-items:center;gap:12px;margin:13px 0 0;padding:15px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(110deg,color-mix(in srgb,var(--tint) 52%,var(--paper)),var(--paper) 83%);transition:transform .32s,background-color .32s,border-color .32s,box-shadow .32s}
+.taskbody{min-width:0;gap:14px;justify-content:flex-start}
+.taskbody>div{flex:1;min-width:0}
+.symbol{display:grid;place-items:center;align-self:flex-start;width:44px;height:44px;flex:none;border-radius:14px;background:var(--tint);color:var(--tone);transition:transform .45s cubic-bezier(.19,1.5,.3,1)}
+.task .box{order:2;border:1.6px solid #9daebd;border-radius:50%;width:25px;height:25px;margin:0;background:var(--paper)}
+.shell .done .box{background:#078776;color:white;border-color:transparent}
+.shell .done{background:var(--soft)}
+.done .symbol{background:#c6f0e2;color:#147f68}
+.task .box:hover{border-color:var(--blue);box-shadow:0 0 0 5px var(--soft)}
+.shell .taskbody p{font-size:14px;line-height:1.44;margin:5px 0 11px}
+.shell .taskbody strong,.shell .stories strong{font-size:16px;letter-spacing:-.2px}
+.shell .meta,.shell .meta em{font-size:12px;gap:10px}
+.shell .meta em{border-radius:7px;padding:3px 8px}
+.shell .meta .due{color:var(--sub)}
+.shell .meta .check{color:#9b5300;background:#ffecd2}
+@media(hover:hover){.task:hover{transform:translateY(-2px);box-shadow:0 7px 17px #1736450b;border-color:color-mix(in srgb,var(--tone) 40%,var(--line))}.task:hover .symbol{transform:scale(1.06) rotate(-6deg)}}
+
+.weekline{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:14px 0 11px}
+.weekline button{flex-direction:column;gap:1px;font-size:11px;font-weight:600;color:var(--sub);padding:6px 2px;border-radius:13px;position:relative}
+.weekline button b{font-size:16px;color:var(--ink)}
+.weekline button:not(:disabled){background:var(--soft)}
+.weekline button:not(:disabled):hover{transform:translateY(-3px)}
+.weekline button:disabled{cursor:default;opacity:.68}
+.weekline button[aria-pressed=true]{background:#147f75;color:#daf7ee;box-shadow:0 4px 9px #14837520}
+.weekline button[aria-pressed=true] b{color:white}
+.calendarInfo{font-size:13px;color:var(--sub);margin-bottom:14px}
+.calendarInfo summary{padding:8px 10px;background:var(--soft);border-radius:10px}
+.calendarInfo summary svg:last-child{margin-left:auto}
+.shell .event{margin:0 0 9px;position:relative}
+.shell .event summary{align-items:center;gap:13px;min-height:0}
+.shell .event summary div{background:color-mix(in srgb,var(--tint) 67%,var(--paper));padding:11px 30px 11px 14px;border-radius:12px;border-left:3px solid var(--tone);line-height:1.35}
+.shell .event time{font-size:13px;color:var(--sub);min-width:41px}
+.shell .event summary i{margin:0;background:var(--tone);box-shadow:0 0 0 4px var(--tint);width:9px;height:9px}
+.shell .event i:before{display:none}
+.shell .event:not(:last-of-type):after{content:'';position:absolute;top:calc(50% + 9px);bottom:-32px;width:1px;left:58px;background:var(--line);pointer-events:none}
+.shell .event b{font-size:14px;color:var(--ink);background:none}
+.shell .event small{font-size:12px}
+.shell .event svg{position:absolute;right:11px;margin:0}
+.shell .event summary{position:relative}
+.shell .event p{font-size:14px;margin:10px 4px 10px 79px}
+.shell .next{--tone:var(--blue);--tint:var(--soft)}
+.shell .next summary div{box-shadow:inset 0 0 0 1px var(--tone)}
+.shell .next em{font-size:11px;padding:2px 7px;background:#0c796b;color:white}
+.schedule>.plain{margin:16px 0 0 auto}
+.ordinal{font-size:25px;font-weight:700;letter-spacing:-1.5px;color:var(--accent);opacity:.75;min-width:36px}
+.stories summary div{flex:1}
+.stories small{font-size:13px}
+.shell .feature{background:linear-gradient(140deg,var(--soft),var(--paper))}
+.shell .f1{background:linear-gradient(140deg,color-mix(in srgb,#ffc671 14%,var(--paper)),var(--paper))}
+@media(max-width:1120px){.shell nav button{padding:0 8px}.shell .grid,.cockpit{gap:12px}.cockpit{grid-template-columns:minmax(0,1fr) 177px 230px}.cockpit .hero{padding:17px}.cockpit .weather{max-width:100%}.cockpit .scene:after{background:linear-gradient(90deg,#fff7e6 10%,#fff7e6c7 54%,transparent)}.desk .widgets .focus{padding:17px}.shell .panel:is(.tasks,.schedule,.stories,.feature){padding:16px}.shell .task{padding:13px}.taskbody{gap:10px}}
+@media(max-width:900px){.shell .grid{grid-template-columns:1fr}.cockpit{grid-template-columns:1fr 1.28fr}.cockpit .hero{grid-column:1/-1;min-height:187px}.cockpit .scene:after{background:linear-gradient(90deg,#fff7e6 10%,transparent 70%)}.cockpit .hero h1{font-size:35px}.desk .widgets .focus{min-height:174px}.cockpit .meter{gap:2px;padding:10px 5px}.gauge{height:102px;width:102px}.shell .bar{height:auto;padding-top:10px}.shell nav{gap:2px;width:100%;order:3;justify-content:space-between;height:48px}.shell .bar{flex-wrap:wrap}.shell nav button{height:34px}}
+@media(max-width:620px){.shell .wrap{width:94%}.shell nav button{font-size:clamp(11px,3.2vw,14px);padding:0 4px}.cockpit{margin:13px 0;gap:10px;grid-template-columns:1fr 1.28fr}.cockpit .hero{padding:15px;min-height:169px}.cockpit .hero h1{font-size:28px;margin:11px 0}.cockpit .scene{min-height:0;height:145px}.cockpit .scene:after{background:linear-gradient(90deg,#fff7e6 0%,#fff7e6d9 46%,transparent 88%)}.cockpit .weather{margin-top:12px}.cockpit .date,.cockpit .place,.cockpit .weather summary{font-size:12px}.cockpit .weather b{font-size:15px}.cockpit .weather summary{padding:5px 7px;gap:5px}.shell .panel,.cockpit .hero{border-radius:18px}.desk .widgets .focus{padding:13px;min-height:153px}.desk .digits{font-size:39px}.desk .begin{padding:8px 11px;font-size:13px}.desk .actions{gap:7px}.desk .round{height:31px;width:31px}.desk .focusTitle{gap:3px}.desk .focusTitle select{padding:4px 1px;font-size:11px}.desk h2 svg{display:none}.meter h2,.desk .widgets h2{font-size:13px;gap:4px}.meter div:last-child{font-size:12px}.gauge{width:93px;height:93px}.shell .task{gap:7px;padding:12px 9px}.shell .symbol{width:34px;height:34px;border-radius:10px}.shell .symbol svg{width:19px}.shell .taskbody strong{font-size:15px}.shell .taskbody p{font-size:13px}.shell .taskbody{gap:8px}.shell .meta{gap:6px}.shell .task .box{width:22px;height:22px}.shell .heading h2{font-size:18px}.shell .panel:is(.tasks,.schedule,.stories,.feature){padding:14px}.shell .heading .plain{font-size:12px;gap:5px}}
+@media(max-width:365px){.desk .widgets .focus{padding:10px}.desk .begin{padding:7px 8px}.desk .focusTitle h2{font-size:12px}.meter h2 svg{display:none}.shell .symbol{display:none}}
+
+
+.shell .desk .widgets,.shell .study .widgets{width:100%}
+.task .box{position:relative}
+.sparkBit{position:absolute;width:5px;height:7px;border-radius:2px;pointer-events:none}
+.roll{display:inline-block;overflow:hidden;vertical-align:top;padding-right:.05em;margin-right:-.05em}
+.roll>span{display:block;animation:turnTime .36s cubic-bezier(.17,.89,.29,1)}
+@keyframes turnTime{from{transform:translateY(-45%);opacity:.25}}
+.meter div:last-child{animation:flipIn .36s ease-out}
+.shell .done .box svg path{stroke-dasharray:25;animation:drawTick .42s ease-out}
+@keyframes drawTick{from{stroke-dashoffset:25}to{stroke-dashoffset:0}}
+.shell .panel.focus:hover{transform:none}
+.shell .calendarInfo summary{transition:background .3s,color .3s}
+.shell .calendarInfo summary:hover{background:var(--line)}
+@media(max-width:900px){.shell .desk .widgets{margin:0}}
+@media(min-width:901px){.shell .event:not(:last-of-type):after{left:58px}}
+

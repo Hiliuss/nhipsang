@@ -368,3 +368,94 @@ button.poster:hover .jump{transform:rotate(45deg);background:#ffdb91}
 .shell main.reading .stack,.shell main.reading .below{animation:fade .33s ease-out}
 .shell main.reading .stories details{animation-delay:.13s}
 
+
+/* Reading desk */
+.shell .stack{max-width:none;width:100%;align-items:start}
+.shell .stack.view1,.shell .stack.view2{grid-template-columns:minmax(0,2.1fr) minmax(275px,1fr)}
+.shell .stack.view4{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.shell .stack.view4 .poster{aspect-ratio:2.3}
+.side6,.rail6{position:sticky;top:18px}
+.side6 h2,.rail6 h2{margin-bottom:14px}
+.side6 button,.rail6 button{padding:15px 0;width:100%;border-top:1px solid var(--line);gap:15px}
+.side6 time,.side6 button>svg{font-size:14px;color:var(--blue)}
+.side6 small,.rail6 small{font-weight:400;margin-top:3px}
+.shell .reading .below{width:100%;max-width:none}
+.shell .view3{display:block}
+.sectionbar{display:flex;gap:27px;align-items:center;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin:0 0 23px}
+.sectionbar button{gap:12px;font-size:clamp(19px,2vw,32px);font-weight:700;letter-spacing:-.8px;color:var(--sub);padding:0 0 12px;position:relative}
+.sectionbar button[aria-pressed=true]{color:var(--blue)}
+.sectionbar button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 -2px;height:4px;background:var(--blue);animation:line6 .5s ease-out;transform-origin:left}
+@keyframes line6{from{transform:scaleX(.1)}}
+.sectionbar button small{background:var(--soft);padding:2px 9px;font-size:14px;letter-spacing:0;color:inherit;border-radius:99px}
+.sectionbar>small{margin-left:auto}
+.newspaper,.primary6{display:grid;align-items:start;gap:clamp(17px,1.9vw,32px)}
+.newspaper{grid-template-columns:minmax(0,2.7fr) minmax(270px,1fr)}
+.primary6{grid-template-columns:minmax(0,1.68fr) minmax(235px,1fr)}
+.lead,.tiles6,.rail6{min-width:0;overflow-wrap:anywhere}
+.photo6{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;background:var(--soft);width:100%;aspect-ratio:1.55}
+.photo6 img,.photo6 .painting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .72s cubic-bezier(.22,.8,.24,1);animation:fade .38s}
+.photo6 .painting{background-image:url(./journal.jpg);background-size:201% auto}
+.photo6 small{display:block;font-weight:500;font-size:11px;color:white;position:absolute;bottom:8px;left:8px;background:#0b1c28bf;padding:3px 7px;border-radius:6px;max-width:92%}
+.photoLink{display:block}
+.press a:hover img,.press button:hover .photo6 :is(.painting,img){transform:scale(1.055)}
+.press button:hover strong{color:var(--blue)}
+.lead{animation:lift .38s ease-out}
+.copy6{padding:18px 0 10px}
+.copy6 small,.tiles6 div>small:not(.photo6 small),.rail6 button div:not(.photo6)>small{color:var(--blue);font-size:13px;font-weight:600}
+.copy6 h2{font:700 clamp(30px,2.7vw,44px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.035em;margin:9px 0 14px}
+.copy6 p{font-size:18px;line-height:1.65;color:var(--ink);margin-bottom:18px}
+.original{display:inline-flex;gap:7px;align-items:center;font-size:15px;text-decoration:none;padding:10px 15px;background:var(--soft);border-radius:10px}
+.tiles6{display:grid;gap:16px}
+.tiles6 button{width:100%;align-items:start;gap:12px;padding:0 0 16px;border-bottom:1px solid var(--line);animation:lift .42s backwards}
+.tiles6 button:first-child{display:block}
+.tiles6 button:first-child .photo6{margin-bottom:10px;aspect-ratio:1.77}
+.tiles6 button:first-child strong{font-size:21px}
+.tiles6 button:not(:first-child) .photo6{flex:none;width:34%;aspect-ratio:1.15;border-radius:10px}
+.tiles6 button:not(:first-child) .photo6 .painting,.rail6 .painting{background-size:auto 202%}
+.tiles6 button:not(:first-child) p{display:none}
+.tiles6 p{font-size:15px;font-weight:400;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.press strong{font-size:16px;line-height:1.38;margin-top:4px}
+.rail6{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px 0}
+.rail6 h2{font-size:20px}
+.rail6 button{gap:12px;align-items:center;animation:lift .45s backwards}
+.rail6 .photo6{width:32%;aspect-ratio:1.16;flex:none;border-radius:10px}
+.rail6 .photo6 small,.tiles6 button:not(:first-child) .photo6 small{font-size:10px;bottom:0;left:0;max-width:100%;padding:2px 4px;border-radius:0 6px 0 0}
+.rail6 .photo6 img+small,.tiles6 button:not(:first-child) .photo6 img+small{display:none}
+.rail6 strong{font-size:15px}
+.rail6 button.more6{color:var(--blue);justify-content:space-between;font-size:14px}
+.press button:nth-child(2){animation-delay:.04s}.press button:nth-child(3){animation-delay:.08s}.press button:nth-child(4){animation-delay:.12s}.press button:nth-child(5){animation-delay:.16s}
+@media(max-width:1130px){.newspaper{grid-template-columns:1fr}.rail6{position:static;display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.rail6 h2{grid-column:1/-1}.rail6 .photo6{width:25%}.primary6{grid-template-columns:minmax(0,1.55fr) minmax(285px,1fr)}}
+@media(max-width:800px){.shell .stack.view1,.shell .stack.view2,.shell .stack.view4,.primary6,.rail6{grid-template-columns:1fr}.side6{position:static}.sectionbar{gap:12px;margin-bottom:16px}.sectionbar button{font-size:clamp(14px,4.1vw,21px);letter-spacing:-.45px;gap:4px;padding-bottom:10px}.sectionbar button small,.sectionbar>small{display:none}.copy6 h2{font-size:29px}.copy6 p{font-size:16px}.tiles6 button:first-child{display:flex}.tiles6 button:first-child .photo6,.tiles6 button:not(:first-child) .photo6{width:32%;flex:none;aspect-ratio:1.15;margin:0}.tiles6 button:first-child .painting{background-size:auto 202%}.tiles6 button:first-child strong{font-size:16px}.tiles6 p{display:none}.shell .reading .title{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}.reading .back5{font-size:13px;padding:6px 10px;margin-bottom:0}.reading .title .date{font-size:12px;gap:4px}}
+
+
+.sketch6{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 100% 0%,#88cdd6,transparent 63%),repeating-radial-gradient(circle at 90% 100%,transparent 0 10px,#ffffff1c 11px 12px),linear-gradient(140deg,#304861,#206363);color:#f9fffa}
+.shot1 .sketch6{background-color:#332671;filter:hue-rotate(55deg)}
+.shot2 .sketch6{filter:hue-rotate(185deg)}
+.shot3 .sketch6{filter:hue-rotate(280deg)}
+.sketch6 svg{width:48%;height:48%;filter:drop-shadow(1px 5px 9px #12243242)}
+.photo6:has(.sketch6) small{font-size:11px}
+.rail6 .photo6:has(.sketch6) small,.tiles6 button:not(:first-child) .photo6:has(.sketch6) small{font-size:10px}
+
+
+/* Keep Vietnamese diacritics in one font family. */
+.shell .cockpit .hero h1,#welcome .intro h1,.press .copy6 h2{
+ font-family:"Times New Roman","Noto Serif","Liberation Serif",serif;
+ font-weight:700;letter-spacing:-.035em;line-height:1.16
+}
+/* Keep the selector in a separate row from the dial at every panel width. */
+:is(#welcome,.study) .widgets .focus{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(78px,34%);
+ grid-template-rows:auto auto auto;align-items:center;gap:8px 6px
+}
+:is(#welcome,.study) .focusTitle{grid-area:1/1/2/3;flex-wrap:wrap}
+:is(#welcome,.study) .focus .digits{grid-area:2/1;margin:0;align-self:end}
+:is(#welcome,.study) .focus .actions{grid-area:3/1;flex-wrap:wrap;gap:6px}
+:is(#welcome,.study) .focus :is(.ring,.duration){
+ position:static;grid-area:2/2/4/3;width:100%;max-width:112px;justify-self:center;
+ aspect-ratio:1;transform:none;pointer-events:none
+}
+:is(#welcome,.study) .focus .ring{transform:rotate(-90deg)}
+:is(#welcome,.study) .focus .duration{font-size:21px}
+:is(#welcome,.study) .focus .begin{padding:7px 10px;gap:5px}
+:is(#welcome,.study) .focus .round{width:32px;height:32px}
+

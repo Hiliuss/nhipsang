@@ -4,19 +4,29 @@ on:
     - cron: '17,47 * * * *'
   workflow_dispatch:
   push:
-    paths: ['scripts/news.py','.github/workflows/news.yml']
+    paths: ['scripts/news.py','scripts/read_vi.py','.github/workflows/news.yml']
 permissions:
   contents: write
 concurrency: refresh-news
 jobs:
   rss:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/nhip-vi
+          key: reader-argos-en-vi-v1-9
       - run: |
+          cp news.json previous.json
           python3 scripts/news.py
-          git add news.json
+          python -m pip install -q ctranslate2==4.6.0 sentencepiece==0.2.1 cryptography==46.0.5 trafilatura==2.0.0
+          python -u scripts/read_vi.py news
+          git add news.json reader/news
           git config user.name "Nhịp Sáng"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet || (git commit -m "Update RSS news index" && git pull --rebase && git push)

@@ -97,6 +97,7 @@ def protect(a,parts,**extra):
 def process():
  global sp,mt
  rows=data['articles']
+ photo_count=0;illustrated=0
  todo=[];upgrade=[]
  for a in rows:
   b=old.get(a['url'],{})
@@ -131,6 +132,8 @@ def process():
    a=jobs[j];parts=j.result()
    if parts:
     parts,heads,pictures=parts
+    photo_count+=len(pictures)
+    illustrated+=int(bool(pictures))
     extra={'headings':heads,'pictures':pictures}
     a['layout']=3
     if english(a):
@@ -144,6 +147,7 @@ def process():
  for f in ROOT.glob('*.bin'):
   if f.stem not in keep:f.unlink()
  if news:print('New layout',sum(a.get('layout')==3 for a in rows),'bilingual',sum(english(a) and a.get('layout')==3 for a in rows))
+ print('Inline photos',photo_count,'across',illustrated,'newly processed stories')
  print('Coverage',len(rows),sum(english(a) for a in rows),sum(bool(a.get('titleVi')) for a in rows),sum(bool(a.get('reader')) for a in rows))
  FILE.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
 process()

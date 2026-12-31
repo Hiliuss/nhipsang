@@ -1,0 +1,22 @@
+name: Game desk
+on:
+  schedule:
+    - cron: '9,39 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['scripts/games.py','.github/workflows/games.yml']
+permissions:
+  contents: write
+concurrency: refresh-games
+jobs:
+  rss:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 scripts/games.py
+          git add games.json
+          git config user.name "Nhịp Sáng"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || (git commit -m "Update RSS games index" && git pull --rebase && git push)

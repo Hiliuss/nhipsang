@@ -25,7 +25,7 @@ jobs:
           cp news.json previous.json
           python3 scripts/news.py
           python -m pip install -q ctranslate2==4.6.0 sentencepiece==0.2.1 cryptography==46.0.5 trafilatura==2.0.0
-          python -m pip install -q "spacy==3.8.7" "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" || echo 'Using local rules for entity protection'
+          python -m pip install -q "setuptools==80.9.0" "click==8.1.8" "spacy==3.8.7" "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" || echo 'Using local rules for entity protection'
           python -u scripts/read_vi.py news
           git add news.json reader/news
           git config user.name "Nhịp Sáng"

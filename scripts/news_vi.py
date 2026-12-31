@@ -4,19 +4,19 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 EDITS=json.loads(Path(__file__).with_name('news_edits.json').read_text(encoding='utf8'))
-ENGINE='nllb-news-v2'
+ENGINE='nllb-news-v3'
 nlp=None
 def start():
  global nlp
  try:
   import en_core_web_sm
   nlp=en_core_web_sm.load(disable=['tagger','parser','attribute_ruler','lemmatizer'])
- except ImportError:
-  print('Using built-in name rules')
+ except ImportError as error:
+  print('Using built-in name rules',repr(error))
  else:print('News NER ready')
 
 # Exact phrases take precedence over the statistical recognizer.
-terms="""Rose Parade|Tournament of Roses|The White House|The New York Times|The Washington Post|The Guardian|Wall Street Journal|The Hacker News|Google DeepMind|Google Cloud|Google Play|Gemini 4|OpenAI|Anthropic|ChatGPT|Microsoft|Windows|Apple|Amazon|Android|Facebook|YouTube|Meta AI|Meta|Google|TikTok|iPhone|WhatsApp|Instagram|Chrome|Disney|Netflix|Tesla|GitHub|Cloudflare|Nvidia|NVIDIA|Citrix NetScaler|Trellix HX Console|Trellix HX|VMware vCenter|PaperCut NG|PaperCut|SOCRadar|Zoho|HaloPSA|Halo2Shell|Alexandr Wang|Seyi Vibez|Elon Musk|Donald Trump|Taylor Swift|Bill Gates|Tim Cook|Zelensky|Liverpool|Manchester United|Manchester City|Real Madrid|Arsenal|Chelsea|Sussex|Kashmir|California|New York|New Jersey|Los Angeles|San Francisco|Washington|London|Northern Ireland|United Kingdom""".split('|')
+terms="""Al Jazeera|Al-Tayeb Hassan|Andrew Mountbatten Windsor|New Mexico|Epstein|Gedaref|Rose Parade|Tournament of Roses|The New York Times|The Washington Post|The Guardian|Wall Street Journal|The Hacker News|Google DeepMind|Google Cloud|Google Play|Gemini 4|OpenAI|Anthropic|ChatGPT|Microsoft|Windows|Apple|Amazon|Android|Facebook|YouTube|Meta AI|Meta|Google|TikTok|iPhone|WhatsApp|Instagram|Chrome|Disney|Netflix|Tesla|GitHub|Cloudflare|Nvidia|NVIDIA|Citrix NetScaler|Trellix HX Console|Trellix HX|VMware vCenter|PaperCut NG|PaperCut|SOCRadar|Zoho|HaloPSA|Halo2Shell|Alexandr Wang|Seyi Vibez|Elon Musk|Donald Trump|Taylor Swift|Bill Gates|Tim Cook|Zelensky|Liverpool|Manchester United|Manchester City|Real Madrid|Arsenal|Chelsea|Sussex|Kashmir|California|New York|New Jersey|Los Angeles|San Francisco|Washington|London|Northern Ireland|United Kingdom""".split('|')
 known=re.compile(r'(?<!\w)(?:'+'|'.join(re.escape(x) for x in sorted(terms,key=len,reverse=True))+r')(?!\w)')
 special=re.compile(r'(?<!\w)(?:CVE-\d{4}-\d{4,}|[A-Za-z]\w*(?:[a-z][A-Z]|\d[A-Za-z])\w*|[A-Z]{2,}[A-Z0-9-]*|[A-Za-z]+-\d+)(?!\w)')
 common={'US','UK','EU','UN','U.S.','U.K.','the US','the UK','the EU','the UN','United States','the United States','New Year','New Year’s Day','New Year’s','Christmas','East Coast','West Coast','Summer','Winter','English','Chinese','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','January','February','March','April','May','June','July','August','September','October','November','December'}
@@ -32,7 +32,7 @@ def entities(s,doc=None):
   ranges.append((a,b))
  if doc is not None:
   for e in doc.ents:
-   if e.label_ in ('PERSON','PRODUCT','ORG','WORK_OF_ART','EVENT','FAC') and len(e.text.split())<=6 and not any(z in e.text for z in ('\n',',',':')):
+   if e.label_ in ('PERSON','PRODUCT','ORG','WORK_OF_ART','EVENT','FAC') and len(e.text.split())<=5 and not re.search(r'\b(?:of|to|and|on|for|from|in|after|before|with|at|the)\b',e.text.lstrip(' ').removeprefix('the ')) and not any(z in e.text for z in ('\n',',',':')):
     mark(e.start_char,e.end_char)
  for m in known.finditer(s):mark(*m.span())
  for m in special.finditer(s):mark(*m.span())

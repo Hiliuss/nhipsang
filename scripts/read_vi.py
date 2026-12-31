@@ -20,6 +20,9 @@ m/crHc4Ax7QZuArG4OoT8LW/aItWWpggttCsmHpA6PzhAgMBAAE=
 ROOT=Path('reader')/sys.argv[1]
 ROOT.mkdir(parents=True,exist_ok=True)
 FILE=Path(sys.argv[1]+'.json')
+news=sys.argv[1]=='news'
+if news:import news_vi as editor
+engine=editor.ENGINE if news else 'nllb'
 data=json.loads(FILE.read_text())
 old={x['url']:x for x in json.loads(Path('previous.json').read_text())['articles']} if Path('previous.json').exists() else {}
 def english(a):return a.get('vi',a['source'] not in ('BBC News','The Hacker News'))==False
@@ -33,7 +36,7 @@ def init():
    urllib.request.urlretrieve(url,path.with_suffix('.download'))
    path.with_suffix('.download').replace(path)
  return sentencepiece.SentencePieceProcessor(model_file=str(model/'sentencepiece.bpe.model')),ctranslate2.Translator(str(model),device='cpu',compute_type='int8',intra_threads=min(4,os.cpu_count() or 2))
-def translate(lines):
+def translate(lines,beam=1):
  tokens=[];indices=[]
  for i,s in enumerate(lines):
   for phrase in re.split(r'(?<=[.!?])\s+(?=[A-Z0-9“"])',s):
@@ -43,7 +46,7 @@ def translate(lines):
     tokens.append(['eng_Latn']+ids[:n]+['</s>']);indices.append(i);ids=ids[n:]
  result=['']*len(lines)
  if tokens:
-  batch=mt.translate_batch(tokens,target_prefix=[['vie_Latn'] for _ in tokens],max_batch_size=1200,batch_type='tokens',beam_size=1,max_decoding_length=220,no_repeat_ngram_size=5)
+  batch=mt.translate_batch(tokens,target_prefix=[['vie_Latn'] for _ in tokens],max_batch_size=1200,batch_type='tokens',beam_size=beam,max_decoding_length=220,no_repeat_ngram_size=5)
   for i,t in zip(indices,batch):
    result[i]+=' '+sp.decode(t.hypotheses[0][1:]).replace('▁',' ').strip()
  return [s.strip() for s in result]
@@ -66,19 +69,24 @@ def fetch(a):
     if r.headers.get_content_type()!='text/html':return []
     page=r.read(3500000)
    time.sleep(.35)
+  if news:
+   xml=trafilatura.extract(page,include_comments=False,include_tables=False,include_links=False,favor_precision=False,output_format='xml')
+   if xml:
+    parts,heads=editor.layout(xml,a['title'])
+    if sum(map(len,parts))>190:return (parts,heads)
   text=trafilatura.extract(page,include_comments=False,include_tables=False,include_links=False,favor_precision=False,output_format='txt') or ''
   parts=[]
   for part in text.splitlines():
    s=' '.join(part.split())
    if len(s)<10 or s==a['title'] or s in parts or re.match(r'^(Sign up|Subscribe|Read more|Xem thêm|Đọc thêm|Advertisement|Follow us|Related articles|Quảng cáo|Click here|Skip to|[\w ]{1,20} photo:)',s,re.I):continue
    parts.append(s)
-  return parts if sum(map(len,parts))>190 else []
+  return ((parts,[]) if news else parts) if sum(map(len,parts))>190 else []
  except Exception:return []
-def protect(a,parts):
+def protect(a,parts,**extra):
  key=secrets.token_bytes(32)
  nonce=secrets.token_bytes(12)
  wrap=PUBLIC.encrypt(key,padding.OAEP(mgf=padding.MGF1(hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
- body=json.dumps(dict(url=a['url'],parts=parts),ensure_ascii=False).encode()
+ body=json.dumps(dict(url=a['url'],parts=parts,**extra),ensure_ascii=False).encode()
  blob=wrap+nonce+AESGCM(key).encrypt(nonce,body,None)
  token=hashlib.sha256(blob).hexdigest()
  (ROOT/(token+'.bin')).write_bytes(blob)
@@ -89,31 +97,49 @@ def process():
  todo=[]
  for a in rows:
   b=old.get(a['url'],{})
-  if english(a) and b.get('engine')!='nllb':
+  if english(a) and (b.get('engine')!=engine or (news and (a['title']!=b.get('title') or a['summary']!=b.get('summary')))):
    for k in ('reader','titleVi','summaryVi'):a.pop(k,None)
    b={}
   if a['title']==b.get('title') and a['summary']==b.get('summary'):
-   for k in ['reader','titleVi','summaryVi','engine']:
+   for k in ['reader','titleVi','summaryVi','engine','layout','editedTitle']:
     if b.get(k):a[k]=b[k]
-  if not a.get('reader') or not (ROOT/(a['reader']+'.bin')).is_file():todo.append(a)
+  if (news and a.get('layout')!=2) or not a.get('reader') or not (ROOT/(a['reader']+'.bin')).is_file():todo.append(a)
  en=[a for a in rows if english(a) and not a.get('titleVi')]
  with cf.ThreadPoolExecutor(10) as pool:
   jobs={pool.submit(fetch,a):a for a in todo}
   if en or any(english(a) for a in todo):
    sp,mt=init()
    print('Model ready',len(en),flush=True)
-   texts=translate([s for a in en for s in (a['title'],a['summary'])])
-   for i,a in enumerate(en):a['titleVi'],a['summaryVi']=texts[2*i:2*i+2];a['engine']='nllb'
+   if news:editor.start()
+   lines=[s for a in en for s in (a['title'],a['summary'])]
+   texts=editor.translate(lines,lambda x:translate(x,3)) if news else translate(lines)
+   for i,a in enumerate(en):
+    a['titleVi'],a['summaryVi']=texts[2*i:2*i+2];a['engine']=engine
+    if news:
+     edit=editor.EDITS.get(a['title'])
+     if edit:
+      a['titleVi']=edit['vi']
+      if edit['summary']==a['summary']:a['summaryVi']=edit['lead']
+      a['editedTitle']=True
    print('Headlines translated',flush=True)
   for i,j in enumerate(cf.as_completed(jobs)):
    a=jobs[j];parts=j.result()
    if parts:
-    if english(a):parts=translate(parts)
-    protect(a,parts)
+    extra={}
+    if news:
+     parts,heads=parts
+     extra['headings']=heads
+     a['layout']=2
+     if english(a):
+      extra['originals']=parts
+      parts=editor.translate(parts,translate)
+    elif english(a):parts=translate(parts)
+    protect(a,parts,**extra)
    if i%20==0:print('Processed',i+1,'of',len(todo),flush=True)
  keep={a.get('reader') for a in rows+list(old.values())}
  for f in ROOT.glob('*.bin'):
   if f.stem not in keep:f.unlink()
+ if news:print('New layout',sum(a.get('layout')==2 for a in rows),'bilingual',sum(english(a) and a.get('layout')==2 for a in rows))
  print('Coverage',len(rows),sum(english(a) for a in rows),sum(bool(a.get('titleVi')) for a in rows),sum(bool(a.get('reader')) for a in rows))
  FILE.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
 process()

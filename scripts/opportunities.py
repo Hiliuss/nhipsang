@@ -29,7 +29,7 @@ for slug, topic in sources.items():
             link = data.get('link','').split('?')[0]
             if not title or not re.fullmatch(r'https://weworkremotely\.com/remote-jobs/[^/ ]+/?', link):
                 continue
-            if re.search(r'\b(engineer|developer|devops|sysadmin|programmer|IT support|software architect|cybersecurity|full.stack|systems administrator)\b',title,re.I):
+            if re.search(r'\b(engineer|developer|trader|forex|crypto|python|coding|qa tester|programming|backend|frontend|data scientist|ML trainer|devops|sysadmin|programmer|IT support|software architect|cybersecurity|full.stack|systems administrator)\b',title,re.I):
                 continue
             try:
                 at = email.utils.parsedate_to_datetime(data['pubdate']).astimezone(dt.timezone.utc)
@@ -37,7 +37,13 @@ for slug, topic in sources.items():
                 continue
             if not 0 <= (now-at).total_seconds() < 30*86400:
                 continue
-            items.setdefault(link,dict(title=title[:200],url=link,topic=topic,at=at.isoformat(),
+            expires=data.get('expires_at','')
+            try:
+                expiry = dt.datetime.fromisoformat(expires.replace('Z','+00:00'))
+                if not expiry.tzinfo: expiry=expiry.replace(tzinfo=dt.timezone.utc)
+                if expiry < now: continue
+            except ValueError: expiry = None
+            items.setdefault(link,dict(title=title[:200],url=link,topic=topic,at=at.isoformat(),country=data.get('country','')[:120],until=expiry.isoformat() if expiry else '',
                 region=(data.get('region') or data.get('location') or '')[:170],
                 kind=(data.get('type') or data.get('job_type') or '')[:50]))
         print(slug, len(items), list(data.keys())[:18])

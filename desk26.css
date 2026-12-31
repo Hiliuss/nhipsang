@@ -1,0 +1,84 @@
+#root .personal26 .ctrl26,#root .save26,#root .filters26{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#root .personal26 .ctrl26{justify-content:space-between}
+#root .personal26 .ctrl26 span{background:var(--soft);font-size:13px;padding:6px 10px;border-radius:24px;font-weight:700;color:var(--ink)}
+#root .personal26 small,#root .save26 small{font-size:13px;line-height:1.45;color:var(--sub)}
+#root .personal26 input{min-height:44px;min-width:0;font-size:16px}
+#root .personal26 .lookup12 button{min-width:44px;min-height:44px}
+#root .personal26 .watchlist19{max-height:452px;margin-top:8px}
+#root .asset26{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 8px;align-items:center;border-bottom:1px solid var(--line)}
+#root .asset26:last-child{border-bottom:0}
+#root .personal26 .quote26{display:grid;min-width:0;gap:2px 7px;grid-template-columns:minmax(0,1fr) minmax(0,.64fr) minmax(96px,1.25fr);padding:11px 0;min-height:66px;border:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#root .quote26>span{display:block;min-width:0}
+#root .quote26>span small{display:block;font-weight:500}
+#root .quote26>b{font-size:15px}
+#root .quote26>small{font-size:12px}
+#root .quote26>small strong{font-size:13px}
+#root .personal26 .pin26,#root .save26 button,#root .filters26 button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:0;border:none;border-radius:13px;background:none;color:var(--sub);font-size:14px;font-weight:700;line-height:1.4;width:auto}
+#root .filters26 button,#root .save26 button{padding:9px 14px;background:var(--soft);color:var(--ink)}
+#root .filters26 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#root .personal26 .pin26[aria-pressed=true],#root .save26 button[aria-pressed=true]{color:var(--blue);background:var(--chip)}
+#root .personal26 button:hover,#root .save26 button:hover{text-decoration:underline;color:var(--blue)}
+#root .personal26 .pin26:hover,#root .save26 button:hover{background:var(--chip)}
+#root .save26{padding:16px 0 0}
+#root :is(.personal26,.save26,.compare26) :is(button,input,select,summary):focus-visible{outline:2px solid var(--blue);outline-offset:-2px;scroll-margin:110px 0}
+@media(min-width:751px) and (max-width:960px){#root .personal26 .watchlist19{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px),(min-width:961px) and (max-width:1150px){
+#root .personal26 .quote26{grid-template-columns:minmax(0,1fr) 0 minmax(109px,1.4fr);gap:2px}
+#root .personal26 .quote26 .spark12{display:none}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .personal26 button,body:not(.still) .save26 button{transition:background-color .16s,color .16s}body:not(.still) .pin26[aria-pressed=true] svg{animation:pin26 .26s ease-out}@keyframes pin26{from{transform:scale(.74) rotate(-20deg)}65%{transform:scale(1.12)}}}
+#root .save26 [role=status],#root .save26 .editor26{width:100%}
+#root .save26 .editor26{background:var(--soft);padding:16px;border:1px solid var(--line);border-radius:16px;color:var(--ink)}
+#root .save26 .editor26 label{display:grid;gap:7px;min-width:0;font-weight:700;font-size:14px}
+#root .fields26{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px}
+#root .fields26 :is(select,input){width:100%;min-width:0;min-height:46px;line-height:1.5;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:16px;padding:8px 10px}
+#root .editor26 small{display:block;margin:12px 0}
+#root .editor26 [role=alert]{color:var(--neg);font-weight:700}
+#root .editor26 .acts26{display:flex;flex-wrap:wrap;gap:8px}
+#root .editor26 .acts26 button{background:var(--paper);color:var(--ink)}
+#root .editor26 .acts26 button[type=submit]{background:var(--ink);color:var(--paper)}
+#root .terminal20 .tag26,#root .save26 .tag26,#root .personal26 .hits26{grid-column:1/-1;grid-row:auto;display:flex;flex-wrap:wrap;align-items:center;text-align:left;gap:6px;font-size:13px;color:var(--sub);font-weight:600;margin:6px 0 0;line-height:1.45;overflow-wrap:anywhere}
+#root .personal26 .hits26,#root .tag26[data-hit=true]{color:var(--blue);background:var(--chip);border-radius:9px;padding:7px 9px}
+
+#root .compare26{--a26:#1853c2;--b26:#a24612;background:var(--paper);margin:16px 0 0;border:1px solid var(--line);border-radius:20px;overflow:hidden;font-variant-numeric:tabular-nums}
+html[data-night=true] #root .compare26{--a26:#86caff;--b26:#ffb578}
+#root .compareToggle26{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:64px;padding:14px clamp(14px,2vw,28px);font-size:clamp(17px,2vw,21px);font-weight:800;line-height:1.4;letter-spacing:-.03em;color:var(--ink)}
+#root .compareToggle26>svg{color:var(--blue);flex-shrink:0}
+#root .compareToggle26>svg:last-child{margin-left:auto}
+#root .compareToggle26[aria-expanded=true]>svg:last-child{transform:rotate(180deg)}
+#root .compareToggle26 span{font-size:13px;letter-spacing:0;font-weight:600;color:var(--sub);margin-left:6px}
+#root .compare26 .content26{padding:0 clamp(15px,2vw,28px) 20px}
+#root .split26{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,2fr);gap:clamp(14px,2.7vw,48px);margin-top:18px}
+#root .tools26 .fields26{grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+#root .tools26 label{display:grid;gap:6px;font-size:14px;font-weight:700;min-width:0}
+#root .tools26 select{text-overflow:ellipsis}
+#root .tools26 .filters26 button{padding-inline:11px}
+#root .compare26 p,#root .data26 summary{font-size:14px;line-height:1.6;color:var(--sub);margin:14px 0 0}
+#root .compare26 summary{min-height:44px;color:var(--blue);cursor:pointer;font-weight:700;display:flex;align-items:center;gap:6px}
+#root .compare26 summary:before{content:"+"}
+#root .compare26 details[open] summary:before{content:"−"}
+#root .graph26{border-radius:18px;background:var(--soft);padding:clamp(14px,1.8vw,24px);min-width:0}
+#root .pair26{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#root .pair26 button{display:flex;flex-wrap:wrap;align-items:center;font-weight:800;line-height:1.4;font-size:16px;gap:3px 12px;background:none;color:var(--a26);padding:0;text-align:left;min-height:44px;overflow-wrap:anywhere}
+#root .pair26 button:nth-child(2){color:var(--b26)}
+#root .pair26 button span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#root .pair26 button i{width:22px;border-top:3px solid currentColor}
+#root .pair26 button:nth-child(2) i{border-top-style:dashed}
+#root .pair26 button b{color:currentColor;font-size:clamp(17px,2.2vw,24px)}
+#root .pair26 button small{width:100%;font-size:14px;color:var(--sub)}
+#root .plot26{margin-block:18px 10px;display:flex;gap:10px;height:clamp(155px,20vw,235px);color:var(--sub);padding-right:5px}
+#root .axis26,#root .dates26{display:flex;justify-content:space-between;font-size:13px;gap:6px;color:var(--sub)}
+#root .axis26{flex-direction:column;text-align:right;padding-block:3px;min-width:52px}
+#root .line26{flex:1;position:relative}
+#root .line26 svg,#root .line26 input{position:absolute;display:block;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:crosshair}
+#root .line26 input{opacity:0;touch-action:pan-y}
+#root .line26:focus-within{outline:2px solid var(--blue);outline-offset:5px}
+.guide26{position:absolute;inset-block:0;width:1px;background:var(--sub)}
+.guide26 i{position:absolute;left:0;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--a26);border:2px solid var(--paper)}
+.guide26 i+i{border-radius:3px;background:var(--b26)}
+#root .dates26 strong{color:var(--ink)}
+#root .data26 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;overflow-wrap:anywhere}
+#root .data26 :is(th,td){text-align:right;color:var(--ink);padding:10px 3px;border-bottom:1px solid var(--line)}
+#root .data26 th:first-child{text-align:left}
+@media(max-width:800px){#root .split26{grid-template-columns:minmax(0,1fr)}#root .tools26 .fields26{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}#root .compareToggle26 span{display:none}}
+@media(max-width:500px){#root .dates26 span{display:none}#root .dates26{justify-content:center}#root .compare26 .filters26 button{padding:8px 9px;font-size:13px}#root .compare26 .filters26{gap:8px}#root .pair26 button{display:grid;min-width:0;grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .compare26 .content26{animation:desk26 .24s ease-out}body:not(.still) .compare26 button{transition:background-color .16s,color .16s}@keyframes desk26{from{opacity:0;transform:translateY(-5px)}}}

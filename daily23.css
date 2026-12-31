@@ -1,0 +1,203 @@
+/* Nhịp Sáng — nhật ký, trợ lý và điều hướng */
+#root .mast19 nav .more23{display:none}
+#root .mast19 nav button{padding-inline:clamp(10px,1vw,16px)}
+#root .atlas19 .switch23{display:inline-flex;max-width:100%;gap:4px;padding:4px;border-radius:16px;background:var(--soft);align-items:center}
+#root .atlas19 .switch23 button,#root .other23 button{display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--sub);gap:8px;min-height:44px;padding:0 16px;font-size:14px;font-weight:700;border-radius:12px}
+#root .atlas19 .switch23 button[aria-pressed=true]{color:var(--ink);background:var(--paper);box-shadow:0 2px 5px #00000012}
+.plan23 strong{background:var(--chip);color:var(--blue);padding:2px 7px;border-radius:8px}
+#root .other23{background:var(--paper);width:min(460px,100%);color:var(--ink);border:0;border-radius:24px;margin:auto auto 0;padding:20px 20px max(env(safe-area-inset-bottom),24px)}
+#root .other23>div>div{display:flex;align-items:center;justify-content:space-between;font-size:23px}
+#root .other23>div>button{width:100%;color:var(--ink);font-size:18px;min-height:64px;gap:16px;border-top:1px solid var(--line);border-radius:0;justify-content:start}
+#root .other23>div>button[aria-current]{color:var(--blue)}
+.other23 button svg:last-child{margin-left:auto}
+#root :is(.other23,.entry23)::backdrop{background:#07132a94;backdrop-filter:blur(5px)}
+#root .studio23{color:var(--ink);font-size:16px;line-height:1.55;--curve23:22px;--space23:clamp(18px,2vw,34px);--gap23:clamp(14px,1.35vw,24px);padding:8px 0 24px;font-variant-numeric:tabular-nums}
+.studio23 *{min-width:0}
+#root .studio23 :is(.title23,.flex23,.hint23,.links23),#root .studio23 .panel23>h2,#root .studio23 .flex23 h2{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#root .studio23 :is(.title23,.flex23){justify-content:space-between}
+#root .studio23 .title23{margin:20px 0 26px}
+#root .studio23 h1{color:var(--ink);font-size:clamp(46px,5.1vw,80px);line-height:1.12;letter-spacing:-.065em;font-weight:810;margin:0}
+#root .studio23 h1 em{font:italic 1.09em/1 var(--serif);letter-spacing:-.065em;color:var(--mint)}
+#root .agents23 h1 em{color:var(--spot)}
+#root .studio23 :is(.title23>span,.panel23>p,.hint23,small,.entry23 p,.trend23 span){color:var(--sub)}
+#root .studio23 :is(.title23>span,.panel23>p,.entry23 p){font-size:15px;line-height:1.65}
+#root .studio23 :is(.hint23,small,.trend23 span){font-size:14px;line-height:1.5}
+#root .studio23 :is(.panel23>h2,.flex23 h2){font-size:clamp(20px,1.63vw,27px);letter-spacing:-.035em;line-height:1.32;margin:0;font-weight:780;color:var(--ink)}
+#root .studio23 .panel23>h3{margin:20px 0 8px;color:var(--ink);font-size:18px}
+#root .studio23 :is(.date23,.switch23,.panel23,.entry23,.hint23,.sun23) button:where(:not(.profile12 button,.range20 button)){display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:14px;line-height:1.4;cursor:pointer;color:var(--ink);background:none;border:0;padding:8px 10px;border-radius:12px}
+#root .studio23 :is(.flex23,.date23)>button{min-width:44px}
+#root .studio23 :is(.panel23,.hint23,.entry23,.sun23) button.cta23{padding:13px 19px;background:var(--ink);color:var(--paper);min-height:48px;border-radius:14px;font-size:15px}
+#root .studio23 :is(.cta23,.link23) svg{flex-shrink:0}
+#root .studio23 :is(.panel23,.hint23) button.link23,#root .studio23 .hint23 button,#root .studio23 a{color:var(--blue);font-weight:700}
+#root .studio23 .links23{margin:15px 0 0;gap:8px 20px}
+#root .studio23 .links23 a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:14px}
+.links23 svg{width:16px}
+#root .studio23 button:disabled{opacity:.45;cursor:default}
+#root .studio23 .hint23{margin:16px 0;gap:6px 10px}
+.hint23 [role=status]{color:var(--pos);font-weight:700}
+.hint23 button{margin-left:auto}
+#root .studio23 :is(.panel23,.entry23){padding:var(--space23);border:1px solid var(--line);background:var(--paper);border-radius:var(--curve23);box-shadow:0 5px 22px #192b3805;color:var(--ink);overflow-wrap:anywhere;margin:0}
+#root .studio23 .date23{display:flex;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:3px}
+#root .date23 label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;position:relative;min-height:44px}
+.date23 label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.date23 label:focus-within{outline:2px solid var(--blue)}
+.date23 input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.healthGrid23,.wellGrid23,.agentGrid23,.rail23,.tilesHealth23,.fields23,.metrics23,.outcome23,.agentsRow23{display:grid;gap:var(--gap23)}
+.healthGrid23{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.wellGrid23,.marketCoach23{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}
+.agentGrid23:not(.marketCoach23){grid-template-columns:minmax(0,1fr) minmax(0,1.18fr)}
+.agentGrid23,.rail23{align-items:start}
+.tilesHealth23{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sun23{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(115deg,#0d383b,#11645b 60%,#549680);padding:var(--space23);border-radius:var(--curve23);min-height:263px}
+.nature23{position:absolute;bottom:0;right:0;height:83%;max-width:100%;z-index:-2;overflow:visible}
+.sun23:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0c3a3bf2,#0c3a3bbb 43%,transparent 80%);z-index:-1}
+#root .sun23 .sunCopy23{display:flex;align-items:flex-start;flex-direction:column;height:100%;gap:15px;color:white}
+.sunCopy23 span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650}
+#root .sunCopy23 h2{color:white;margin:0;max-width:12ch;font-size:clamp(26px,2.3vw,39px);line-height:1.2;letter-spacing:-.045em}
+#root .studio23 .sun23 button.cta23{margin-top:auto;background:#e1ffcb;color:#0b433b}
+.tone23{--tone23:#7967dc}.tone23.t1{--tone23:#03836c}.tone23.t2{--tone23:#e47c29}.tone23.t3{--tone23:#367de0}.tone23.t4{--tone23:#b2476f}.tone23.t5{--tone23:#ce8b1d}
+#root .tilesHealth23 button{display:flex;flex-direction:column;justify-content:space-between;gap:15px;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:clamp(13px,1.35vw,23px);color:var(--ink);text-align:left}
+#root .tilesHealth23 button[aria-pressed=true]{background:color-mix(in srgb,var(--tone23) 10%,var(--paper));border-color:var(--tone23);box-shadow:inset 0 0 0 1px var(--tone23)}
+.tilesHealth23 span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.tilesHealth23 svg,.wellGrid23 h2 svg{color:color-mix(in srgb,var(--tone23,var(--mint)) 75%,var(--ink));flex-shrink:0}
+.tilesHealth23 b{font-size:clamp(21px,1.95vw,30px);line-height:1.3;letter-spacing:-.045em}
+#root .tilesHealth23 small{font-weight:550;letter-spacing:0}
+.trend23{display:grid;gap:4px;margin:20px 0}
+.trend23 strong{font-size:clamp(23px,2vw,32px);letter-spacing:-.04em}
+.bars23{display:flex;align-items:flex-end;height:157px;gap:clamp(2px,.4vw,9px)}
+.bars23>div{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}
+#root .bars23 small{font-size:12px;font-weight:650}
+.bars23>div>div{width:100%;max-width:46px;height:105px;background:var(--tile);border-radius:8px;display:flex;align-items:end}
+.bars23 i,.goal23 i{display:block;width:100%;background:var(--tone23);border-radius:inherit}
+.goal23{height:9px;background:var(--soft);border-radius:12px;margin-bottom:16px;--tone23:var(--mint)}
+.goal23 i{height:100%}
+#root .studio23 summary{margin-top:14px;min-height:44px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;font-weight:700;cursor:pointer}
+#root .studio23 .panel23 button.line23{display:flex;width:100%;border-bottom:1px solid var(--line);border-radius:0;justify-content:space-between;text-align:left}
+#root .studio23 .entry23{position:fixed;inset:0;width:min(530px,96vw);max-height:91dvh;overflow:auto;margin:auto;padding:clamp(15px,3vw,28px)}
+#root .studio23 :is(.entry23,.panel23) label:not(.profile12 label){display:flex;flex-direction:column;gap:6px;margin:16px 0 0;color:var(--ink);font-size:14px;font-weight:700}
+#root .studio23 :is(input,textarea,select):not(.date23 input,.plot20 input,.profile12 input,[type=checkbox]){width:100%;height:47px;min-width:0;box-sizing:border-box;border:1px solid var(--line);background:var(--tile);color:var(--ink);padding:10px 12px;border-radius:12px;font:500 16px/1.5 var(--ui9)}
+#root .studio23 textarea:not(.date23 input,.plot20 input,.profile12 input,[type=checkbox]){height:95px;resize:vertical}
+.fields23,.metrics23,.outcome23{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.entry23 fieldset{padding:0;border:none;margin:20px 0}
+.entry23 legend{margin-bottom:10px;font-size:14px;font-weight:700}
+.mood23{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#root .studio23 .entry23 .mood23 button{padding:6px;background:var(--tile);border:1px solid var(--line);min-height:50px}
+#root .studio23 .entry23 .mood23 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#root .entry23 [role=alert]{color:var(--neg)}
+
+.agentsRow23{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 22px;gap:14px}
+#root .studio23 .role23{display:grid;position:relative;isolation:isolate;overflow:hidden;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:20px;gap:5px;text-align:left;padding:clamp(16px,1.7vw,26px);justify-items:start;--role:#603ab9;--glow:#b5a1fe}
+#root .studio23 .role1{--role:#085846;--glow:#6cdfab}
+#root .studio23 .role2{--role:#943916;--glow:#ffae6e}
+#root .studio23 .role3{--role:#153d95;--glow:#7db8ff}
+#root .studio23 .role23[aria-pressed=true]{background:linear-gradient(115deg,#10142c,var(--role));color:white;border-color:transparent;box-shadow:0 10px 18px -12px var(--role)}
+.motif23{position:absolute;right:0;top:0;stroke:var(--role);stroke-width:1.5;fill:none;width:53%;opacity:.23;z-index:-1;mask-image:linear-gradient(225deg,#000,transparent 86%)}
+.dark .motif23,.role23[aria-pressed=true] .motif23{stroke:var(--glow);opacity:.85}
+.role23 b{font-size:clamp(22px,2vw,32px);font-weight:800;letter-spacing:-.045em;margin-top:18px;line-height:1.2}
+.role23 span{font-size:14px;line-height:1.45;font-weight:550}
+#root .studio23 .panel23 .brief23{margin:17px 0;padding:16px 18px;background:var(--tile);border-radius:14px;line-height:1.6;font-size:15px}
+#root .brief23 p{color:var(--sub);margin:7px 0}
+#root .studio23 .panel23 .brief23 button{color:var(--blue);padding-left:0}
+.steps23{margin:14px 0;display:grid;gap:9px}
+#root .studio23 .panel23 .steps23 button,#root .studio23 .panel23 .job23{display:flex;align-items:center;justify-content:start;gap:14px;width:100%;text-align:left;padding:14px;border:1px solid var(--line);font-weight:550;line-height:1.55;font-size:15px}
+.steps23 span{display:grid;place-content:center;border-radius:50%;width:32px;height:32px;flex-shrink:0;color:var(--ink);background:var(--soft);font-weight:730}
+#root .studio23 .panel23 :is(.steps23 button,.job23,.line23)[aria-pressed=true]{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 8%,var(--paper))}
+.steps23 button[aria-pressed=true] span{background:var(--mint);color:var(--paper)}
+#root .studio23 .panel23 .job23{display:grid;gap:4px;margin:12px 0}
+.job23 em{font-style:normal;color:var(--blue);font-size:14px;font-weight:700;display:flex;gap:6px;align-items:center;margin-top:4px}
+#root .studio23 .panel23 label.check23{flex-direction:row;align-items:center;min-height:44px;margin-top:8px;gap:10px;cursor:pointer}
+.check23 input{width:21px;height:21px;accent-color:var(--mint)}
+#root .studio23 .price23{background:linear-gradient(125deg,#10192b,#163b71);border-radius:18px;color:#fff;padding:clamp(15px,1.6vw,24px)}
+#root .studio23 .price23 .flex23 h2{color:white}
+#root .studio23 .price23 small{color:#d4e6ff}
+.metrics23,.outcome23{gap:10px;margin:14px 0}
+.metrics23>div,.outcome23>div{padding:14px;background:var(--tile);border-radius:14px;display:grid;gap:4px;font-size:14px;color:var(--sub)}
+.metrics23 b,.outcome23 b{color:var(--ink);font-size:20px;letter-spacing:-.032em}
+.outcome23 p{grid-column:1/-1;font-size:14px;color:var(--sub)}
+.outcome23 .gain23{color:var(--pos)}.outcome23 .loss23{color:var(--neg)}
+#root .studio23 .panel23 .link23{margin:8px 0}
+#root .atlas19 .studio23 .switch23 button[aria-pressed=true]{color:var(--ink);background:var(--paper)}
+@media(max-width:1180px) and (min-width:741px){
+ #root .mast19{flex-wrap:wrap;padding:8px 0;gap:0}
+ #root .mast19 nav{order:3;width:100%}
+}
+@media(max-width:1050px){
+ .healthGrid23,.agentGrid23:not(.marketCoach23),.marketCoach23,.wellGrid23{grid-template-columns:minmax(0,1fr)}
+ .sun23{min-height:195px}
+ .sun23 .nature23{height:114%}
+ .tilesHealth23{gap:10px}
+ #root .studio23 .role23{padding:16px}
+ .agentsRow23{gap:10px}
+ .role23 span{font-size:13px}
+}
+@media(max-width:740px){
+ #root .atlas19 .mast19 nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #root .atlas19 .mast19 nav .extra23{display:none}
+ #root .atlas19 .mast19 nav .more23{display:flex}
+ #root .atlas19 .mast19 nav button small{font-size:12px}
+ #root .atlas19 .mast19 nav button{min-width:0}
+ #root .atlas19 #content9{scroll-padding-bottom:calc(85px + env(safe-area-inset-bottom))}
+ #root .studio23 :is(button,input,select,textarea){scroll-margin-bottom:calc(90px + env(safe-area-inset-bottom))}
+ #root #content9 .folio19:has(.plan23){display:grid;gap:16px;padding:14px 0}
+ #root .folio19 .plan23{width:100%}
+ #root .folio19 .plan23 button{flex:1;padding:6px;font-size:14px}
+ #root .studio23{--curve23:18px;--space23:16px;--gap23:14px}
+ #root .studio23 .title23{margin:12px 0 18px}
+ #root .studio23 .title23 h1{font-size:clamp(35px,8vw,48px)}
+ #root .studio23 .title23>span{font-size:14px}
+ #root .date23{margin-right:0}
+ #root .studio23 .date23>button{padding:0}
+ #root .date23 label{font-size:14px}
+ .agentsRow23{grid-template-columns:1fr 1fr;margin-bottom:16px}
+ #root .studio23 .role23{border-radius:16px;padding:14px}
+ .role23 b{margin-top:8px;font-size:21px}
+ .tilesHealth23{grid-template-columns:1fr 1fr;gap:9px}
+ #root .tilesHealth23 button{gap:10px;padding:14px}
+ .sun23{min-height:200px}
+ .sun23 .nature23{height:auto;width:108%;max-width:none;right:-8%}
+ #root .sun23 .sunCopy23 h2{font-size:25px;max-width:11ch}
+ #root .studio23 .hint23{font-size:13px}
+ #root .studio23 .bars23 small{font-size:11px}
+ .fields23{gap:0 9px;align-items:end}
+ .metrics23 b,.outcome23 b{font-size:17px}
+ .metrics23>div,.outcome23>div{padding:10px}
+ #root .studio23 .entry23{width:100%;margin:auto auto 0;border-radius:22px 22px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ #root .studio23 .panel23 .job23{padding:12px}
+ #root .studio23 .entry23 .flex23 button{padding-inline:10px}
+}
+@media(max-width:380px){
+ .wellness23 .title23 .date23{width:100%;justify-content:space-between}
+ .role23 span{font-size:12px}
+ #root .studio23 .role23{padding:12px}
+ .tilesHealth23 span{font-size:13px}
+ #root .studio23 .bars23 small{font-size:10px}
+ #root .studio23 .switch23 button{padding:7px}
+ .fields23{grid-template-columns:1fr}
+ .entry23 .fields23{grid-template-columns:1fr 1fr}
+ #root .atlas19 .mast19 nav button small{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) .studio23 :is(.nature23,.motif23,button){transition:transform .24s var(--ease),background-color .2s,color .2s}
+ body:not(.still) .studio23 button:active{transform:scale(.98)}
+ body:not(.still) .studio23 .role23:hover .motif23{transform:rotate(8deg) scale(1.15)}
+ body:not(.still) .studio23 .agentGrid23,body:not(.still) .studio23 .entry23[open],body:not(.still) .other23[open]{animation:arrive19 .32s var(--ease)}
+ body:not(.still) .studio23 .bars23 i{transform-origin:bottom;animation:grow23 .38s var(--ease)}
+ @keyframes grow23{from{transform:scaleY(.08)}to{transform:scaleY(1)}}
+}
+@media(hover:hover){#root .studio23 button:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--sub)}}
+
+#root .atlas19 .studio23 .panel23 label.check23:not(.profile12 label){flex-direction:row;justify-content:start;gap:10px;margin:6px 0 0}
+#root .atlas19 .coach23{display:flex;align-items:center;gap:8px;border:0;background:var(--tile);color:var(--blue);margin:14px 0;min-height:46px;font-size:15px;font-weight:700;border-radius:14px;padding:10px 14px}
+#root .studio23 .tilesHealth23 button{align-items:flex-start}
+#root .studio23 .tilesHealth23 button b{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+#root .studio23 .tilesHealth23 button small{display:inline}
+.studio23 .wellGrid23,.studio23 .rail23 section{scroll-margin-top:18px}
+#root .studio23 .hint23>svg{flex-shrink:0}
+#root .studio23 .entry23 input{min-height:45px}
+@media(max-width:740px){
+ #root .atlas19 #content9 .folio19:has(.plan23){grid-template-columns:minmax(0,1fr);justify-content:stretch}
+ #root .atlas19 #content9 .folio19 .plan23{display:flex;flex-direction:row;justify-content:stretch;min-width:100%;align-items:stretch}
+ #root .atlas19 .folio19 .plan23 button{white-space:nowrap;font-size:14px;gap:6px}
+ #root .studio23 .hint23{gap:8px}
+}
+@media(max-width:345px){#root .atlas19 .folio19 .plan23 button svg{display:none}}

@@ -130,13 +130,15 @@ async function vn30Snapshot(){
  }
  console.log('VNDIRECT checked',quotes.length)
  if(quotes.length===30){
+  const deadline=Date.now()+65000
   for(const x of quotes){
+   if(Date.now()>deadline)break
    const a=(await get('https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/GDKhoiNgoai.ashx?Symbol='+x.code+'&PageIndex=1&PageSize=5'))?.Data?.Data
-   if(x===quotes[0])console.log('CafeF',JSON.stringify(a?.[0]))
    if(!Array.isArray(a))break
-   const t=a.find(t=>t.Ngay===date.split('-').reverse().join('/'))
-   if(t&&Number.isFinite(t.GiaTriMuaRong)&&Math.abs(t.GiaTriMuaRong)<=(x.val*1.2)){
-    x.net=t.GiaTriMuaRong;x.flowSource='CafeF'
+   const valid=a.filter(t=>/^\d{2}\/\d{2}\/\d{4}$/.test(t.Ngay)&&[t.GtMua,t.GtBan,t.GTDGRong].every(Number.isFinite)&&Math.abs(t.GtMua-t.GtBan-t.GTDGRong)<1)
+   x.flows=valid.map(t=>({date:t.Ngay.split('/').reverse().join('-'),net:t.GTDGRong,buy:t.GtMua,sell:t.GtBan})).filter(t=>t.date<=date).sort((a,b)=>b.date.localeCompare(a.date))
+   if(x.flows[0]?.date===date){
+    x.net=x.flows[0].net;x.flowSource='CafeF'
    }
    await new Promise(r=>setTimeout(r,360))
   }

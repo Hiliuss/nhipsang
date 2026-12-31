@@ -2,13 +2,21 @@
 <html lang="vi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nhịp Sáng">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Nhịp Sáng · Bản tin cá nhân</title>
 <link rel="preload" href="./jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="./favicon.svg?v=reader21"><link rel="stylesheet" href="./site.css?v=reader21"><link rel="stylesheet" href="./pulse.css?v=reader21">
-<meta name="theme-color" content="#f7faf8"><link rel="stylesheet" href="./daily.css?v=reader21">
-<link rel="stylesheet" href="./news.css?v=reader21"><link rel="stylesheet" href="./game.css?v=reader21"><link rel="stylesheet" href="./reader.css?v=reader21"><link rel="stylesheet" href="./atlas.css?v=reader21"><link rel="stylesheet" href="./market.css?v=reader21"><script>(()=>{let m='auto';try{m=localStorage.getItem('nhip-theme')||m}catch{}const h=(new Date().getUTCHours()+7)%24,r=document.documentElement;r.dataset.mode=m;r.dataset.night=String(m==='dark'||(m==='auto'&&(h<6||h>=18)))})()</script></head>
+<link rel="icon" href="./favicon.svg?v=pwa22"><link rel="stylesheet" href="./site.css?v=pwa22"><link rel="stylesheet" href="./pulse.css?v=pwa22">
+<meta name="theme-color" content="#f6f4ed"><link rel="stylesheet" href="./daily.css?v=pwa22">
+<link rel="stylesheet" href="./news.css?v=pwa22"><link rel="stylesheet" href="./game.css?v=pwa22"><link rel="stylesheet" href="./reader.css?v=pwa22"><link rel="stylesheet" href="./atlas.css?v=pwa22"><link rel="stylesheet" href="./market.css?v=pwa22"><link rel="stylesheet" href="./pwa.css?v=pwa22">
+<script defer src="./install.js?v=pwa22"></script>
+<script>(()=>{let m='auto';try{m=localStorage.getItem('nhip-theme')||m}catch{}const h=(new Date().getUTCHours()+7)%24,r=document.documentElement;r.dataset.mode=m;r.dataset.night=String(m==='dark'||(m==='auto'&&(h<6||h>=18)))})()</script></head>
 <body><div id="welcome" class="shell finance13 daily14 atlas19">
-<header><div class="wrap bar"><div class="brand"><img src="./favicon.svg?v=reader21" width="42" alt="">Nhịp Sáng</div>
+<header><div class="wrap bar"><div class="brand"><img src="./favicon.svg?v=pwa22" width="42" alt="">Nhịp Sáng</div>
 <div class="actions"><span class="location">TP. Hồ Chí Minh</span><button id="motion" class="round" aria-label="Tạm dừng hiệu ứng"></button></div></div></header>
 <main>
 <section class="gate19">
@@ -18,8 +26,23 @@
 <h1>Nhịp<br><em>Sáng<span>.</span></em></h1>
 <p>Việc hôm nay, lịch hẹn và những tin đáng đọc trong một không gian riêng.</p>
 <div id="google"></div><div id="message" role="status"></div>
+<button id="install22" hidden type="button" aria-haspopup="dialog" aria-controls="ios22">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v12h16V10h-2"/></svg> Cài trên iPhone</button>
 <noscript>Hãy bật JavaScript để đăng nhập.</noscript>
 </div>
 </section>
 <div class="wrap widgets" id="widgets"></div>
-</main></div><div id="root"></div><script defer src="./app.js?v=reader21"></script></body></html>
+</main>
+<dialog id="ios22" aria-labelledby="installTitle22">
+<img src="./apple-touch-icon.png" width="64" height="64" alt="">
+<h2 id="installTitle22">Cài Nhịp Sáng</h2>
+<ol>
+<li>Mở trang này bằng <b>Safari</b> trên iPhone.</li>
+<li>Chạm <b>Chia sẻ</b> trên thanh công cụ hoặc trong menu trang.</li>
+<li>Chọn <b>Thêm vào Màn hình chính</b>. Nếu chưa thấy, chọn <b>Sửa tác vụ</b> để thêm tùy chọn này.</li>
+<li>Bật <b>Mở dưới dạng ứng dụng web</b> nếu có, rồi chọn <b>Thêm</b>.</li>
+</ol>
+<p>Mở biểu tượng Nhịp Sáng trên Màn hình chính và đăng nhập Google để xem bản tin cá nhân.</p>
+<form method="dialog"><button>Đã hiểu</button></form>
+</dialog>
+</div><div id="root"></div><script defer src="./app.js?v=pwa22"></script></body></html>

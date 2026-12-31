@@ -1,0 +1,24 @@
+#welcome #install22[hidden]{display:none}
+#welcome #install22{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:700;margin:9px 0 0;background:none;border:0;color:var(--blue)}
+#welcome #ios22{width:min(415px,calc(100% - 32px));max-height:85dvh;overflow:auto;color:var(--ink);background:var(--paper);padding:24px;border:1px solid var(--line);margin:auto;border-radius:24px;box-shadow:0 18px 85px #0004;text-align:left}
+#ios22::backdrop{background:#09101e88;backdrop-filter:blur(6px)}
+#ios22 img{border-radius:15px;display:block;margin:0 auto 16px}
+#welcome #ios22 h2{display:block;font-size:24px;line-height:1.28;text-align:center;margin:0 0 18px;letter-spacing:-.03em}
+#ios22 ol{padding-left:22px;margin:0}
+#ios22 li{font-size:15px;line-height:1.5;margin-bottom:10px;padding-left:4px}
+#ios22 li::marker{color:var(--blue);font-weight:800}
+#welcome #ios22 p{font-size:14px;line-height:1.5;color:var(--sub);margin:14px 0}
+#welcome #ios22 button{min-height:48px;font-size:16px;width:100%;border:0;border-radius:14px;color:var(--bg);background:var(--ink);font-weight:750;justify-content:center}
+html.standalone22 #root .mast19,html.standalone22 #welcome .bar{padding-top:env(safe-area-inset-top,0px)}
+html.standalone22 #welcome{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(display-mode:standalone) and (orientation:landscape){
+ #root .atlas19,#welcome.atlas19{--edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ #root .atlas19{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+@media(hover:none) and (pointer:coarse){
+ #root .atlas19 input:not([type="range"]):not([type="checkbox"]),#root .atlas19 select:not(.theme14 select),#root .atlas19 textarea{font-size:16px}
+ #root .mast19 nav button,#welcome #install22{touch-action:manipulation}
+}
+@media(max-height:750px) and (max-width:600px){
+ #welcome.atlas19 .gateArt19{width:min(63vw,240px)}
+}

@@ -115,23 +115,33 @@ async function vn30Snapshot(){
  if(universe.length!==30)return []
  const codes=universe.map(t=>t.code).join(',')
  const base='https://api-finfo.vndirect.com.vn/v4/'
- const [p,foreign]=await Promise.all(['stock_prices','foreigns'].map(k=>get(base+k+'?q=code:'+codes+'&sort=date:desc&size=90')))
- const rows=p?.data||[],flows=foreign?.data||[]
- console.log('VNDIRECT quote',JSON.stringify(rows[0]),'flow',JSON.stringify(flows[0]))
+ const p=await get(base+'stock_prices?q=code:'+codes+'&sort=date:desc&size=90')
+ const rows=p?.data||[]
  const date=rows[0]?.date
- if(!date||date>vn||date<=(live.length===30?live[0].date:saved[0]?.date))return live.length===30?enrichVN(live):[]
+ if(!date||date>vn||date<(live.length===30?live[0].date:saved[0]?.date)||date===saved[0]?.date&&saved[0]?.source!=='VNDIRECT')return live.length===30?enrichVN(live):[]
  const quotes=[]
  for(const x of universe){
   const t=rows.find(t=>t.code===x.code&&t.date===date)
-  const b=flows.find(t=>t.code===x.code&&t.date===date)
   if(!(t?.close>0&&t.nmVolume>0&&t.nmValue>0&&Number.isFinite(t.pctChange)))continue
   const price=t.close*1000,avg=t.nmValue/t.nmVolume
   if(avg/price<.83||avg/price>1.18)continue
-  const net=[b?.buyVal,b?.sellVal].every(Number.isFinite)?b.buyVal-b.sellVal:null
+  const net=null
   quotes.push({code:x.code,name:x.name,source:'VNDIRECT',date,price,p:t.pctChange,vol:t.nmVolume,val:t.nmValue,avg,net})
  }
  console.log('VNDIRECT checked',quotes.length)
- if(quotes.length===30)return enrichVN(quotes.sort((a,b)=>b.p-a.p))
+ if(quotes.length===30){
+  for(const x of quotes){
+   const a=(await get('https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/GDKhoiNgoai.ashx?Symbol='+x.code+'&PageIndex=1&PageSize=5'))?.Data?.Data
+   if(x===quotes[0])console.log('CafeF',JSON.stringify(a?.[0]))
+   if(!Array.isArray(a))break
+   const t=a.find(t=>t.Ngay===date.split('-').reverse().join('/'))
+   if(t&&Number.isFinite(t.GiaTriMuaRong)&&Math.abs(t.GiaTriMuaRong)<=(x.val*1.2)){
+    x.net=t.GiaTriMuaRong;x.flowSource='CafeF'
+   }
+   await new Promise(r=>setTimeout(r,360))
+  }
+  return enrichVN(quotes.sort((a,b)=>b.p-a.p))
+ }
  return live.length===30?enrichVN(live):[]
 }
 async function stocks(){

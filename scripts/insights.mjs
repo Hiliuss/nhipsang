@@ -126,14 +126,43 @@ async function sec(){
  await new Promise(r=>setTimeout(r,300))
  }
 }
-await Promise.allSettled([activity(),stable(),pools(),prices(),chains(),vn(),sec()]).then(a=>a.forEach(r=>{if(r.status==='rejected')console.log(r.reason.message)}))
+// Match exchange contracts by reviewed asset IDs, never by the ticker alone.
+const contracts={bitcoin:'BTC',ethereum:'ETH',solana:'SOL',ripple:'XRP',dogecoin:'DOGE',cardano:'ADA',chainlink:'LINK',sui:'SUI',avalanche2:'AVAX',hyperliquid:'HYPE',litecoin:'LTC',binancecoin:'BNB',polkadot:'DOT',tron:'TRX',uniswap:'UNI',near:'NEAR',aave:'AAVE',stellar:'XLM',zcash:'ZEC',bittensor:'TAO','bitcoin-cash':'BCH',monero:'XMR',aptos:'APT',arbitrum:'ARB',optimism:'OP',filecoin:'FIL',cosmos:'ATOM',hedera:'HBAR',toncoin:'TON',ondo:'ONDO'}
+async function perpetuals(){
+ const r=await fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'metaAndAssetCtxs'}),signal:AbortSignal.timeout(10000)})
+ if(!r.ok)throw Error('Hyperliquid '+r.status)
+ const [{universe},ctx]=await r.json()
+ if(universe.length!==ctx.length)return
+ for(const x of coins){
+ if(contracts[x.id]!==x.code)continue
+ const c=ctx[universe.findIndex(t=>!t.isDelisted&&t.name===x.code)]
+ if(!(c?.markPx>0&&c.openInterest>0&&c.dayNtlVlm>0)||num(c.funding)==null)continue
+ id(x).perp={at,oi:+c.openInterest*c.markPx,volume:+c.dayNtlVlm,funding:+c.funding*100,mark:+c.markPx}
+ }
+}
+async function cmc(){
+ const base='https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest?start=1&convert=USD&limit='
+ for(const size of [100,10]){
+ const list=(await get(base+size))?.data
+ if(!Array.isArray(list)||!list.length)continue
+ console.log('CMC schema',Object.keys(list[0]),Object.keys(list[0].quote||{}))
+ for(const x of coins){
+ const t=list.find(t=>t.symbol===x.code&&(t.slug===x.id||contracts[x.id]===x.code||['USDT','USDC'].includes(x.code)))
+ const q=t?.quote?.USD||t?.quotes?.find?.(z=>z.name==='USD')||t?.quote||t
+ if(!(q?.price>0)||!/^[-a-z0-9]+$/.test(t.slug)||Math.abs(q.price/x.price-1)>.35)continue
+ id(x).cmc={at:q.last_updated||t.last_updated||at,price:+q.price,slug:t.slug,rank:num(t.cmc_rank),cap:num(q.market_cap),volume:num(q.volume_24h)}
+ }
+ if(coins.some(x=>out.crypto[x.id]?.cmc))break
+ }
+}
+await Promise.allSettled([cmc(),perpetuals(),activity(),stable(),pools(),prices(),chains(),vn(),sec()]).then(a=>a.forEach(r=>{if(r.status==='rejected')console.log(r.reason.message)}))
 for(const key of ['crypto','us','vn']){
  for(const [k,v] of Object.entries(out[key]))if(!Object.keys(v).length)delete out[key][k]
  for(const [k,v] of Object.entries(old[key]||{}))if(!out[key][k]&&Date.parse(at)-Date.parse(v.at||old.at)<7*864e5)out[key][k]={...v,at:v.at||old.at}
 }
 for(const [k,v] of Object.entries(out.crypto)){
  const was=old.crypto?.[k]
- for(const field of ['pool','dexs','fees','TxCnt','AdrActCnt','distribution'])if(!v[field]&&was?.[field]&&Date.parse(at)-Date.parse(was[field].at||was.at||old.at)<36*3600000)v[field]={...was[field],at:was[field].at||was.at||old.at}
+ for(const field of ['perp','cmc','pool','dexs','fees','TxCnt','AdrActCnt','distribution'])if(!v[field]&&was?.[field]&&Date.parse(at)-Date.parse(was[field].at||was.at||old.at)<36*3600000)v[field]={...was[field],at:was[field].at||was.at||old.at}
 }
-console.log('Coverage',Object.keys(out.vn).length,Object.keys(out.us).length,...['pool','TxCnt','AdrActCnt','quote','dexs','fees'].map(k=>[k,Object.values(out.crypto).filter(x=>x[k]).length]))
+console.log('Coverage',Object.keys(out.vn).length,Object.keys(out.us).length,...['cmc','perp','pool','TxCnt','AdrActCnt','quote','dexs','fees'].map(k=>[k,Object.values(out.crypto).filter(x=>x[k]).length]))
 fs.writeFileSync(file,JSON.stringify(out))

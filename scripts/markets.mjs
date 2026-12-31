@@ -24,7 +24,7 @@ async function america(){
  if(!q)continue
  const line=q.indicators.quote[0].close.filter(v=>v>0).slice(-21).map(v=>+v.toFixed(4))
  if(line.length<21)continue
- const price=line.at(-1),row={code,name,price,p:(price/line.at(-2)-1)*100,month:(price/line[0]-1)*100,line,at:new Date(q.meta.regularMarketTime*1000).toISOString(),cik}
+ const price=line.at(-1),row={dates:q.timestamp.filter((t,i)=>q.indicators.quote[0].close[i]>0).slice(-21).map(t=>new Date(t*1000).toISOString().slice(0,10)),code,name,price,p:(price/line.at(-2)-1)*100,month:(price/line[0]-1)*100,line,at:new Date(q.meta.regularMarketTime*1000).toISOString(),cik}
  result.push(row)
  if(!cik||!process.env.SEC_USER_AGENT)continue
  const r=await fetch('https://data.sec.gov/api/xbrl/companyfacts/CIK'+String(cik).padStart(10,'0')+'.json',{headers:{'User-Agent':process.env.SEC_USER_AGENT},signal:AbortSignal.timeout(8500)})
@@ -51,6 +51,8 @@ async function enrichVN(rows){
  const hist=prices.filter(t=>t.code===x.code&&t.date<x.date&&t.adClose>0).slice(0,20)
  if(hist.length===20){
  x.line=[...hist.reverse().map(t=>t.adClose*1000),x.price]
+ x.dates=[...hist.map(t=>t.date),x.date]
+ x.turnover=hist.map(t=>t.nmValue).concat(x.val)
  x.month=(x.price/x.line[0]-1)*100
  const mean=hist.reduce((v,t)=>v+t.nmVolume,0)/20
  if(mean>0)x.relative=x.vol/mean
@@ -102,7 +104,7 @@ async function indices(){
  const series=rows.filter(x=>x.code===code&&x.close>0)
  if(!series.length)return []
  const {date,time,close,change,pctChange,advances,noChange,declines,nmValue}=series[0]
- return [{code,date,time,close,change,pctChange,advances,noChange,declines,nmValue,line:series.slice(0,20).reverse().map(x=>x.close)}]
+ return [{code,date,time,close,change,pctChange,advances,noChange,declines,nmValue,dates:series.slice(0,20).reverse().map(x=>x.date),line:series.slice(0,20).reverse().map(x=>x.close)}]
  })
 }
 async function stocks(){
@@ -142,7 +144,7 @@ async function world(){
  if(!r)continue
  const line=r.indicators.quote[0].close.filter(Number.isFinite).slice(-20)
  if(line.length<2)continue
- rows.push({id,name,line,price:line.at(-1),p:(line.at(-1)/line.at(-2)-1)*100,at:new Date(r.meta.regularMarketTime*1000).toISOString()})
+ rows.push({dates:r.timestamp.filter((t,i)=>Number.isFinite(r.indicators.quote[0].close[i])).slice(-20).map(t=>new Date(t*1000).toISOString().slice(0,10)),id,name,line,price:line.at(-1),p:(line.at(-1)/line.at(-2)-1)*100,at:new Date(r.meta.regularMarketTime*1000).toISOString()})
  }
  return rows
 }

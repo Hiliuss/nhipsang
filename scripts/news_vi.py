@@ -91,7 +91,10 @@ def layout(xml,title):
   if e.tag not in ('head','p','item','quote'):continue
   if any(n.tag in ('head','p','item','quote') for n in list(e)):continue
   s=' '.join(''.join(e.itertext()).split())
-  if len(s)<(3 if e.tag=='head' else 10) or key(s) in excluded or re.match(r'^(Sign up|Subscribe|Read more|Xem thêm|Đọc thêm|Advertisement|Follow us|Related articles|Quảng cáo|Click here|Skip to|[\w ]{1,20} photo:)',s,re.I):continue
-  if e.tag=='head':heads.append(len(parts))
+  # Some publishers mark a section with a fully bold paragraph.
+  bold=''.join(''.join(n.itertext()) for n in e.iter('hi') if n.get('rend') in ('#b','bold','#bold'))
+  heading=e.tag=='head' or (e.tag=='p' and len(s)<=125 and bool(bold) and key(bold)==key(s))
+  if len(s)<(2 if heading else 10) or key(s) in excluded or re.match(r'^(Sign up|Subscribe|Read more|Xem thêm|Đọc thêm|Advertisement|Follow us|Related articles|Quảng cáo|Click here|Skip to|[\w ]{1,20} photo:)',s,re.I):continue
+  if heading:heads.append(len(parts))
   parts.append(s);excluded.add(key(s))
  return parts,heads

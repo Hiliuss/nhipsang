@@ -33,7 +33,10 @@
 #root .read17 .languages21 button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 #root .read17 .languages21 small{font-size:13px;margin-left:8px;color:var(--sub)}
 #root .read17 .type17 .intro17{font-size:calc(var(--size17) + 1px);font-weight:650;line-height:1.63;margin:0 0 24px}
-#root .atlas19 .read17 .body21 h2{display:block;color:var(--ink);font-family:inherit;font-size:calc(var(--size17) * 1.36);font-weight:800;line-height:1.32;letter-spacing:-.025em;margin:1.45em 0 .55em;border:0}
+#root .atlas19 .read17 .body21 h2{display:block;color:var(--ink);font-family:inherit;font-size:calc(var(--size17) * 1.36);font-weight:800;line-height:1.32;letter-spacing:-.025em;margin:1.55em 0 .52em;border:0;padding:0 0 0 .65em;position:relative;text-wrap:pretty;scroll-margin-top:115px}
+#root .atlas19 .read17 .body21 h2::before{content:"";position:absolute;inset:.17em auto .17em 0;width:4px;border-radius:4px;background:var(--blue)}
+#root .atlas19 .read17 .body21>div:first-child h2{margin-top:.25em}
+#root .atlas19 .read17 .body21 p strong{display:inline;font:inherit;color:var(--ink);font-weight:800;margin:0;padding:0}
 #root .atlas19 .read17 .body21 p{font-size:var(--size17);font-weight:400;line-height:1.76;letter-spacing:0;margin:0 0 1.15em}
 #root .read17 .type17>img{margin:0 0 24px}
 #root .read17 .pinned21{display:block;flex:1;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;text-align:left;font-size:14px;letter-spacing:-.015em;color:var(--ink);padding:0 12px}

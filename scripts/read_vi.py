@@ -21,7 +21,7 @@ ROOT=Path('reader')/sys.argv[1]
 ROOT.mkdir(parents=True,exist_ok=True)
 FILE=Path(sys.argv[1]+'.json')
 news=sys.argv[1]=='news'
-if news:import news_vi as editor
+import news_vi as editor
 engine=editor.ENGINE if news else 'nllb'
 data=json.loads(FILE.read_text())
 old={x['url']:x for x in json.loads(Path('previous.json').read_text())['articles']} if Path('previous.json').exists() else {}
@@ -69,18 +69,20 @@ def fetch(a):
     if r.headers.get_content_type()!='text/html':return []
     page=r.read(3500000)
    time.sleep(.35)
-  if news:
-   xml=trafilatura.extract(page,include_comments=False,include_tables=False,include_links=False,favor_precision=False,output_format='xml')
+  try:
+   xml=trafilatura.extract(page,include_comments=False,include_tables=False,include_links=False,include_formatting=True,favor_precision=False,output_format='xml')
    if xml:
     parts,heads=editor.layout(xml,a['title'])
     if sum(map(len,parts))>190:return (parts,heads)
+  except (ValueError,editor.ET.ParseError):
+   pass
   text=trafilatura.extract(page,include_comments=False,include_tables=False,include_links=False,favor_precision=False,output_format='txt') or ''
   parts=[]
   for part in text.splitlines():
    s=' '.join(part.split())
    if len(s)<10 or s==a['title'] or s in parts or re.match(r'^(Sign up|Subscribe|Read more|Xem thêm|Đọc thêm|Advertisement|Follow us|Related articles|Quảng cáo|Click here|Skip to|[\w ]{1,20} photo:)',s,re.I):continue
    parts.append(s)
-  return ((parts,[]) if news else parts) if sum(map(len,parts))>190 else []
+  return (parts,[]) if sum(map(len,parts))>190 else []
  except Exception:return []
 def protect(a,parts,**extra):
  key=secrets.token_bytes(32)
@@ -103,7 +105,7 @@ def process():
   if a['title']==b.get('title') and a['summary']==b.get('summary'):
    for k in ['reader','titleVi','summaryVi','engine','layout','editedTitle']:
     if b.get(k):a[k]=b[k]
-  if (news and a.get('layout')!=2) or not a.get('reader') or not (ROOT/(a['reader']+'.bin')).is_file():todo.append(a)
+  if a.get('layout')!=2 or not a.get('reader') or not (ROOT/(a['reader']+'.bin')).is_file():todo.append(a)
  en=[a for a in rows if english(a) and not a.get('titleVi')]
  with cf.ThreadPoolExecutor(10) as pool:
   jobs={pool.submit(fetch,a):a for a in todo}
@@ -125,15 +127,14 @@ def process():
   for i,j in enumerate(cf.as_completed(jobs)):
    a=jobs[j];parts=j.result()
    if parts:
-    extra={}
-    if news:
-     parts,heads=parts
-     extra['headings']=heads
-     a['layout']=2
-     if english(a):
+    parts,heads=parts
+    extra={'headings':heads}
+    a['layout']=2
+    if english(a):
+     if news:
       extra['originals']=parts
       parts=editor.translate(parts,translate)
-    elif english(a):parts=translate(parts)
+     else:parts=translate(parts)
     protect(a,parts,**extra)
    if i%20==0:print('Processed',i+1,'of',len(todo),flush=True)
  keep={a.get('reader') for a in rows+list(old.values())}

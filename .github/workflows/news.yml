@@ -20,7 +20,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/nhip-vi
-          key: reader-argos-en-vi-v1-9
+          key: reader-nllb-600m-v1
       - run: |
           cp news.json previous.json
           python3 scripts/news.py

@@ -1,0 +1,362 @@
+/* Shared chrome */
+html[data-night=false]{background:#f6f7fb}html[data-night=true]{background:#10131d}
+#root .studio18,#welcome.studio18{--paper:#fff;--bg:#f6f7fb;--ink:#191d33;--sub:#566077;--line:#e4e6f0;--tile:#f7f8fc;--soft:#f0f1fa;--blue:#5546d8;--chip:#eceaff;--mint:#067863;--neg:#b6314a;--shadow:0 3px 7px #23254904,0 10px 32px #23254904;--curve:cubic-bezier(.2,.82,.2,1);--gap:clamp(14px,1.45vw,26px);--pad:clamp(16px,2.2vw,40px)}
+#root .studio18.dark,#welcome.studio18.dark{--bg:#10131d;--ink:#fafaff;--sub:#bac0d5;--line:#31364b;--tile:#212639;--paper:#191e2e;--blue:#b7adff;--violet:#d2a7ff;--chip:#34305b;--soft:#2c3046;--mint:#61e3c7;--neg:#ff879c;--pos:#8ae999}
+.app18{--rail:clamp(218px,16.5vw,262px);padding-left:var(--rail);min-height:100svh}
+#root .app18 :is(main.wrap,.top18){margin:0 auto;width:min(100% - var(--pad)*2,1512px);padding:0}
+.rail18{position:fixed;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;gap:18px;background:var(--paper);border-right:1px solid var(--line);z-index:21;overflow:auto;scrollbar-width:thin;padding:0 16px 16px}
+.studio18 .brand{color:var(--ink);display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.055em;white-space:nowrap}
+.rail18 .brand{padding:0 10px;min-height:82px}
+#root .rail18 nav{order:0;display:flex;flex-direction:column;gap:5px;align-items:stretch;margin:0;padding:0;width:auto;overflow:visible;border:0;height:auto}
+#root .rail18 nav button,.app18 .exit18{display:flex;flex:none;justify-content:flex-start;gap:14px;align-items:center;font-size:15px;font-weight:640;letter-spacing:-.015em;padding:0 16px;height:48px;background:none;color:var(--sub);isolation:isolate;border:0;border-radius:14px;position:relative}
+#root .rail18 nav button::after,.app18 .rail18 nav small,.app18 .top18 :is(.brand,.logout18){display:none}
+#root .rail18 nav button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit}
+#root .rail18 nav .active{color:var(--blue);font-weight:800}
+#root .rail18 nav .active::before{background:var(--chip)}
+#root .rail18 nav button:hover,.app18 .exit18:hover{color:var(--blue);background:var(--tile)}
+#root .rail18 nav::before,#root .rail18 nav button:nth-child(3)::after{content:'Cá nhân';text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:11px;color:var(--sub);padding:4px 16px 9px;display:block}
+#root .rail18 nav button:nth-child(3){margin-bottom:58px}
+#root .rail18 nav button:nth-child(3)::after{content:'Khám phá';position:absolute;top:74px;left:0;right:auto;bottom:auto;background:none;transform:none;height:auto;width:auto;opacity:1}
+.top18,.top18 .finder18,.find18 article>div,.find18 button{display:flex;align-items:center;gap:10px}
+.top18{height:82px}
+.top18>b{font-size:19px;letter-spacing:-.03em}
+.app18 .top18 .round,.top18 .finder18,.find18 button{border:1px solid var(--line);height:44px;border-radius:14px;color:var(--sub);background:var(--paper);justify-content:center}
+.app18 .top18 .round{display:grid;width:44px;place-items:center;padding:0}
+.app18 .top18 .collapse18{border:none;background:transparent;color:var(--ink);margin-left:-10px}
+.top18 .finder18{padding:0 12px;margin-left:auto;font-weight:580;font-size:14px}
+.finder18 kbd{margin-left:42px;font:600 12px var(--ui9);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.app18 .top18 :is(.round,.finder18):hover{background:var(--chip);color:var(--blue)}
+.app18 dialog.find18{width:min(94%,580px);max-height:76svh;padding:0;border-radius:22px;margin:11vh auto auto}
+#root .app18 .find18 article{padding:12px}
+.find18 article>div{padding:4px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.find18 input{flex:1;min-width:0;background:transparent;color:var(--ink);border:0;font:600 16px var(--ui9)}
+.find18 button{min-height:48px;height:auto;min-width:44px}
+.find18 button[data-option]{border:none;width:100%;text-align:left;padding:8px 14px;justify-content:flex-start;color:var(--ink);font-weight:650}
+.find18 button[data-option]:is(:hover,:focus-visible){background:var(--chip);color:var(--blue)}
+.find18 :is(svg,small){flex:none}.find18 small{margin-left:auto}
+body:has(dialog[open]){overflow:hidden}
+.studio18 :is(button,a,summary,select,input):focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+.dock18{margin-top:auto}
+#root .dock18 #widgets{width:100%;display:block;margin:0;padding:0}
+.dock18 :is(.local,.week,.ring,.duration){display:none}
+#root .dock18 .focus{padding:14px 12px;min-height:0;text-align:center;background:linear-gradient(135deg,var(--chip),var(--paper));border:1px solid var(--line);border-radius:18px}
+#root .dock18 .focusTitle{display:flex;justify-content:space-between;align-items:center;gap:0}
+#root .dock18 h2{font-size:14px;letter-spacing:-.02em;margin:0}
+.dock18 h2 svg{display:none}
+#root .dock18 select{font-size:13px;border:none;background:none;color:var(--blue);padding:0;width:72px;height:44px}
+.dock18 option{color:var(--ink);background:var(--paper)}
+#root .dock18 .digits{font-size:40px;justify-content:center;margin:4px auto 18px;line-height:1.2}
+#root .dock18 .actions{justify-content:center;gap:6px}
+#root .dock18 .begin{font-size:14px;min-height:44px;padding:8px 11px;border-radius:14px}
+.dock18 .begin svg{width:16px}
+#root .dock18 .tides{width:100%;height:70%;inset:auto 0 0;transform:none}
+#root .dock18 .timebar{height:3px}
+/* Original lake panorama */
+.dawn18{--sky:#ffceab;--cream:#fff0d5;--sun:#fffac9;--cloud:#fff0ce;--mist:#ffbd93;--far1:#ec9f83;--far2:#c07d80;--far3:#915c78;--water1:#ffd091;--water2:#e87868;--glint:#fff8d4;--tree1:#794564;--tree2:#4e3558;--tree3:#312747;--wood:#4d2a3a;--front:#1e1934;--text:#311f37;--glass:#ffffff85;position:relative;isolation:isolate;background:linear-gradient(110deg,var(--cream) 5%,transparent 70%),linear-gradient(165deg,var(--sky) 23%,var(--mist) 57%,#ff9858);border-radius:26px;color:var(--text);overflow:hidden}
+.dark .dawn18{--sky:#302967;--cream:#191b42;--mist:#8459aa;--sun:#ffefc4;--cloud:#ffb8ca;--far1:#b679b1;--far2:#845ea3;--far3:#5b448c;--tree1:#433573;--tree2:#282558;--tree3:#18183e;--wood:#311c4b;--front:#100f2a;--water1:#ee9bc4;--water2:#654eb0;--text:#fff;--glass:#151534b5;background:linear-gradient(115deg,var(--cream),transparent 70%),linear-gradient(var(--sky),var(--mist) 46%,#f99a98 75%)}
+.vista18{position:absolute;inset:0 0 0 auto;z-index:-2;width:78%;pointer-events:none}
+.vista18>svg{width:100%;height:100%;position:absolute;inset:0}
+.orb18{position:absolute;left:69%;top:44%;width:min(22%,210px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:var(--sun);box-shadow:0 0 55px 20px #fff5a47d,0 0 120px 42px #ffd66662}
+.dark .orb18{width:13%;top:36%;box-shadow:0 0 48px #ffd7ce94,0 0 96px #eaaecc8c}
+.dawn18:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--cream) 0%,color-mix(in srgb,var(--cream) 78%,transparent) 29%,transparent 58%)}
+.clouds18{opacity:.55}.stars18{opacity:0}.dark .stars18{opacity:.9}.dark .clouds18{opacity:.24}.dark .skyline18{filter:brightness(.8) saturate(.7)}
+.cat18{position:absolute;bottom:9%;right:15.3%;color:var(--front);width:5%;min-width:44px;height:18%;min-height:44px;padding:0;display:flex;align-items:end;justify-content:center}
+.cat18 svg{height:100%;max-width:100%;transform-origin:bottom;transition:transform .24s}
+.cat18:hover svg{transform:scaleY(.85) rotate(5deg)}
+.cat18 span{color:#ff5972;position:absolute;top:4%;font-size:21px}
+.hello18{padding:clamp(28px,3vw,52px) 3.8%;width:57%}
+.hello18 .day18,.loc18,.weather18 summary{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:650;color:inherit}
+.hello18 .day18{min-height:44px;padding:0;margin:-9px 0 4px}
+#root .hello18 h1,#welcome .welcome18 h1{font-size:clamp(36px,3.65vw,72px);letter-spacing:-.055em;line-height:1.21;margin:0 0 13px;color:inherit}
+.hello18 h1 span{color:#ec632f}.dark .hello18 h1 span{color:#ffb466}
+.loc18 i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.weather18{margin-top:24px;background:var(--glass);border-radius:17px;width:fit-content;max-width:100%;font-size:14px}
+.weather18 summary{padding:11px 14px;cursor:pointer;min-height:48px;list-style:none}
+.weather18 b{font-size:18px;letter-spacing:-.03em;white-space:nowrap}
+.weather18 summary svg:first-child{color:#ea7205;fill:#ffd479}.dark .weather18 summary svg:first-child{color:#ffcd72;fill:#c88032}
+.weather18 summary span{border-left:1px solid #9c747469;padding-left:12px;font-weight:550}
+.weather18 div{padding:2px 16px 14px;line-height:1.65}
+.weather18 div p{margin:0;color:inherit}.weather18 a{color:inherit;text-decoration:underline}
+#welcome.studio18 header{border:none}
+#welcome.studio18 .dawn18{width:min(94%,1440px);margin:10px auto 24px}
+#welcome .welcome18{width:51%;padding:clamp(46px,6vw,110px) 5%;text-align:left}
+#welcome .welcome18 h1{font-size:clamp(42px,5.2vw,80px);margin:20px 0}
+#welcome .welcome18 p{font-size:17px;max-width:405px;line-height:1.7;color:inherit}
+#welcome .welcome18 .kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:inherit}
+#welcome #google{min-height:44px;max-width:100%;margin:24px 0 0;justify-content:start}
+
+
+/* Daily planner */
+#root .rail18 .brand{height:82px;align-items:center;flex:none}
+#root .app18 .top18 .logout18,.phone18{display:none}
+.app18 .grid{margin-top:var(--gap);gap:var(--gap);grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+.app18 .grid .schedule{grid-area:1/2/3/3}
+.app18 .grid .editions{grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+#root .app18 .poster{min-height:136px;aspect-ratio:1.94;border:none}
+#root .poster .words b{font-size:clamp(16px,1.26vw,22px);letter-spacing:-.024em}
+#root .app18 .panel:is(.schedule,.tasks,.side6){padding:clamp(17px,1.65vw,30px);border:1px solid var(--line);background:var(--paper);border-radius:22px;min-width:0}
+.app18 .side6 time{white-space:nowrap;flex:none}
+#root .app18 :is(.tasks,.side6,.schedule) h2{font-size:clamp(18px,1.52vw,26px);font-weight:780;letter-spacing:-.033em}
+#root .app18 .heading{margin-bottom:14px;min-height:42px}
+#root .app18 .heading .plain{font-size:14px;min-height:44px}
+#root .app18 .tasks .task{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:18px 0;gap:10px}
+#root .app18 .task:last-child{padding-bottom:4px}
+#root .app18 .task .box{order:-1;background:none;position:relative;border:none;margin-left:-10px}
+#root .app18 .task .box:before{border-radius:8px;border:1.7px solid var(--sub)}
+#root .task.done .box:before{background:var(--mint);border-color:var(--mint)}
+#root .task.done .box svg{position:relative;color:var(--paper)}
+#root .task .meta{gap:10px;margin-top:8px}
+#root .task .meta em{display:inline-flex;font-size:12px;line-height:1.6}
+#root .taskbody .symbol{flex:none;border-radius:14px;width:44px;height:44px}
+#root .taskbody strong{letter-spacing:-.015em;font-size:16px;font-weight:740}
+#root .taskbody p{font-size:15px}
+#root .app18 .taskbody:hover strong{color:var(--blue)}
+#root .app18 .taskbody>svg{margin-left:auto;flex:none}
+.app18 .task .due{color:var(--sub)}
+.app18 .weekline{gap:5px}
+#root .schedule .weekline button{border:0;border-radius:14px;min-height:60px;font-size:12px;font-weight:600}
+#root .schedule .weekline b{font-size:17px;font-weight:730}
+#root .app18 .schedule .calendarInfo{border:none;background:transparent;padding:0;margin:10px 0 5px;border-bottom:1px solid var(--line);border-radius:0}
+#root .app18 .calendarInfo summary{min-height:48px;font-weight:600}
+#root .schedule details.event{background:none;border:none;border-radius:14px;position:relative;padding:0;margin:0}
+#root .schedule details.event summary{min-height:65px;padding:6px 0;gap:12px}
+#root .app18 .event summary>div{border:none;padding:8px 28px 8px 6px;box-shadow:none;outline:none}
+#root .app18 .event summary b{font-size:15px;letter-spacing:-.012em;line-height:1.45}
+#root .app18 .event time{color:var(--sub);flex:none;width:49px;white-space:nowrap;font-size:14px}
+#root .app18 .event:not(:last-of-type):after{left:65px;top:calc(50% + 10px);bottom:-21px}
+#root .app18 .event summary i{flex:none}
+#root .app18 .event.next summary>div{background:var(--chip);padding-left:12px}
+#root .app18 .event.next summary em{color:var(--blue);font-size:12px}
+#root .app18 .event:hover summary b{color:var(--blue)}
+#root .app18 .event summary>svg{right:10px}
+.app18 .side6,.app18 .side6 button{min-width:0}
+.app18 .title{margin:0 0 var(--gap);align-items:center}
+.app18 .title h1{font-size:clamp(30px,2.6vw,48px)}
+#root .app18 .stack{margin-top:0;gap:var(--gap)}
+.app18 .view1,.app18 .view2{margin-bottom:30px}
+.app18 .side6{top:16px}
+.app18 .side6:not(.schedule) button:not(.plain){border:0;padding:16px;background:var(--tile)}
+/* Desks retain their editorial grids, tabs and domain colors */
+#root .studio18[data-page="5"].dark{--blue:#c0f95d;--chip:#263722;--pos:#b5f357}
+#root .studio18[data-page="5"]:not(.dark){--blue:#365f06;--chip:#edf6d7}
+#root .studio18[data-page="5"] .rail18,#root .studio18[data-page="5"] .top18{--blue:#5546d8;--chip:#eceaff}
+#root .studio18[data-page="5"].dark :is(.rail18,.top18){--blue:#b7adff;--chip:#34305b}
+.app18 :is(.tools15,.tools16){padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:22px}
+.app18 .news15 .tools15,.app18 .game16 .tools16{box-shadow:var(--shadow)}
+.app18 .news15 .pulse15{padding-left:8px}
+.app18 .news15 .search15,.app18 .game16 .tools16 label{background:var(--tile)}
+.app18 .news15 .tabs15 button,.app18 .topics16 button{border-radius:13px}
+.app18 .news15 .story15,.app18 .game16 .stage16{box-shadow:var(--shadow)}
+.app18 .game16 .stage16{border-radius:26px}
+.app18 .economy8>section{border-radius:22px}
+#root .app18 dialog.read17{border-radius:24px}
+#root .app18 dialog.read17 .sheet17{background:var(--paper)}
+#root .app18 .bar17 button{min-height:44px}
+@media(min-width:981px){
+.app18.compact18{--rail:84px}
+#root .compact18 .rail18 nav button,#root .compact18 .rail18 .brand,#root .compact18 .exit18{padding:0;justify-content:center}
+#root .compact18 .rail18 :is(button span,nav:before,nav button:nth-child(3):after,.dock18){display:none}
+#root .compact18 .rail18 nav button:nth-child(3){margin-bottom:18px}
+.compact18 .exit18{margin-top:auto}
+}
+@media(min-width:981px) and (max-width:1180px){
+.app18{--rail:196px;--pad:16px}.app18 .rail18{padding-inline:10px}
+.app18 .grid .heading .meter [aria-live],.app18 .grid .taskbody .symbol{display:none}
+.app18 .grid{grid-template-columns:1fr 1fr}
+#root .app18 .heading .plain{font-size:13px}
+#root .app18 .poster{min-height:125px}
+#root .app18 .poster .words b{font-size:15px}
+.app18 .weather18 summary span{display:none}
+#root .app18 .view1,#root .app18 .view2{grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr)}
+}
+@media(max-width:980px){
+.app18{padding:0 0 calc(88px + env(safe-area-inset-bottom));--pad:16px}
+.rail18{display:contents}
+#root .app18 .rail18 :is(.brand,.exit18,.dock18),#root .rail18 nav::before,#root .rail18 nav button:nth-child(3)::after,#root .rail18 nav button span,.app18 .top18>b,#root .top18 .collapse18{display:none}
+#root .app18 .top18 :is(.brand,.logout18),#root .app18 .rail18 nav small{display:flex}
+#root .rail18 nav{position:fixed;z-index:28;inset:auto 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:7px max(4px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--paper);box-shadow:0 -4px 24px #16173808}
+#root .rail18 nav button{height:58px;padding:2px 0;flex-direction:column;justify-content:center;gap:5px;margin:0!important}
+#root .rail18 nav button small{font-size:12px;line-height:1.2;font-weight:inherit;color:inherit}
+#root .rail18 nav button svg{width:20px;height:20px}
+#root .app18 .top18{height:68px;gap:5px}
+#root .app18 .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+#root .app18 .grid .schedule{grid-area:auto;order:3}
+#root .app18 .grid .editions{order:4}
+#root .app18 .phone18{display:block;margin:0}
+#root .phone18 #widgets .focus{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:12px 16px}
+#root .phone18 #widgets .digits{font-size:31px;margin:0}
+#root .phone18 .focusTitle{gap:8px}
+#root .app18 .poster{min-height:120px}
+#root .app18 :is(.view1,.view2){grid-template-columns:1fr}
+#root .app18 .side6{position:static}
+#root .app18 .top18 .brand{font-size:20px;padding:0;gap:6px}
+.app18 footer{margin-bottom:0}
+html{scroll-padding-bottom:96px}
+#root .app18 .grid .tasks .meter{position:static}
+}
+@media(max-width:740px){
+#root .app18 .top18 :is(.finder18,.round){width:44px;min-width:44px;height:44px;background:none;border:none;padding:0}
+#root .finder18 :is(span,kbd){display:none}
+.app18 .top18{gap:0!important}
+.app18{--pad:12px}
+#root .app18 .top18 .brand{font-size:18px}
+#root .app18 .top18 .brand img{width:31px}
+#root .app18 .grid .editions{gap:10px}
+.dawn18{border-radius:22px;padding-bottom:41%;background:linear-gradient(158deg,var(--cream) 12%,var(--sky) 63%,var(--mist) 96%)}
+.dawn18:before{background:linear-gradient(175deg,var(--cream),transparent 48%)}
+.vista18{width:126%;top:auto;bottom:0;height:0;padding-bottom:50%}
+.cat18{right:24%;height:10%;bottom:4%}
+.hello18{padding:24px 20px 0;width:100%}
+#root .hello18 h1{font-size:clamp(29px,7.35vw,44px);margin-bottom:8px}
+.hello18 .day18{font-size:13px;margin-bottom:0}
+.loc18{font-size:13px}
+.orb18{width:18%}
+.weather18{margin-top:16px;max-width:95%;border-radius:14px}
+.weather18 summary{padding:8px 12px}
+.weather18 summary span{display:none}
+#welcome .welcome18{padding:26px 20px 0;width:100%}
+#welcome .welcome18 p{font-size:15px}
+#welcome .welcome18 h1{font-size:clamp(36px,9vw,58px);margin:12px 0}
+#root .phone18 #widgets .focus{display:grid;grid-template-columns:auto auto;gap:2px 8px}
+#root .phone18 .focusTitle{grid-column:1/-1}
+#root .app18 .tasks .task{gap:2px;padding-block:14px}
+#root .app18 .task .meta{gap:6px}
+#root .app18 .task .meta em{display:none}
+#root .app18 .taskbody strong{font-size:15px}
+#root .app18 .heading{gap:6px;margin-bottom:6px}
+#root .app18 .grid .tasks .meter [aria-live]{display:none}
+#root .app18 .heading .plain{font-size:13px}
+#root .app18 .poster .words b{font-size:15px}
+#root .app18 .side6{width:100%}
+.app18 .title{margin:0 0 16px}
+#root .app18 .title .date{margin:0;min-height:44px;font-size:13px}
+#root .app18 .game16 .stage16{border-radius:19px}
+#root .app18 .game16 .tools16,#root .app18 .news15 .tools15{padding:8px}
+}
+@media(max-width:389px){
+#root .top18 .brand span{display:none}
+#root .app18 .heading .plain{padding:0 3px}
+#root .app18 .grid .tasks h2{font-size:16px}
+#root .rail18 nav button small{font-size:11px}
+#root .app18 .panel:is(.schedule,.tasks,.side6){padding:12px}
+#root .app18 .grid .tasks .meter{display:none}
+#root .phone18 #widgets .digits{font-size:26px}
+#root .phone18 #widgets .focus{padding:8px 10px}
+}
+
+
+/* Motion is disabled by the system preference or the pause button */
+@keyframes drift18{to{transform:translateX(45px)}}
+@keyframes float18{0%{transform:translateY(5px) rotate(-4deg)}100%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes twinkle18{to{opacity:.32}}
+@keyframes sail18{0%{transform:translate(0,0)}50%{transform:translate(31px,-3px)}100%{transform:translate(61px,1px)}}
+@keyframes flight18{0%{transform:translate(-36px,14px)}100%{transform:translate(78px,-9px)}}
+@keyframes reveal18{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@keyframes camera18{from{transform:scale(1.05)}to{transform:scale(1)}}
+@keyframes tap18{0%{transform:scale(.6)}65%{transform:scale(1.13)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) .studio18 .clouds18{animation:drift18 21s ease-in-out infinite alternate}
+body:not(.still) .studio18 .float18{animation:float18 5.5s ease-in-out infinite alternate}
+body:not(.still) .studio18 .f181{animation-delay:-3s;animation-duration:8s}
+body:not(.still) .studio18 .f182{animation-delay:-1.5s;animation-duration:6.5s}
+body:not(.still) .studio18 .shine18,body:not(.still) .studio18.dark .stars18{animation:twinkle18 3s ease-in-out infinite alternate}
+body:not(.still) .studio18 .birds18{animation:flight18 18s ease-in-out infinite alternate}
+body:not(.still) .studio18 .boat18{animation:sail18 19s ease-in-out infinite alternate}
+body:not(.still) .studio18 .vista18{animation:camera18 1.25s var(--curve)}
+body:not(.still) .studio18 :is(.welcome18,.hello18)>*{animation:reveal18 .62s var(--curve) backwards}
+body:not(.still) .studio18 :is(.welcome18,.hello18)>:nth-child(2){animation-delay:.055s}
+body:not(.still) .studio18 :is(.welcome18,.hello18)>:nth-child(3){animation-delay:.11s}
+body:not(.still) .studio18 :is(.welcome18,.hello18)>:nth-child(4){animation-delay:.16s}
+body:not(.still) .studio18 main#content9{animation:none}
+body:not(.still) .studio18 :is(.grid,.stack)>:is(.panel,.editions,.news15,.game16,.economy8),body:not(.still) .studio18 :is(.mast15,.cards16,.results15,.find18[open] article,.sheet17 .type17){animation:reveal18 .46s var(--curve) backwards}
+body:not(.still) .studio18 :is(.grid,.stack)>:is(.schedule,.side6){animation-delay:.08s}
+body:not(.still) .studio18 .task.done .box svg{animation:tap18 .32s var(--curve)}
+.studio18 :is(button,a,summary){transition:color .16s,background-color .2s,box-shadow .22s,scale .2s var(--curve)}
+.studio18 :is(button,a):active{scale:.974}
+.studio18 :is(.taskbody,.poster .jump,.event summary>svg,.rail18 button svg){transition:transform .32s var(--curve)}
+.studio18 .rail18 nav button:hover svg{transform:translateY(-2px) rotate(-6deg)}
+.studio18 .taskbody:hover{transform:translateX(3px)}
+.studio18 .poster:hover .jump{transform:translate(2px,-2px)}
+.studio18 .event[open] summary>svg{transform:rotate(180deg)}
+.studio18 .app18 .dock18,.studio18 .dawn18 .orb18{transition:background .5s,width .6s var(--curve),top .6s var(--curve)}
+@supports(animation-timeline:view()){
+body:not(.still) .studio18 :is(.cards16 article,.section15,.row15 .story15,.economy8>section:nth-child(n+4)){animation:reveal18 linear both;animation-timeline:view();animation-range:entry 0 entry min(90px,22vh)}
+}
+}
+
+
+#root .rail18 nav button svg{display:block}
+#root .app18 .event:not(:last-of-type):after{bottom:-19px}
+#root .app18 .event summary>div small{display:block;font-size:13px;margin-top:3px}
+#root .app18 .event summary>div{padding-block:9px}
+#root .app18 .event summary em{margin-right:6px}
+#root .app18 .event summary>svg{position:absolute}
+#root .app18 .event summary>div{flex:1}
+#root .app18 .event summary i:before{display:none}
+#root .app18 .event summary>div{border-inline:0}
+#root .app18 .task .box svg{width:16px;height:16px}
+#root .dock18 .begin{white-space:nowrap}
+#root .app18 .rail18 .dock18 .begin{font-size:13px;padding:8px;gap:5px}
+#root .app18 .rail18 .dock18 .actions{gap:4px}
+#root .rail18 .dock18 .actions .round{flex:none}
+#root .app18 .rail18 .brand{padding-left:6px}
+#root .app18.compact18 .rail18 .brand{padding-left:0}
+#root .app18 .task .box:before{border-color:var(--sub)}
+#root .app18 .task.done .box:before{border-color:var(--mint)}
+#root .app18 .poster.shot3 .gameHome16 .art16{background:radial-gradient(ellipse at 30% 0,#36bebe99,transparent 72%),repeating-linear-gradient(-45deg,#17314d 0 20px,#183a56 21px 22px)}
+#root .app18 .gameHome16 .art16>svg{width:38%;height:58%;position:absolute;right:8%;bottom:12%;transform:rotate(-16deg);opacity:.72}
+#root .studio18 .dawn18 .cat18{right:20.8%;bottom:6%;height:17%;filter:drop-shadow(-1px -1px 0 #ffba7aab)}
+#root .app18 .weather18[open]{background:var(--cream)}
+#root .app18 .finder18:active{scale:.99}
+@media(min-width:981px) and (max-width:1180px){
+#root .app18 .rail18 .dock18 .begin svg{display:none}
+#root .app18 .rail18 .dock18 .focus{padding-inline:7px}
+}
+@media(max-width:740px){
+#root .studio18 .dawn18 .cat18{right:32%;bottom:3%;height:11%}
+#root .app18 .rail18 nav small{letter-spacing:-.03em}
+#root .app18 .event summary b{font-size:14px}
+#root .app18 .event summary{gap:8px}
+#root .app18 .event:not(:last-of-type):after{left:61px}
+#root .app18 .task .meta em.complete{display:inline-flex}
+#root .app18 .grid .editions .poster{aspect-ratio:auto}
+}
+@media(max-height:790px) and (min-width:981px){
+#root .rail18 .brand{height:68px;min-height:68px}
+#root .rail18 nav button{height:44px}
+#root .rail18 nav button:nth-child(3){margin-bottom:40px}
+#root .rail18 nav button:nth-child(3)::after{top:54px}
+#root .rail18{gap:10px}
+#root .rail18 .dock18 .digits{font-size:32px;margin:0 auto 8px}
+#root .rail18 .focus{padding-block:6px 12px}
+#root .rail18 .exit18{height:44px}
+}
+@media(max-width:389px) and (min-width:352px){
+#root .app18 .top18 .brand span{display:block;font-size:16px}
+#root .app18 .top18 .brand img{width:26px}
+}
+
+#welcome .welcome18 .kicker{justify-content:flex-start;width:fit-content}
+#welcome .welcome18 #google{overflow:visible;border-radius:24px}
+#welcome .welcome18 #message:not(:empty){width:fit-content;max-width:100%;padding:8px 12px;background:var(--paper);border-radius:10px}
+#welcome .dawn18:before{background:linear-gradient(90deg,var(--cream) 0%,color-mix(in srgb,var(--cream) 84%,transparent) 34%,transparent 57%)}
+@media(max-width:740px){
+#welcome .dawn18:before{background:linear-gradient(170deg,var(--cream),transparent 58%)}
+}
+@media(min-width:741px) and (max-width:980px){
+#root .hello18 .weather18 summary span{display:none}
+#welcome .dawn18:before{background:linear-gradient(90deg,var(--cream) 0%,color-mix(in srgb,var(--cream) 90%,transparent) 42%,transparent 68%)}
+}
+#root .app18 .dock18 .focusTitle select{font-size:14px}
+#root .app18 .rail18 .dock18 .focusTitle select{font-size:13px}
+#root .app18 .top18 .brand{min-height:44px}
+#root .app18 .rail18 .brand{justify-content:flex-start}
+#root .app18.compact18 .rail18 .brand{justify-content:center}
+#root .app18 .top18 .brand:focus-visible{outline-offset:0}
+#root .app18 .top18 .round{flex:none}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) .studio18 .dawn18 .orb18{transition:background .5s,width .6s var(--curve),top .6s var(--curve)}
+body:not(.still) .studio18 .dawn18 svg path{transition:fill .52s ease}
+body:not(.still) .studio18 .dawn18:before{transition:opacity .4s}
+body:not(.still) .studio18 :is(.rail18,.tasks,.schedule,.side6){transition:background-color .35s,border-color .35s}
+}

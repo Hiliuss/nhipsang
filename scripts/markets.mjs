@@ -91,7 +91,8 @@ async function feeds(){
  const time=decode(str.match(/<pubDate>(.*?)<\/pubDate>/)?.[1])?.replace(/\s/g,' ')
  const at=Date.parse(source==='Tuổi Trẻ'?time+' GMT+0700':time)
  if(!title||!url?.startsWith('https://')||!Number.isFinite(at)||at>+now+60000||now-at>7*86400000||(!image&&!finance))continue
- entries.push({title,url,image,source,finance,at:new Date(at).toISOString()})
+ const summary=finance&&source!=='CNBC'?decode(str.match(/<description>(.*?)<\/description>/s)?.[1])?.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,450):undefined
+ entries.push({title,url,summary,image,source,finance,at:new Date(at).toISOString()})
  }
  }catch(e){console.log(source,e.message)}
  }))

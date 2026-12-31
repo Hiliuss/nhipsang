@@ -144,11 +144,12 @@ async function cmc(){
  const base='https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest?start=1&convert=USD&limit='
  for(const size of [100,10]){
  const list=(await get(base+size))?.data
+ if(!list)break
  if(!Array.isArray(list)||!list.length)continue
- console.log('CMC schema',Object.keys(list[0]),Object.keys(list[0].quote||{}))
+ 
  for(const x of coins){
  const t=list.find(t=>t.symbol===x.code&&(t.slug===x.id||contracts[x.id]===x.code||['USDT','USDC'].includes(x.code)))
- const q=t?.quote?.USD||t?.quotes?.find?.(z=>z.name==='USD')||t?.quote||t
+ const q=t?.quote?.USD||t?.quote?.[0]||t?.quotes?.find?.(z=>z.name==='USD')||t?.quote||t
  if(!(q?.price>0)||!/^[-a-z0-9]+$/.test(t.slug)||Math.abs(q.price/x.price-1)>.35)continue
  id(x).cmc={at:q.last_updated||t.last_updated||at,price:+q.price,slug:t.slug,rank:num(t.cmc_rank),cap:num(q.market_cap),volume:num(q.volume_24h)}
  }

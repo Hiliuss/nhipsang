@@ -29,7 +29,8 @@ def init():
  if not (model/'model/model.bin').is_file():
   folder.mkdir(exist_ok=True,parents=True)
   archive=folder/'language.zip'
-  urllib.request.urlretrieve('https://argos-net.com/v1/translate-en_vi-1_9.argosmodel',archive)
+  try:urllib.request.urlretrieve('https://huggingface.co/TiberiuCristianLeon/Argostranslate/resolve/0fbbd0e16e6b24c56685217b8a0b3bbffc9775c7/en_vi.argosmodel',archive)
+  except OSError:urllib.request.urlretrieve('https://argos-net.com/v1/translate-en_vi-1_9.argosmodel',archive)
   assert hashlib.sha256(archive.read_bytes()).hexdigest()=='86957101aa4099aa9a1a7492e41987d938d3cf0fdaf4fb684c0797a9d567dd16'
   zipfile.ZipFile(archive).extractall(folder)
   archive.unlink()

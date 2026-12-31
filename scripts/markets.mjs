@@ -107,6 +107,33 @@ async function indices(){
  return [{code,date,time,close,change,pctChange,advances,noChange,declines,nmValue,dates:series.slice(0,20).reverse().map(x=>x.date),line:series.slice(0,20).reverse().map(x=>x.close)}]
  })
 }
+async function vn30Snapshot(){
+ const live=await stocks().catch(()=>[])
+ if(live.length===30&&live.every(t=>t.date===vn))return enrichVN(live)
+ const saved=old.stocks?.data||[]
+ const universe=live.length===30?live:saved
+ if(universe.length!==30)return []
+ const codes=universe.map(t=>t.code).join(',')
+ const base='https://api-finfo.vndirect.com.vn/v4/'
+ const [p,foreign]=await Promise.all(['stock_prices','foreigns'].map(k=>get(base+k+'?q=code:'+codes+'&sort=date:desc&size=90')))
+ const rows=p?.data||[],flows=foreign?.data||[]
+ console.log('VNDIRECT quote',JSON.stringify(rows[0]),'flow',JSON.stringify(flows[0]))
+ const date=rows[0]?.date
+ if(!date||date>vn||date<=(live.length===30?live[0].date:saved[0]?.date))return live.length===30?enrichVN(live):[]
+ const quotes=[]
+ for(const x of universe){
+  const t=rows.find(t=>t.code===x.code&&t.date===date)
+  const b=flows.find(t=>t.code===x.code&&t.date===date)
+  if(!(t?.close>0&&t.nmVolume>0&&t.nmValue>0&&Number.isFinite(t.pctChange)))continue
+  const price=t.close*1000,avg=t.nmValue/t.nmVolume
+  if(avg/price<.83||avg/price>1.18)continue
+  const net=[b?.buyVal,b?.sellVal].every(Number.isFinite)?b.buyVal-b.sellVal:null
+  quotes.push({code:x.code,name:x.name,source:'VNDIRECT',date,price,p:t.pctChange,vol:t.nmVolume,val:t.nmValue,avg,net})
+ }
+ console.log('VNDIRECT checked',quotes.length)
+ if(quotes.length===30)return enrichVN(quotes.sort((a,b)=>b.p-a.p))
+ return live.length===30?enrichVN(live):[]
+}
 async function stocks(){
  const rows=(await get('https://iboard-query.ssi.com.vn/stock/group/VN30')).data
  return rows.filter(x=>x.matchedPrice>0&&Number.isFinite(x.priceChangePercent)&&x.tradingDate).map(x=>({
@@ -148,7 +175,7 @@ async function world(){
  }
  return rows
 }
-await Promise.all([job('indices',indices),job('stocks',()=>stocks().then(enrichVN)),job('coins',()=>coins().then(moreChains)),job('us',america),job('press',feeds),job('world',world),
+await Promise.all([job('indices',indices),job('stocks',vn30Snapshot),job('coins',()=>coins().then(moreChains)),job('us',america),job('press',feeds),job('world',world),
 job('gold',async()=>{const a=await get('https://edge-api.pnj.io/ecom-frontend/v1/get-gold-price'),s=a.data.find(x=>x.masp==='SJC');return s?.giamua>0&&s.giaban>0?[{buy:s.giamua/100,sell:s.giaban/100,area:a.chinhanh,time:a.updateDate}]:[]}),
 job('fx',async()=>{const a=await get('https://www.vietcombank.com.vn/api/exchangerates?date='+date),x=a.Data.find(x=>x.currencyCode==='USD');return +x?.transfer>0&&+x.sell>0?[{buy:+x.transfer,sell:+x.sell,time:a.UpdatedDate}]:[]}),
 job('events',async()=>{const a=await get('https://nfs.faireconomy.media/ff_calendar_thisweek.json');return a.filter(x=>x.country==='USD'||(['JPY','CNY','EUR'].includes(x.country)&&x.impact==='High')).filter(x=>new Date(x.date)>now).slice(0,8)})])

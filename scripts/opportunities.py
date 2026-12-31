@@ -50,7 +50,37 @@ for slug, topic in sources.items():
     except Exception as error:
         print(slug,type(error).__name__,str(error)[:90])
     time.sleep(.6)
-if not items:
+
+# Current postings on the employer's own board. "at" records when we saw
+# the posting, not when the employer first advertised it.
+def consider(job,board,employer):
+    cat=job.get("categories") or {}
+    place=" ".join([cat.get("location") or "",*(cat.get("allLocations") or [])])
+    name=job.get("text") or ""
+    where=job.get("workplaceType")
+    if where in ("hybrid","on-site") or not (where=="remote" or re.search(r"\bremote\b|work from home",place+" "+name,re.I)):return
+    if job.get("country")!="VN" and not re.search(r"\bViet\s?Nam\b|Ho Chi Minh|Hanoi|Da Nang|Hồ Chí Minh",place+" "+name,re.I):return
+    if not re.search(r'Vietnamese|AI |rater|annotat|transcri|evaluat|locali[sz]|linguist|data collection|quality control',name,re.I):return
+    if re.search(r"developer|engineer\b|on.?site|in.person|manager|hybrid",name,re.I):return
+    url=job.get("hostedUrl") or ""
+    if not re.fullmatch(r'https://jobs\.lever\.co/'+board+r'/[a-f0-9-]{36}',url):return
+    kind=cat.get("commitment") or "Xem tin gốc"
+    items[url]=dict(title=name[:175],topic='AI · Tiếng Việt',url=url,at=now.isoformat(),region='Vietnam',country='',kind=kind,board=employer,verifiedListing=True)
+
+for board,employer in [('rws','RWS TrainAI'),('weloglobal','Welo Global'),('tsmg','TSMG')]:
+    try:
+        for skip in range(0,3000,100):
+            url=f'https://api.lever.co/v0/postings/{board}?mode=json&limit=100&skip={skip}'
+            req=urllib.request.Request(url,headers={'User-Agent':'NhipSang/1.0 (+https://github.com/Hiliuss/nhipsang)'})
+            with urllib.request.urlopen(req,timeout=10) as resp:batch=json.load(resp)
+            for job in batch:consider(job,board,employer)
+            if len(batch)<100:break
+            time.sleep(.35)
+    except Exception as error:
+        print(board,type(error).__name__)
+    print(board,sum(1 for j in items.values() if j.get("board")==employer))
+
+if not any(not j.get('board') for j in items.values()):
     raise SystemExit('No valid listings. Preserve previous results.')
 out = dict(at=now.isoformat(), items=sorted(items.values(),key=lambda t:t['at'],reverse=True))
 Path('opportunities.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf8')

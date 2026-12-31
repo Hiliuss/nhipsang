@@ -22,6 +22,7 @@ ROOT.mkdir(parents=True,exist_ok=True)
 FILE=Path(sys.argv[1]+'.json')
 news=sys.argv[1]=='news'
 import news_vi as editor
+from illustrations import illustrations
 engine=editor.ENGINE if news else 'nllb'
 data=json.loads(FILE.read_text())
 old={x['url']:x for x in json.loads(Path('previous.json').read_text())['articles']} if Path('previous.json').exists() else {}
@@ -73,7 +74,7 @@ def fetch(a):
    xml=trafilatura.extract(page,include_comments=False,include_tables=False,include_links=False,include_formatting=True,favor_precision=False,output_format='xml')
    if xml:
     parts,heads=editor.layout(xml,a['title'])
-    if sum(map(len,parts))>190:return (parts,heads)
+    if sum(map(len,parts))>190:return (parts,heads,illustrations(page,a,parts))
   except (ValueError,editor.ET.ParseError):
    pass
   text=trafilatura.extract(page,include_comments=False,include_tables=False,include_links=False,favor_precision=False,output_format='txt') or ''
@@ -82,7 +83,7 @@ def fetch(a):
    s=' '.join(part.split())
    if len(s)<10 or s==a['title'] or s in parts or re.match(r'^(Sign up|Subscribe|Read more|Xem thêm|Đọc thêm|Advertisement|Follow us|Related articles|Quảng cáo|Click here|Skip to|[\w ]{1,20} photo:)',s,re.I):continue
    parts.append(s)
-  return (parts,[]) if sum(map(len,parts))>190 else []
+  return (parts,[],illustrations(page,a,parts)) if sum(map(len,parts))>190 else []
  except Exception:return []
 def protect(a,parts,**extra):
  key=secrets.token_bytes(32)
@@ -96,7 +97,7 @@ def protect(a,parts,**extra):
 def process():
  global sp,mt
  rows=data['articles']
- todo=[]
+ todo=[];upgrade=[]
  for a in rows:
   b=old.get(a['url'],{})
   if english(a) and (b.get('engine')!=engine or (news and (a['title']!=b.get('title') or a['summary']!=b.get('summary')))):
@@ -105,7 +106,9 @@ def process():
   if a['title']==b.get('title') and a['summary']==b.get('summary'):
    for k in ['reader','titleVi','summaryVi','engine','layout','editedTitle']:
     if b.get(k):a[k]=b[k]
-  if a.get('layout')!=2 or not a.get('reader') or not (ROOT/(a['reader']+'.bin')).is_file():todo.append(a)
+  if not a.get('reader') or not (ROOT/(a['reader']+'.bin')).is_file():todo.append(a)
+  elif a.get('layout')!=3:upgrade.append(a)
+ todo.extend(upgrade[:18])
  en=[a for a in rows if english(a) and not a.get('titleVi')]
  with cf.ThreadPoolExecutor(10) as pool:
   jobs={pool.submit(fetch,a):a for a in todo}
@@ -127,9 +130,9 @@ def process():
   for i,j in enumerate(cf.as_completed(jobs)):
    a=jobs[j];parts=j.result()
    if parts:
-    parts,heads=parts
-    extra={'headings':heads}
-    a['layout']=2
+    parts,heads,pictures=parts
+    extra={'headings':heads,'pictures':pictures}
+    a['layout']=3
     if english(a):
      if news:
       extra['originals']=parts
@@ -140,7 +143,7 @@ def process():
  keep={a.get('reader') for a in rows+list(old.values())}
  for f in ROOT.glob('*.bin'):
   if f.stem not in keep:f.unlink()
- if news:print('New layout',sum(a.get('layout')==2 for a in rows),'bilingual',sum(english(a) and a.get('layout')==2 for a in rows))
+ if news:print('New layout',sum(a.get('layout')==3 for a in rows),'bilingual',sum(english(a) and a.get('layout')==3 for a in rows))
  print('Coverage',len(rows),sum(english(a) for a in rows),sum(bool(a.get('titleVi')) for a in rows),sum(bool(a.get('reader')) for a in rows))
  FILE.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
 process()

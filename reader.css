@@ -18,3 +18,40 @@
 .shell .read17 .source17 small{font-size:14px;line-height:1.5}
 @media(max-width:620px){.shell.daily14 dialog.read17{width:100%;max-height:100dvh;height:100dvh;border-radius:0;border:none}.bar17{padding:calc(7px + env(safe-area-inset-top)) 12px 7px}.type17{padding-bottom:calc(40px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:no-preference){body:not(.still) .read17[open]{animation:open17 .25s ease-out}@keyframes open17{from{opacity:0;transform:translateY(14px)}}}
+
+/* Article hierarchy takes precedence over section styles and inherited typography. */
+#root .atlas19 .read17 .type17{padding:clamp(24px,4vw,48px) clamp(20px,4.5vw,60px) max(42px,env(safe-area-inset-bottom));max-width:820px;display:block;border:none;background:none;box-shadow:none}
+#root .atlas19 .read17 .headline21{display:block;position:static;background:none;color:var(--ink);border:none;border-bottom:1px solid var(--line);margin:0 0 24px;padding:0 0 22px;height:auto;box-shadow:none}
+#root .read17 .info17{font-size:14px;line-height:1.4;font-weight:700;color:var(--sub)}
+#root .read17 .info17 b{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.055em;text-transform:uppercase;background:none;padding:0;color:var(--blue)}
+#root .read17 .info17 b:before{content:'';height:15px;width:4px;border-radius:1px;background:currentColor}
+#root .atlas19 .read17 #article17{display:block;font-family:inherit;font-weight:800;font-size:clamp(30px,3.7vw,46px);letter-spacing:-.04em;line-height:1.21;color:var(--ink);margin:14px 0 16px;text-wrap:pretty;overflow-wrap:anywhere;max-width:none;text-transform:none}
+.byline21,.languages21{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;font-size:14px;color:var(--sub);line-height:1.45}
+.byline21 time+span:before{content:'·';margin-right:12px}
+.languages21{margin-top:18px;gap:5px}
+#root .read17 .languages21 button{font-size:14px;min-height:44px;padding:8px 15px;border-radius:10px;color:var(--ink);border:1px solid var(--line);background:var(--tile)}
+#root .read17 .languages21 button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#root .read17 .languages21 small{font-size:13px;margin-left:8px;color:var(--sub)}
+#root .read17 .type17 .intro17{font-size:calc(var(--size17) + 1px);font-weight:650;line-height:1.63;margin:0 0 24px}
+#root .atlas19 .read17 .body21 h2{display:block;color:var(--ink);font-family:inherit;font-size:calc(var(--size17) * 1.36);font-weight:800;line-height:1.32;letter-spacing:-.025em;margin:1.45em 0 .55em;border:0}
+#root .atlas19 .read17 .body21 p{font-size:var(--size17);font-weight:400;line-height:1.76;letter-spacing:0;margin:0 0 1.15em}
+#root .read17 .type17>img{margin:0 0 24px}
+#root .read17 .pinned21{display:block;flex:1;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;text-align:left;font-size:14px;letter-spacing:-.015em;color:var(--ink);padding:0 12px}
+#root .read17 .bar17{z-index:3}
+#root .read17 .bar17>div,#root .read17 .bar17>button:first-child{flex-shrink:0}
+#root .news15 .story15 .body15 strong{font-weight:800;line-height:1.32}
+#root .news15 .story15 .body15 .excerpt15{font-weight:400;line-height:1.6}
+@media(max-width:620px){
+#root .atlas19 dialog.read17{border-radius:0}
+#root .read17 .bar17{flex-wrap:wrap;gap:0 6px}
+#root .read17 .pinned21{order:3;flex-basis:100%;min-height:36px;padding:0 4px}
+#root .read17 .languages21 small{flex-basis:100%;margin:5px 0 0}
+#root .read17 .byline21{font-size:13px}
+#root .atlas19 .read17 #article17{font-size:clamp(27px,7.8vw,35px)}
+}
+
+#root .read17 .compare21{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:14px;line-height:1.4;background:var(--tile);border-radius:12px;color:var(--ink);border:1px solid var(--line);margin:0 0 23px;text-align:left}
+#root .read17 .compare21 svg{flex-shrink:0}
+#root .read17 .compare21[aria-pressed=true]{background:var(--chip);color:var(--blue)}
+#root .atlas19 .read17 .body21 p.original21{padding:3px 0 3px 16px;border-left:3px solid var(--line);color:var(--sub);font-size:calc(var(--size17) - 1px);line-height:1.62;margin:-.44em 0 1.65em}
+#root .atlas19 .read17 .body21 h2+p.original21{margin-top:0}

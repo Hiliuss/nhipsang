@@ -156,6 +156,44 @@ async function cmc(){
  if(coins.some(x=>out.crypto[x.id]?.cmc))break
  }
 }
+
+// Candidate filings are starting points for review, never proof of buying.
+async function disclosures(){
+ const names={bitcoin:[['Strategy',1050446]],ethereum:[['BitMine',1829311]],solana:[['Forward Industries',38264]]}
+ for(const [key,issuers] of Object.entries(names)){
+  const x=coins.find(t=>t.id===key)
+  if(!x)continue
+  const notices=[]
+  for(const [issuer,cik] of issuers){
+   const r=await get('https://data.sec.gov/submissions/CIK'+String(cik).padStart(10,'0')+'.json')
+   if(!r?.name?.toLowerCase().includes(issuer.toLowerCase()))continue
+   const f=r.filings?.recent
+   if(!f)continue
+   const i=f.form.findIndex((v,j)=>v==='8-K'&&Date.parse(f.filingDate[j])>+now-40*864e5)
+   if(i<0||!/^[\w.-]+\.html?$/.test(f.primaryDocument[i])||!/^(\d{10}-\d\d-\d{6})$/.test(f.accessionNumber[i]))continue
+   notices.push({date:f.filingDate[i],title:issuer+' · 8-K',url:'https://www.sec.gov/Archives/edgar/data/'+cik+'/'+f.accessionNumber[i].replaceAll('-','')+'/'+f.primaryDocument[i]})
+  }
+  if(notices.length)id(x).notices=notices
+ }
+}
+async function vietnamFilings(){
+ const response=await fetch('https://vietstock.vn/739/chung-khoan/giao-dich-noi-bo.rss',{signal:AbortSignal.timeout(10000)})
+ if(!response.ok)return
+ const xml=await response.text()
+ const val=s=>s?.replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim()
+ for(const [item] of xml.matchAll(/<item\b[^>]*>[\s\S]*?<\/item>/gi)){
+  const title=val(item.match(/<title>(.*?)<\/title>/si)?.[1])
+  const url=val(item.match(/<link>(.*?)<\/link>/si)?.[1])
+  const t=Date.parse(val(item.match(/<pubDate>(.*?)<\/pubDate>/si)?.[1]))
+  if(!title||!/^https:\/\/vietstock\.vn\//.test(url)||!(t<=+now&&+now-t<30*864e5))continue
+  for(const x of stocks){
+   if(!/^[A-Z0-9]{3}$/.test(x.code)||!title.split(/[^A-Z0-9]/).includes(x.code))continue
+   const dest=out.vn[x.code]??={}
+   ;(dest.notices??=[]).push({title:title.slice(0,175),url,date:new Date(t+7*3600e3).toISOString().slice(0,10)})
+  }
+ }
+}
+
 await Promise.allSettled([cmc(),perpetuals(),activity(),stable(),pools(),prices(),chains(),vn(),sec()]).then(a=>a.forEach(r=>{if(r.status==='rejected')console.log(r.reason.message)}))
 for(const key of ['crypto','us','vn']){
  for(const [k,v] of Object.entries(out[key]))if(!Object.keys(v).length)delete out[key][k]
@@ -164,6 +202,12 @@ for(const key of ['crypto','us','vn']){
 for(const [k,v] of Object.entries(out.crypto)){
  const was=old.crypto?.[k]
  for(const field of ['perp','cmc','pool','dexs','fees','TxCnt','AdrActCnt','distribution'])if(!v[field]&&was?.[field]&&Date.parse(at)-Date.parse(was[field].at||was.at||old.at)<36*3600000)v[field]={...was[field],at:was[field].at||was.at||old.at}
+}
+await Promise.allSettled([disclosures(),vietnamFilings()])
+for(const k of ['vn','crypto'])for(const [code,v] of Object.entries(out[k])){
+ const history=[...(v.notices||[]),...(old[k]?.[code]?.notices||[])]
+ v.notices=history.filter((n,i)=>Date.parse(n.date)>+now-40*864e5&&history.findIndex(t=>t.url===n.url)===i).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3)
+ if(!v.notices.length)delete v.notices
 }
 console.log('Coverage',Object.keys(out.vn).length,Object.keys(out.us).length,...['cmc','perp','pool','TxCnt','AdrActCnt','quote','dexs','fees'].map(k=>[k,Object.values(out.crypto).filter(x=>x[k]).length]))
 fs.writeFileSync(file,JSON.stringify(out))

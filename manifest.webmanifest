@@ -1,14 +1,14 @@
 {
-  "name": "Nhịp Sáng",
-  "short_name": "Nhịp Sáng",
+  "name": "Mạch",
+  "short_name": "Mạch",
   "lang": "vi",
-  "description": "Bản tin, lịch trình và công việc mỗi ngày.",
+  "description": "Lịch cá nhân, tài chính, sức khỏe và giải trí.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f4ed",
-  "theme_color": "#f6f4ed",
+  "background_color": "#f2f6f5",
+  "theme_color": "#f2f6f5",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -32,6 +32,7 @@
       "name": "Kinh tế",
       "url": "./#kinh-te"
     },
+    {"name":"Crypto","url":"./#kinh-te/crypto"},
     {
       "name": "Game",
       "url": "./#game"

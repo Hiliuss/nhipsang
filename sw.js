@@ -3,7 +3,7 @@ const home = new URL(self.registration.scope)
 const offline = `<!doctype html><html lang="vi"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nhịp Sáng · Ngoại tuyến</title>
+<title>Mạch · Ngoại tuyến</title>
 <style>
 :root{color-scheme:light dark;--paper:#f6f4ed;--ink:#1c1c19}
 @media(prefers-color-scheme:dark){:root{--paper:#111214;--ink:#fffaf1}}
@@ -14,7 +14,7 @@ h1{font-size:30px;letter-spacing:-.04em;margin:18px auto 8px}
 p{margin:0 auto 24px}
 button{font:inherit;padding:12px 28px;background:var(--ink);color:var(--paper);border:none;border-radius:15px;font-weight:650}
 </style></head>
-<body><main><svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -25 50 50"><g fill="none" stroke="#fa571b" stroke-width="4.3"><path transform="rotate(0)" d="M0-24L5-9"/><path transform="rotate(22.5)" d="M0-24L5-9"/><path transform="rotate(45)" d="M0-24L5-9"/><path transform="rotate(67.5)" d="M0-24L5-9"/><path transform="rotate(90)" d="M0-24L5-9"/><path transform="rotate(112.5)" d="M0-24L5-9"/><path transform="rotate(135)" d="M0-24L5-9"/><path transform="rotate(157.5)" d="M0-24L5-9"/><path transform="rotate(180)" d="M0-24L5-9"/><path transform="rotate(202.5)" d="M0-24L5-9"/><path transform="rotate(225)" d="M0-24L5-9"/><path transform="rotate(247.5)" d="M0-24L5-9"/><path transform="rotate(270)" d="M0-24L5-9"/><path transform="rotate(292.5)" d="M0-24L5-9"/><path transform="rotate(315)" d="M0-24L5-9"/><path transform="rotate(337.5)" d="M0-24L5-9"/></g></svg><b>Nhịp Sáng</b>
+<body><main><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#073737"/><path d="M16 60h13l8-31 13 43 13-43 8 31h13" fill="none" stroke="#9bf7d1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="26" r="6" fill="#ffb276"/></svg><b>Mạch</b>
 <h1>Chưa có kết nối</h1>
 <p>Hãy kết nối Wi-Fi hoặc dữ liệu di động để mở bản tin cá nhân.</p>
 <button type="button" onclick="location.reload()">Thử lại</button></main>

@@ -27,7 +27,7 @@
  new MutationObserver(syncColor).observe(document.documentElement, {attributes:true, attributeFilter:['data-night']})
  if ('serviceWorker' in navigator && window.isSecureContext) {
    navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'}).catch(() => {
-     console.warn('Nhịp Sáng chưa thể bật màn hình ngoại tuyến.')
+     console.warn('Mạch chưa thể bật màn hình ngoại tuyến.')
    })
  }
 })()

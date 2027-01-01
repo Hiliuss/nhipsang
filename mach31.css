@@ -1,0 +1,152 @@
+/* Mạch • hero and personal tools */
+.atlas19 .flow31{--a0:#6ff1da;--b0:#008477;--c0:#3286d9;--a1:#a7f5e0;--b1:#24828c;--c1:#70d7cc;--a2:#7cdbbe;--b2:#2c9994;--c2:#eb9455;--spark31:#f58345}
+.atlas19.dark .flow31,html[data-night=true] .flow31{--a0:#12a79d;--b0:#91fae4;--c0:#7199fc;--a1:#144a65;--b1:#678fff;--c1:#69e4bb;--a2:#10b198;--b2:#6ae5cc;--c2:#e9b771;--spark31:#ffd488}
+#root .atlas19 .folio19 .flow31,#welcome.atlas19 .gateArt19{background:radial-gradient(ellipse at 85% 70%,color-mix(in srgb,var(--mint) 18%,transparent),transparent 64%),linear-gradient(115deg,var(--haze),var(--paper))}
+#root .atlas19 .folio19 .flow31:after{background:linear-gradient(90deg,var(--haze) 2%,transparent 60%)}
+#root .atlas19 .folio19 .flow31 svg{width:100%;mask-image:linear-gradient(90deg,transparent 22%,#000 57%)}
+#root .atlas19 #content9[data-view="0"] .folio19 h1 em{font-family:var(--ui9);font-weight:750;font-size:1em;font-style:normal;color:var(--mint)}
+#root .atlas19 .mast19 .brand,#welcome.atlas19 .bar .brand{font-weight:820;letter-spacing:-.035em}
+#root .atlas19 .mast19 .brand img{border-radius:27%}
+#root .brief31{margin-top:9px;font-size:15px;font-weight:580}
+#welcome.atlas19 .manifest19 h1{color:var(--mint);letter-spacing:-.075em}
+#root .atlas19 .rotate31{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:var(--sub)}
+#root .atlas19 .rotate31 button,#root .atlas19 .quick31 button{min-height:44px;background:var(--chip);color:var(--mint);border-radius:13px;padding:8px 13px;font-size:14px;font-weight:720;flex-shrink:0}
+#root .atlas19 .goals31,#root .atlas19 .outreach31{margin-bottom:var(--gap29);min-width:0}
+#root .atlas19 .goals31 :is(header,h2),#root .atlas19 .quick31,#root .application31{padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#root .atlas19 .goals31 header{justify-content:space-between;position:static;background:none;border:none}
+#root .goals31 :is(h2 svg,header span b){color:var(--mint)}
+#root .atlas19 .goals31 header span{font-size:14px;color:var(--sub)}
+#root .atlas19 .goals31 form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0}
+#root .atlas19 .goals31 form label{flex:1 1 200px;margin:0;min-width:0;font-size:14px;display:grid;gap:7px;font-weight:650}
+#root .atlas19 .goals31 form :is(input,select),#root .application31 select{width:100%;min-width:0;min-height:46px;padding:9px 12px;color:var(--ink);border-radius:12px;background:var(--tile);border:1px solid var(--line);font:500 16px var(--ui9)}
+#root .atlas19 .goals31 form button{min-height:48px}
+#root .atlas19 .goals31 [role=status]{font-size:14px;font-weight:600;color:var(--mint)}
+#root .goalsList31{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-block:12px}
+#root .goalsList31 article{background:var(--tile);border-radius:16px;display:grid;align-content:start;padding:16px;gap:7px;overflow-wrap:anywhere}
+#root .goalsList31 article>b{font-size:17px;letter-spacing:-.03em}
+#root .goalsList31 .meter31{height:7px;background:var(--line);border-radius:10px;overflow:hidden}
+#root .meter31 i{display:block;transform-origin:left;height:100%;background:var(--mint);border-radius:10px}
+#root .days31{display:grid;gap:7px;grid-template-columns:repeat(7,minmax(0,1fr))}
+#root .atlas19 .days31 button{display:grid;gap:4px;background:var(--tile);font-size:14px;padding:8px 4px;min-height:58px;overflow-wrap:anywhere}
+#root .atlas19 .days31 button[aria-pressed=true],#root .atlas19 .quick31 button[aria-pressed=true]{color:var(--on29);background:var(--nav29)}
+#root .days31 button small{color:inherit;font-size:12px}
+#root .dual31{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap29)}
+#root .atlas19 .quick31 button{display:inline-flex;gap:6px;align-items:center}
+#root .application31{padding-block:10px;border-top:1px solid var(--line)}
+#root .application31 a{flex:1 1 200px}
+#root .application31 select{max-width:200px}
+#root .atlas19 .pre31{white-space:pre-line;overflow-wrap:anywhere}
+#root .atlas19 :is(.triage31,.outreach31) summary{cursor:pointer;font-weight:750;color:var(--mint);padding:13px 0;min-height:46px}
+#root .atlas19 .triage31{border-inline-start:3px solid var(--mint);margin-bottom:16px}
+#root .atlas19 .triage31 h3{margin:0}
+#root .atlas19 :is(.triage31,.outreach31) p{line-height:1.62;margin:10px 0}
+#root .atlas19 .triage31 .quick31{gap:6px}
+#root .atlas19 .triage31 button{font-size:14px}
+@media(max-width:740px){
+ #root .atlas19 .folio19 .flow31 svg{height:100%;width:135%;top:0;right:-10%;mask-image:linear-gradient(145deg,transparent 38%,black 79%)}
+ #root .atlas19 .folio19 .flow31:after{background:linear-gradient(130deg,var(--haze),transparent)}
+ #root .brief31{font-size:13px;max-width:80%;line-height:1.5}
+ #root .atlas19 .rotate31{align-items:start;flex-direction:column;gap:5px}
+ #root .dual31{grid-template-columns:minmax(0,1fr)}
+ #root .days31{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #root .atlas19 .goals31 form button{flex-grow:1}
+ #root .atlas19 .goals31 .quick31 button{flex-shrink:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) .flow31 .silk31{transform-origin:68% 50%;animation:stream31 15s cubic-bezier(.42,0,.58,1) infinite alternate}
+ body:not(.still) #root .meter31 i{transition:transform .35s var(--ease)}
+}
+@keyframes stream31{from{transform:translate(-8px,-6px) rotate(-3deg) scale(1.02)}to{transform:translate(10px,10px) rotate(4deg) scale(1.08)}}
+/* Exchange-specific panels */
+#root .atlas19 .switch31,#root .pair31{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#root .atlas19 .switch31{background:var(--tile);border:1px solid var(--line);padding:4px;border-radius:16px}
+#root .atlas19 .switch31 button,#root .atlas19 .pair31 button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-size:14px;font-weight:720;padding:7px 13px;border:none;border-radius:12px;background:none;color:var(--ink)}
+#root .atlas19 .switch31 button[aria-pressed=true],#root .atlas19 .rank31 .pair31 button[aria-pressed=true]{background:var(--nav29);color:var(--on29)}
+#root .atlas19 .pulse31{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:var(--gap29);margin-bottom:16px}
+#root .atlas19 .pulse31>div{border-radius:var(--round29);padding:var(--pad29);background:var(--paper);color:var(--ink);border:1px solid var(--line);min-width:0;font-variant-numeric:tabular-nums}
+#root .atlas19 .pulse31 .spot31{color:#fff;background:radial-gradient(ellipse at 110% -10%,#146f6b,transparent 62%),linear-gradient(125deg,#131735,#0a2430);border:0}
+#root .atlas19 .spot31 .pair31 button{color:#e1fcf8;background:#ffffff12}
+#root .atlas19 .spot31 .pair31 button[aria-pressed=true]{background:#9cfadd;color:#113132}
+#root .atlas19 .pulse31 small,#root .atlas19 .pulse31 p{line-height:1.6;color:var(--sub);font-size:14px}
+#root .atlas19 .pulse31 .spot31 :is(p,small){color:#d6e4e8}
+#root .atlas19 .status31,#root .atlas19 .coin31,#root .atlas19 .rank31 h2{display:flex;align-items:center;gap:8px}
+#root .atlas19 .pulse31 .status31{font-weight:650;font-size:13px;margin:20px 0 12px;color:#ffda98}
+#root .atlas19 .status31[data-live=true]{color:#8df8d5}
+#root .atlas19 .spot31 .coin31{min-height:44px;background:none;border:0;color:white;font-size:22px;font-weight:780;padding:0}
+#root .atlas19 .quote31{display:flex;flex-wrap:wrap;gap:14px;align-items:center;line-height:1.28;font-size:clamp(32px,3.4vw,58px);font-weight:780;letter-spacing:-.05em;overflow-wrap:anywhere}
+#root .atlas19 .quote31 small{letter-spacing:0;background:#ffffff18;padding:6px 9px;border-radius:10px}
+#root .scale31{height:7px;position:relative;margin:26px 0 12px;border-radius:5px;background:linear-gradient(90deg,#ff9f95,#ffe6a2,#6ff7bf)}
+#root .scale31 i{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;border:3px solid white;background:#071b25}
+#root .range31{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px}
+#root .atlas19 .rank31 h2{font-size:22px;letter-spacing:-.03em;margin:0}
+#root .atlas19 .rank31 .pair31{margin-bottom:10px}
+#root .atlas19 .rank31 .pair31 button{font-size:13px;padding:6px 9px;background:var(--tile)}
+#root .atlas19 .rank31 .row31{border:0;border-top:1px solid var(--line);border-radius:0;font-size:14px;min-height:46px;width:100%;text-align:left;display:grid;grid-template-columns:1fr 1fr auto 16px;align-items:center;gap:6px;background:none;color:var(--ink);padding:8px 0;overflow-wrap:anywhere}
+#root .atlas19 .rank31 .row31 span{color:var(--sub)}
+#root .atlas19 .rank31 .row31:hover{color:var(--mint)}
+#root .atlas19 .markets19>.personal26{height:auto;max-height:none;margin:14px 0}
+#root .atlas19 .markets19>.personal26 .watchlist19{max-height:300px;overflow:auto}
+@media(max-width:985px){#root .atlas19 .pulse31{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:740px){
+ #root .atlas19 .marketTop19 .switch31{order:5;width:100%}
+ #root .atlas19 .marketTop19 .switch31 button{flex:1;padding:7px 3px}
+ #root .atlas19 .spot31 .pair31 button{flex:1;min-width:44px;padding:6px;font-size:13px}
+ #root .atlas19 .rank31 .row31{font-size:13px}
+}
+/* Game room */
+#root .atlas19 .game16{--acid:#caff62;--play:#10101d;--panel31:#1c1c30;--pale31:#c4c4dc;--border31:#39374e}
+#root .atlas19 .game16 .mast16 h1{font:900 italic clamp(32px,3.6vw,64px)/1 Arial,sans-serif;letter-spacing:-.07em}
+#root .atlas19 .game16 .mast16 h1 span{color:#8757f1}
+#root .atlas19 .game16 .room31,#root .gamesTabs31{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#root .atlas19 .game16 .room31{margin:0 0 15px}
+#root .atlas19 .game16 .room31 button,#root .atlas19 .game16 .library31 button{display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;background:var(--panel31);font-weight:710;padding:9px 15px;border:1px solid var(--border31);border-radius:12px;min-height:44px;font-size:14px}
+#root .atlas19 .game16 .room31 button[aria-pressed=true],#root .atlas19 .game16 .library31 :is(button[aria-pressed=true],button.play31){color:#111222;background:var(--acid);border-color:#899e56}
+#root .atlas19 .game16 .room31 button:hover,#root .atlas19 .game16 .library31 button:hover{border-color:#a38bf8}
+#root .atlas19 .game16 .stage16{background:var(--play);border-radius:21px;border:1px solid var(--border31)}
+#root .atlas19 .game16 .stage16 .hero16{position:relative;isolation:isolate}
+#root .atlas19 .game16 .stage16 .hero16:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(30deg,#100a2af2 3%,#120d2466 55%,transparent 90%)}
+#root .atlas19 .game16 .hero16 .copy16{position:relative;z-index:2}
+#root .atlas19 .game16 .platform31{display:grid;gap:10px;grid-template-columns:repeat(6,minmax(0,1fr));margin:14px 0}
+#root .atlas19 .game16 .platform31 button{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:7px;text-align:left;align-content:end;min-height:104px;padding:14px;border-radius:15px;border:0;background:linear-gradient(125deg,#141125,#3f2971);color:#fff}
+#root .atlas19 .game16 .platform31 button:nth-child(2n){background:linear-gradient(125deg,#101526,#154552)}
+#root .atlas19 .game16 .platform31 button:after{content:'';position:absolute;inset:-20px;z-index:-1;opacity:.32;background:repeating-linear-gradient(115deg,transparent 0 7px,#adbbff 7px 8px);mask-image:linear-gradient(45deg,transparent 50%,black)}
+#root .platform31 small{color:var(--acid);font:700 13px var(--mono)}
+#root .platform31 span{font-size:13px;color:#e0ddef}
+#root .platform31 b{font-size:17px;letter-spacing:-.04em}
+#root .atlas19 .game16 .library31{border-radius:var(--round29);color:white;padding:var(--pad29);background:radial-gradient(ellipse at top right,#362855,transparent 66%),var(--play)}
+#root .libraryHead31,#root .libraryHead31 h2,#root .library31 form{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#root .atlas19 .libraryHead31 h2{color:white;margin:0;font-size:25px}
+#root .atlas19 .library31 :is(p,small,[role=status]){color:var(--pale31);font-size:14px}
+#root .library31 form{align-items:end;margin:20px 0}
+#root .library31 label{display:grid;gap:7px;font-size:14px;font-weight:650;margin-top:12px;flex:1 1 180px;min-width:0}
+#root .atlas19 .library31 :is(input,select){color:white;font:500 16px var(--ui9);background:var(--panel31);border:1px solid #625e80;border-radius:12px;min-height:46px;padding:9px;width:100%;min-width:0}
+#root .library31 .gamesTabs31{margin:14px 0}
+#root .gameInfo31{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);margin-bottom:18px}
+#root .gameInfo31>div{max-height:420px;overflow:auto}
+#root .atlas19 .gameInfo31>div button{width:100%;justify-content:space-between;margin-bottom:6px;overflow-wrap:anywhere;text-align:left}
+#root .atlas19 .gameInfo31>div button[aria-pressed=true] small{color:#203213}
+#root .gameInfo31 article{padding:18px;background:#ffffff09;border:1px solid var(--border31);border-radius:16px;overflow-wrap:anywhere}
+#root .atlas19 .gameInfo31 h3{color:white;font-size:24px;margin:0 0 6px}
+#root .atlas19 .library31 button.related31{width:100%;text-align:left;margin:5px 0}
+#root .atlas19 .game16 .cards16 article{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#root .atlas19 .cards16 article>a>div{padding:15px}
+@media(max-width:1000px){#root .atlas19 .game16 .platform31{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){
+ #root .atlas19 .game16 .room31 button{padding:8px 10px;font-size:13px;flex:auto}
+ #root .atlas19 .game16 .platform31{gap:7px}
+ #root .atlas19 .game16 .platform31 button{padding:9px;min-height:85px}
+ #root .platform31 b{font-size:14px;overflow-wrap:anywhere}
+ #root .gameInfo31{grid-template-columns:minmax(0,1fr)}
+ #root .gameInfo31>div{max-height:170px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ body:not(.still) #root .game16 .platform31 button,body:not(.still) #root .game16 .room31 button{transition:transform .23s var(--ease)}
+ body:not(.still) #root .game16 .platform31 button:hover,body:not(.still) #root .game16 .room31 button:hover{transform:translateY(-3px)}
+}
+
+#root .atlas19 .goals31 .days31 button[aria-pressed=true] small{color:inherit!important}
+#root .outreach31{scroll-margin-top:95px}
+#root .routine27 .next31{padding:18px;background:var(--tile);border-radius:18px;margin-block:14px}
+#root .next31 div{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:14px;font-size:14px;padding-block:10px;border-bottom:1px solid var(--line)}
+#root .next31 div:last-child{border-bottom:0}
+#root .next31 time{font-variant-numeric:tabular-nums;color:var(--nav29);font-weight:750}

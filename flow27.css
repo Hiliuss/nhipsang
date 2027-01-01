@@ -1,0 +1,79 @@
+#root .routine27{margin:18px 0 14px;grid-column:1/-1;overflow-wrap:anywhere}
+#root .routine27 .banner27{display:flex;align-items:center;gap:clamp(14px,2vw,28px);flex-wrap:wrap;background:radial-gradient(ellipse at right top,#305f58,transparent 68%),#102d35;color:white;padding:clamp(18px,2.4vw,32px);border-radius:23px;position:relative;isolation:isolate;overflow:hidden}
+.banner27:after{content:"";position:absolute;inset:0 0 0 36%;background:repeating-radial-gradient(ellipse at 52% 101%,transparent 0 15px,#cbf7e52b 16px 17px);z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.dial27{width:88px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#bcf892 var(--pct),#ffffff30 0)}
+.dial27>div{width:calc(100% - 13px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#15363a;color:#d9eeeb;font-size:15px}
+#root .dial27 b{font-size:26px;color:#fff}
+#root .summary27{flex:1;min-width:150px}
+#root .summary27 small{display:flex;gap:6px;align-items:center;font-size:12px;letter-spacing:.09em;font-weight:800;color:#bcf892}
+#root .summary27 h2{color:white;margin:4px 0;font-size:clamp(22px,2.5vw,32px);font-weight:800;letter-spacing:-.04em}
+#root .summary27 span{font-size:14px;color:#edfcfa}
+#root :is(.routine27,.scan27,.edit27) button,#root .dayLink27{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;border-radius:12px;color:var(--ink);font-weight:700;font-size:14px;line-height:1.5;background:var(--soft);padding:9px 14px}
+#root .routine27 .add27{color:#0d3036;background:#bcf892}
+#root .dayLink27{display:flex;justify-content:start;background:var(--chip);color:var(--blue);width:100%;margin:10px 0}
+.dayLink27 svg:last-child{margin-left:auto}
+#root .modes27,#root .row27,.manage27{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#root .modes27{margin:14px 0}
+#root :is(.routine27,.scan27,.edit27) :is(button[aria-expanded=true],button[aria-pressed=true],.main27){background:var(--ink);color:var(--paper)}
+#root :is(.routine27,.scan27,.edit27) :is(button,input,select,textarea):focus-visible,#root .habit27 button:focus-visible,#root .dayLink27:focus-visible{outline:2px solid var(--blue);outline-offset:2px;scroll-margin-block:110px}
+#root .note27,#root .item27 small,#root .expand27 small,#root .edit27 small,#root .scan27 small{display:block;font-size:13px;font-weight:500;color:var(--sub);line-height:1.55}
+#root .item27 small{margin-top:3px}
+#root .expand27,#root .previous27{margin:14px 0;padding:clamp(14px,2vw,24px);background:var(--paper);border:1px solid var(--line);border-radius:20px}
+#root .expand27 h3{font-size:21px;font-weight:800;margin:0;line-height:1.4;letter-spacing:-.02em}
+#root .expand27 p,#root .previous27{font-size:15px;line-height:1.6;color:var(--ink)}
+#root .chart27{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;max-width:720px}
+#root .chart27 span{display:flex;align-items:end;justify-content:center;height:76px;margin:7px auto;border-radius:8px;width:min(60%,33px);background:var(--soft)}
+#root .chart27 i{border-radius:8px;width:100%;background:var(--blue)}
+#root .chart27 small{font-size:12px;margin-bottom:12px}
+#root .edit27{padding:0;color:var(--ink);background:var(--paper);width:min(560px,96vw);max-width:none;max-height:94dvh;border:1px solid var(--line);border-radius:22px;overflow:auto;overscroll-behavior:contain}
+#root .edit27::backdrop{background:#0c1625aa}
+#root .edit27 form{padding:clamp(16px,3vw,30px);padding-bottom:max(env(safe-area-inset-bottom),22px)}
+#root .edit27 form>.row27:first-child{justify-content:space-between}
+#root .edit27 h2{font-size:25px;margin:0}
+#root .edit27 .row27:last-child{margin-top:18px}
+#root .edit27 label,#root .reflect27 label,#root .scan27 label{display:grid;font-size:14px;font-weight:700;gap:7px;min-width:0;line-height:1.5;margin:12px 0}
+#root :is(.edit27,.reflect27,.scan27) :is(textarea,select,input){box-sizing:border-box;min-height:46px;min-width:0;max-width:100%;width:100%;color:var(--ink);font:inherit;font-weight:500;font-size:16px;background:var(--soft);border:1px solid var(--line);padding:10px;border-radius:10px}
+#root .fields27{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#root .fields27 label{margin:0}
+#root .habit27,.manage27{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;padding:5px 0;gap:8px;border-block-end:1px solid var(--line)}
+#root .manage27{grid-template-columns:minmax(0,1fr) auto}
+#root .habit27 button,#root .manage27 .item27{display:flex;align-items:center;gap:8px;min-height:44px;background:none;color:var(--ink);border:0;font-size:15px;text-align:left;font-weight:700;line-height:1.45}
+#root .habit27 .check27{width:44px;justify-content:center;padding:0}
+#root .check27 span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1.5px solid var(--sub)}
+#root .check27[aria-checked=true] span{color:var(--paper);background:var(--blue);border-color:var(--blue)}
+#root .habit27 .item27,#root .manage27 .item27{padding:9px 0;justify-content:space-between;min-width:0;width:100%;overflow-wrap:anywhere}
+#root .item27>svg{flex:none;color:var(--sub)}
+#root .habit27:is(.done,.skip) b{text-decoration:line-through;color:var(--sub)}
+#root .compact27{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:0 22px}
+#root .modes27 svg{flex-shrink:0}
+@media(max-width:570px){
+#root .dial27{width:66px}#root .dial27 b{font-size:21px}
+#root .add27{width:100%}#root .modes27{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#root .modes27 button{font-size:13px;padding-inline:6px}
+#root .edit27 .row27:last-child button{flex:1 1 auto}
+#root .summary27{min-width:136px}#root .summary27 h2{font-size:20px}
+#root .chart27 small{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .expand27,body:not(.still) .edit27[open],body:not(.still) .check27[aria-checked=true] span{animation:pop27 .22s ease-out}body:not(.still) :is(.habit27,.routine27,.scan27) button{transition:color .17s,background .17s}@keyframes pop27{from{transform:translateY(4px);opacity:.25}}}
+@media(hover:hover){#root .habit27 .item27:hover,#root .manage27 .item27:hover{color:var(--blue)}#root :is(.routine27,.scan27,.edit27) button:hover{text-decoration:underline}}
+
+#root .scan27 .compareToggle26{width:100%;gap:12px;color:var(--ink);background:transparent;justify-content:flex-start;padding:14px clamp(14px,2vw,28px);font-size:clamp(17px,2vw,21px);font-weight:800}
+#root .picker27{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:0 14px;margin:8px 0}
+#root .desk27 .result27{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 12px;margin-top:16px}
+#root .result27 b{font-size:19px}
+#root .matches27{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr));gap:12px;margin-bottom:12px}
+#root .scan27 .match27{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;text-align:left;justify-content:stretch;align-items:center;padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+#root .scan27 .match27:hover{border-color:var(--blue);text-decoration:none}
+#root .match27 b{font-size:18px}
+#root .match27 span:nth-child(3){text-align:right}
+#root .match27 .score27{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;line-height:1;background:var(--paper);color:var(--blue);border-radius:14px;padding:10px 4px;width:50px}
+#root .match27 .score27 small{margin-top:2px;font-size:12px}
+#root .match27 .reason27{grid-column:1/-1;display:block;color:var(--sub);font-weight:550;font-size:13px;border-top:1px solid var(--line);padding-top:9px}
+#root .desk27>small{margin-top:14px}
+@media(max-width:540px){#root .scan27 .match27{grid-template-columns:48px minmax(0,1fr);gap:8px 12px;padding:12px}#root .match27 .score27{grid-row:1/3}
+#root .match27 span:nth-child(3){display:flex;gap:8px;flex-wrap:wrap;text-align:left}#root .picker27 label{margin:5px 0}}
+
+#root .scan27 .compareToggle26[aria-expanded=true]{color:var(--ink);background:var(--paper)}
+#root .scan27 .compareToggle26[aria-expanded=true] span{color:var(--sub)}
+#root .scan27 .content26 .row27{gap:9px}
+#root .routine27 .add27:focus-visible{outline-color:white}

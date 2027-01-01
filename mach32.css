@@ -1,0 +1,101 @@
+/* Mạch · workspace */
+#root .atlas19[data-page],#welcome.atlas19{--raise32:0 6px 26px #103b4808;--wash32:color-mix(in srgb,var(--mint) 7%,var(--paper))}
+#welcome .access32{display:grid;justify-items:start;gap:8px}
+#welcome .access32 label{display:flex;align-items:center;gap:9px;min-height:44px;font-size:14px;cursor:pointer}
+#welcome .access32 input{width:19px;height:19px;accent-color:#077d71}
+#welcome .access32 #google{border-radius:25px;overflow:hidden;max-width:100%}
+#welcome #retry32{color:var(--mint);min-height:44px}
+#welcome.atlas19 .gateArt19{border-radius:36px 36px 104px 36px}
+#root .mast19 .shelf32{display:none}
+#root .atlas19 .mast19 #nav29{overflow-y:auto;scrollbar-width:thin}
+#root .atlas19 .mast19 #nav29 button.active:before{background:var(--nav29)}
+#root .atlas19 .shelf32 button[aria-current=page]{background:var(--chip);color:var(--mint)}
+#root .late32{width:var(--page);margin:8px auto 18px;font-size:14px;line-height:1.6;background:var(--wash32);border:1px solid var(--line);padding:4px 16px;border-radius:14px;color:var(--ink)}
+#root .atlas19 :is(.late32 button,.muted32 button,.hide32){color:var(--mint);font-weight:700;min-height:44px;padding-inline:8px}
+#root .atlas19 .muted32{margin:10px 0;padding:0 12px;background:var(--tile);border-radius:14px}
+#root .atlas19 :is(.muted32,.coach32,.box32) summary{min-height:46px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;list-style:none}
+#root :is(.muted32,.coach32,.box32) summary:after{content:'+';font-size:20px}
+#root :is(.muted32,.coach32,details)[open]>summary:after{content:'−'}
+#root .atlas19 :is(.box32,.coach32){min-width:0;max-width:100%;padding:clamp(16px,1.7vw,28px);border-radius:22px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:var(--raise32);overflow-wrap:anywhere;font-size:16px;line-height:1.55}
+#root .atlas19 .coach32{padding-block:10px;margin-block:14px}
+#root .atlas19 .box32 :is(p,small){color:var(--sub);font-size:14px;line-height:1.65;margin-block:10px}
+#root .atlas19 .box32 h2{display:flex;align-items:center;gap:10px;font-size:clamp(20px,1.6vw,26px);line-height:1.28;margin:10px 0 14px;color:var(--ink);letter-spacing:-.035em}
+#root .atlas19 .box32 h3{font-size:18px;color:var(--ink);line-height:1.35;margin:12px 0}
+#root .atlas19 .box32 label{display:grid;gap:7px;font-size:14px;font-weight:650;margin-block:14px}
+#root .atlas19 .box32 :is(input,textarea,select){box-sizing:border-box;min-height:46px;border-radius:12px;width:100%;min-width:0;max-width:100%;appearance:none;font:inherit;font-weight:500;font-size:16px;color:var(--ink);border:1px solid var(--line);background:var(--tile);padding:10px 12px}
+#root .atlas19 .box32 select{appearance:auto}
+#root .atlas19 .box32 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:9px 14px;border-radius:13px;background:var(--soft);color:var(--ink);font-size:14px;line-height:1.4;font-weight:700;max-width:100%}
+#root .atlas19 .box32 :is(button.main32,button[aria-pressed=true]){background:var(--nav29);color:var(--on29)}
+#root .atlas19 .box32 button+button{margin:5px}
+#root .atlas19 .box32 details{border-top:1px solid var(--line);margin-top:12px}
+#root .atlas19 .box32 a{color:var(--mint);text-decoration:underline;text-underline-offset:4px;font-weight:650}
+#root .academy32,#root .workspace32{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(255px,1fr);align-items:start;gap:18px;margin:16px 0}
+#root .workspace32{grid-template-columns:minmax(245px,1fr) minmax(0,2fr)}
+#root .workspace32 form,#root .lab32,#root .gig32{background:radial-gradient(ellipse at 95% 0%,var(--wash32),transparent 58%),var(--paper)}
+#root .academy32>*{min-width:0}
+#root .academy32 aside.box32 button{display:flex;width:100%;justify-content:start;margin:8px 0;text-align:left}
+#root .spread32{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#root .console32{background:radial-gradient(ellipse at 90% 0%,#16484c,transparent 74%),#091a21;color:#b6faf0;padding:18px;border-radius:18px;margin:18px 0;overflow-wrap:anywhere}
+#root .console32 b{display:flex;align-items:center;gap:8px;font-size:14px;color:#e2fffb}
+#root .console32 :is(code,pre),#root .atlas19 .box32 .console32 input{font:15px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:#91efd8;display:block;margin:15px 0 4px}
+#root .atlas19 .box32 .console32 input{font-size:16px;background:#07191d;border-color:#4a7175;margin:0}
+#root .console32 pre{color:#f0f7ff;border-top:1px solid #375055;padding-top:12px}
+#root .gig32 progress{width:100%;height:9px;accent-color:var(--mint)}
+#root .gig32 .academy32{grid-template-columns:repeat(2,minmax(0,1fr))}
+#root .phone32 ol{padding-left:21px}
+#root .phone32 li{margin-bottom:12px}
+#root .atlas19 .phone32{margin-block:16px}
+#root .lanes32,#root .notes32,#root .stats32{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-block:12px}
+#root .lanes32{grid-template-columns:repeat(3,minmax(0,1fr))}
+#root .lanes32 section{border-top:3px solid var(--cool)}
+#root .lanes32 section:nth-child(2){border-color:#e49a45}
+#root .lanes32 section:nth-child(3){border-color:#9485fb}
+#root .card32,#root .stats32>div{padding:14px;background:var(--tile);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;font-size:14px}
+#root .stats32 b{display:block;margin-top:7px;font-size:16px}
+#root .pre32{white-space:pre-wrap}
+#root .atlas19 .scenario32{margin:18px auto;width:94%;background:var(--wash32);color:var(--ink)}
+#root .meter32,#root .breadth32{margin:15px 0 6px;border-radius:9px;height:7px;position:relative;background:linear-gradient(90deg,#43c4a2,#edc361,#fa846a)}
+#root .meter32 i{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--paper);transform:translate(-50%,-25%)}
+#root .breadth32{background:var(--soft);overflow:hidden}
+#root .breadth32 i{display:block;height:100%;background:linear-gradient(90deg,#009781,#65d6ae);border-radius:8px}
+#root .atlas19 .pulse31 .spot31{position:relative;background:radial-gradient(ellipse at 100% 0,#196562,transparent 64%),repeating-linear-gradient(115deg,#ffffff04 0 1px,transparent 1px 15px),#0b1a2d}
+#root .atlas19 .spot31 .detail32{padding:10px 16px;min-height:46px;background:#a2f4d7;color:#073531;font-size:15px;font-weight:760;border-radius:14px;margin:10px 0;display:flex;align-items:center}
+@media(max-width:1059px){
+ #root .atlas19 .mast19 #nav29{flex-wrap:nowrap}
+ #root .atlas19 .mast19 #nav29 button.extra23{display:none}
+ #root .atlas19 .mast19 .shelf32{display:grid;position:static;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:18px;gap:3px;order:5;box-shadow:none}
+ #root .atlas19 .mast19 .shelf32 button{display:flex;flex-flow:column;gap:3px;align-items:center;justify-content:center;font-size:12px;line-height:1.25;letter-spacing:-.025em;color:var(--ink);border-radius:13px;min-width:0;width:100%;padding:4px 0;min-height:49px;white-space:nowrap;margin:0}
+ #root .atlas19 .mast19 .shelf32 button[aria-current=page]{color:var(--mint);background:var(--chip)}
+ #root .atlas19 .mast19 .shelf32 button:after{display:none}
+ #root .atlas19 .mast19 .shelf32 svg{display:block;width:18px;height:18px}
+ #root .atlas19 .mast19{height:auto;flex-wrap:wrap;row-gap:8px}
+ #root .lanes32{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+ #root .academy32,#root .workspace32,#root .gig32 .academy32,#root .notes32{grid-template-columns:minmax(0,1fr)}
+ #root .atlas19 .mast19 .shelf32{margin:0 auto 5px}
+ #root .atlas19 .mast19 #nav29{overflow:visible}
+ #root .atlas19 .box32{border-radius:18px;padding:16px}
+ #root .box32 :is(button,input,textarea,select){scroll-margin:165px 0 95px}
+ #root .atlas19 .box32 .console32{padding:14px}
+ #root .atlas19 .scenario32 .stats32{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) #root .atlas19 :is(.box32,.card32,.late32,.shelf32) button{transition:transform .19s ease,background-color .2s ease,box-shadow .2s ease}
+ body:not(.still) #root .atlas19 :is(.box32,.card32,.late32,.shelf32) button:active{transform:scale(.97)}
+ body:not(.still) #root :is(.lab32,.card32,.scenario32,.academy32 aside,.gig32,.workspace32,.phone32,.pulse31,.console32 pre){animation:arrive32 .38s cubic-bezier(.2,.7,.22,1) both}
+ body:not(.still) #root .academy32 aside{animation-delay:.06s}
+ @keyframes arrive32{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+}
+@media(hover:hover){#root .atlas19 .box32 button:hover{box-shadow:0 0 0 2px var(--mint)}}
+
+#root .atlas19 .scenario32 :is(strong,small,b,summary,p){white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#root .atlas19 .scenario32>strong{display:block;line-height:1.55}
+#root .atlas19 .scenario32 :is(input,details,label,.stats32>div){min-width:0;max-width:100%}
+#root .atlas19 .nextAction32{display:flex;align-items:center;justify-content:center;min-height:60px;width:100%;color:var(--mint);background:var(--wash32);border-radius:15px;font-size:15px;font-weight:680;margin:16px 0}
+#root .atlas19 .mast19 .shelf32 button:before{display:none}
+
+#root .atlas19 .refresh32{display:block;margin:0 0 12px;font-size:14px;color:var(--sub);line-height:1.6}
+#root .atlas19 .scenario32{scroll-margin-top:110px}
+#root .atlas19 .scenario32 :is(input,summary){scroll-margin-block:130px 90px}
+@media(min-width:1060px) and (max-height:740px){#root .atlas19 .mast19 #nav29 button{min-height:44px}#root .atlas19 .mast19 #nav29{gap:4px}}

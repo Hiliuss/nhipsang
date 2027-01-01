@@ -23,7 +23,7 @@ FILE=Path(sys.argv[1]+'.json')
 news=sys.argv[1]=='news'
 import news_vi as editor
 from illustrations import illustrations
-engine=editor.ENGINE if news else 'nllb'
+engine=editor.ENGINE
 data=json.loads(FILE.read_text())
 old={x['url']:x for x in json.loads(Path('previous.json').read_text())['articles']} if Path('previous.json').exists() else {}
 def english(a):return a.get('vi',a['source'] not in ('BBC News','The Hacker News'))==False
@@ -98,27 +98,32 @@ def process():
  global sp,mt
  rows=data['articles']
  photo_count=0;illustrated=0
- todo=[];upgrade=[]
+ todo=[];upgrade=[];refresh=[]
  for a in rows:
   b=old.get(a['url'],{})
-  if english(a) and (b.get('engine')!=engine or (news and (a['title']!=b.get('title') or a['summary']!=b.get('summary')))):
+  if english(a) and (a['title']!=b.get('title') or a['summary']!=b.get('summary')):
    for k in ('reader','titleVi','summaryVi'):a.pop(k,None)
    b={}
   if a['title']==b.get('title') and a['summary']==b.get('summary'):
-   for k in ['reader','titleVi','summaryVi','engine','layout','editedTitle']:
+   for k in ['reader','titleVi','summaryVi','engine','bodyEngine','layout','editedTitle']:
     if b.get(k):a[k]=b[k]
+  if english(a) and a.get('engine')!=engine:
+   for k in ('titleVi','summaryVi','editedTitle'):a.pop(k,None)
   if not a.get('reader') or not (ROOT/(a['reader']+'.bin')).is_file():todo.append(a)
   elif a.get('layout')!=3:upgrade.append(a)
+  elif english(a) and a.get('bodyEngine')!=engine:refresh.append(a)
+ # Keep existing readable copies until the replacement has been extracted.
  todo.extend(upgrade[:18])
+ todo.extend(refresh[:10])
  en=[a for a in rows if english(a) and not a.get('titleVi')]
  with cf.ThreadPoolExecutor(10) as pool:
   jobs={pool.submit(fetch,a):a for a in todo}
   if en or any(english(a) for a in todo):
    sp,mt=init()
    print('Model ready',len(en),flush=True)
-   if news:editor.start()
+   editor.start()
    lines=[s for a in en for s in (a['title'],a['summary'])]
-   texts=editor.translate(lines,lambda x:translate(x,3)) if news else translate(lines)
+   texts=editor.translate(lines,lambda x:translate(x,3))
    for i,a in enumerate(en):
     a['titleVi'],a['summaryVi']=texts[2*i:2*i+2];a['engine']=engine
     if news:
@@ -137,10 +142,9 @@ def process():
     extra={'headings':heads,'pictures':pictures}
     a['layout']=3
     if english(a):
-     if news:
-      extra['originals']=parts
-      parts=editor.translate(parts,translate)
-     else:parts=translate(parts)
+     extra['originals']=parts
+     parts=editor.translate(parts,translate)
+     a['bodyEngine']=engine
     protect(a,parts,**extra)
    if i%20==0:print('Processed',i+1,'of',len(todo),flush=True)
  keep={a.get('reader') for a in rows+list(old.values())}

@@ -1,7 +1,7 @@
 name: Income opportunities
 on:
   schedule:
-    - cron: '12 0,12 * * *'
+    - cron: '12 */6 * * *'
   workflow_dispatch:
   push:
     paths: ['scripts/opportunities.py', '.github/workflows/opportunities.yml']

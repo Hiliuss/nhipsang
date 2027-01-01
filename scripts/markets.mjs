@@ -157,7 +157,7 @@ async function coins(){
  const list=await get('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h,7d')
  const chains=await get('https://api.llama.fi/v2/chains')
  const items=list.filter(x=>x.market_cap_rank>0&&x.market_cap_rank<=100&&x.current_price>0).map(x=>({
- id:x.id,code:x.symbol.toUpperCase(),rank:x.market_cap_rank,price:x.current_price,day:x.price_change_percentage_24h_in_currency,week:x.price_change_percentage_7d_in_currency,vol:x.total_volume,at:x.last_updated
+ id:x.id,code:x.symbol.toUpperCase(),rank:x.market_cap_rank,price:x.current_price,low24:x.low_24h,high24:x.high_24h,cap:x.market_cap,day:x.price_change_percentage_24h_in_currency,week:x.price_change_percentage_7d_in_currency,vol:x.total_volume,at:x.last_updated
  }))
  if(items.length<90)throw Error('Incomplete ranking')
  const queue=items.map(x=>[x,chains?.filter(c=>c.gecko_id===x.id&&c.tokenSymbol?.toUpperCase()===x.code&&c.tvl>1e7).sort((a,b)=>b.tvl-a.tvl)[0]?.name]).filter(x=>x[1])

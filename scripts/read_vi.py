@@ -126,12 +126,6 @@ def process():
    texts=editor.translate(lines,lambda x:translate(x,3))
    for i,a in enumerate(en):
     a['titleVi'],a['summaryVi']=texts[2*i:2*i+2];a['engine']=engine
-    if news:
-     edit=editor.EDITS.get(a['title'])
-     if edit:
-      a['titleVi']=edit['vi']
-      if edit['summary']==a['summary']:a['summaryVi']=edit['lead']
-      a['editedTitle']=True
    print('Headlines translated',flush=True)
   for i,j in enumerate(cf.as_completed(jobs)):
    a=jobs[j];parts=j.result()
@@ -147,6 +141,12 @@ def process():
      a['bodyEngine']=engine
     protect(a,parts,**extra)
    if i%20==0:print('Processed',i+1,'of',len(todo),flush=True)
+ if news:
+  for a in rows:
+   edit=editor.EDITS.get(a['title'])
+   if edit and english(a):
+    a.update(titleVi=edit['vi'],editedTitle=True)
+    if edit['summary']==a['summary']:a['summaryVi']=edit['lead']
  keep={a.get('reader') for a in rows+list(old.values())}
  for f in ROOT.glob('*.bin'):
   if f.stem not in keep:f.unlink()

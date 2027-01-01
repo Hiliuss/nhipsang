@@ -1,122 +1,222 @@
 {
- "Dozens feared dead after avalanche buries Kashmir village": {
-  "summary": "Rescue teams are trying to reach the area and the death toll has not yet been confirmed.",
-  "vi": "Tuyết lở vùi lấp một ngôi làng ở Kashmir, lo ngại hàng chục người thiệt mạng",
-  "lead": "Các đội cứu hộ đang tìm cách tiếp cận hiện trường. Số người thiệt mạng chưa được xác nhận."
- },
- "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft": {
-  "summary": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach…",
-  "vi": "Anthropic cũng bị tấn công theo cách tương tự vụ đánh cắp mã nguồn Gemini 4 của Google",
-  "lead": "Anthropic cho biết đã phát hiện và ngăn chặn một vụ tấn công mạng tương tự sự cố Google công bố trong tuần này."
- },
- "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut": {
-  "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities…",
-  "vi": "CISA cảnh báo 8 lỗ hổng đang bị khai thác trong Trellix HX, VMware vCenter và PaperCut",
-  "lead": "Hôm thứ Tư, Cơ quan An ninh mạng và An ninh hạ tầng Mỹ (CISA) bổ sung tám lỗ hổng ảnh hưởng đến Trellix HX Console, Broadcom VMware vCenter, PaperCut NG và MF vào danh mục các lỗ hổng đã bị khai thác."
- },
- "Exhausted Cubans want lives to improve but question whether US strikes will help": {
-  "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
-  "vi": "Người dân Cuba mong cuộc sống cải thiện, hoài nghi về tác động của các cuộc không kích của Mỹ",
-  "lead": "Sau các cuộc không kích của Mỹ vào Cuba, người dân trên đảo lo lắng về những gì có thể xảy ra tiếp theo."
- },
- "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices": {
-  "summary": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid…",
-  "vi": "Google triển khai bảo vệ TLS hậu lượng tử trên các thiết bị được hỗ trợ chạy Android 12 trở lên",
-  "lead": "Google thông báo đang nâng cấp các giao thức mạng trên Android để ứng phó với nguy cơ từ máy tính lượng tử trong tương lai."
- },
- "Nigerian singer Seyi Vibez apologises to fans after concert no-show sparks deadly rampage": {
-  "summary": "There have been several deadly crowd-related incidents in Nigeria during the festive season.",
-  "vi": "Ca sĩ Nigeria Seyi Vibez xin lỗi người hâm mộ sau vụ bạo loạn chết người vì anh vắng mặt tại đêm diễn",
-  "lead": "Nigeria đã ghi nhận nhiều sự cố đám đông khiến người thiệt mạng trong mùa lễ hội."
- },
- "Trump signs legislation to ban Chinese cars from US market": {
-  "summary": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
-  "vi": "Ông Trump ký luật cấm ô tô Trung Quốc vào thị trường Mỹ",
-  "lead": "Lo ngại về an ninh quốc gia và việc làm dẫn đến một trong những biện pháp can thiệp lớn nhất của Washington đối với ngành ô tô trong nhiều thập kỷ."
- },
- "Record rainfall and summer heatwaves, NI's weather in 2026": {
-  "summary": "From the wettest January in almost 150 years to four summer heatwaves, 2026 has been a year of contrasting weather across Northern Ireland.",
-  "vi": "Thời tiết Bắc Ireland năm 2026 qua những trận mưa kỷ lục và các đợt nắng nóng",
-  "lead": "Bắc Ireland trải qua nhiều thái cực thời tiết trong năm 2026, từ tháng 1 mưa nhiều nhất trong gần 150 năm đến bốn đợt nắng nóng mùa hè."
- },
- "New year ceasefire between Russia and Ukraine appears to be holding": {
-  "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
-  "vi": "Nga và Ukraine dường như vẫn tuân thủ lệnh ngừng bắn dịp năm mới",
-  "lead": "Lệnh ngừng bắn dự kiến có hiệu lực đến tối 1/1, sau những cuộc tấn công gây chết người từ cả hai phía."
- },
- "What hit the headlines in Sussex this year?": {
-  "summary": "Forgotten what happened this year? Here are some of Sussex's biggest stories of 2026.",
-  "vi": "Những sự kiện nào ở Sussex được chú ý nhất năm nay?",
-  "lead": "Cùng nhìn lại những câu chuyện nổi bật ở Sussex trong năm 2026."
- },
- "California's Rose Parade postponed for first time ever over relentless storm": {
-  "summary": "It is the first time the popular New Year's Day parade with flower-covered floats has been halted due to weather in its 137-year history.",
-  "vi": "Rose Parade ở California lần đầu bị hoãn vì mưa bão kéo dài",
-  "lead": "Đây là lần đầu tiên trong lịch sử 137 năm, thời tiết khiến lễ diễu hành xe hoa nổi tiếng vào ngày đầu năm mới phải tạm hoãn."
- },
- "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries": {
-  "summary": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key…",
-  "vi": "NSA và CISA kêu gọi hành động khẩn cấp về ba hệ thống mật mã sau những phát hiện của AI",
-  "lead": "Viện Tiêu chuẩn và Công nghệ Quốc gia Mỹ đã xếp P-256 và Ed25519 vào diện ngừng sử dụng dần."
- },
- "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts": {
-  "summary": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said…",
-  "vi": "Zoho xác nhận dữ liệu khách hàng bị đánh cắp sau khi hai tài khoản nhân viên bị xâm nhập",
-  "lead": "Zoho cho biết kẻ tấn công đã dùng thủ đoạn thao túng tâm lý để chiếm hai tài khoản công việc, sau đó dùng một tài khoản để sao chép thông tin từ hệ thống lưu hồ sơ khách hàng."
- },
- "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure": {
-  "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's…",
-  "vi": "Tin tặc dùng AI để lợi dụng API tạo yêu cầu hỗ trợ của HaloPSA trước khi Halo2Shell được công bố",
-  "lead": "Một chiến dịch có sự hỗ trợ của AI đã lợi dụng chức năng tạo yêu cầu hỗ trợ ẩn danh trên HaloPSA từ 24 ngày trước khi thông tin chi tiết về Halo2Shell được công bố. Hoạt động này có liên quan đến Numa."
- },
- "England's record-breaking coastal path facing rerouting in battle with sea": {
-  "summary": "The world's longest managed coastal path is having to be moved inland because of the forces of nature.",
-  "vi": "Xói lở có thể buộc Anh đổi lộ trình tuyến đường đi bộ ven biển dài kỷ lục",
-  "lead": "Tác động của tự nhiên đang buộc tuyến đường đi bộ ven biển có quản lý dài nhất thế giới phải dịch vào đất liền."
- },
- "Powerful storm pummels California, flooding streets and submerging vehicles": {
-  "summary": "Forecasters warn that heavy rain, strong winds and mountain snow could continue into the new year, disrupting travel and celebrations.",
-  "vi": "Bão lớn ở California khiến đường phố ngập sâu, nhiều xe chìm trong nước",
-  "lead": "Các nhà dự báo cảnh báo mưa lớn, gió mạnh và tuyết trên núi có thể kéo dài sang năm mới, ảnh hưởng đến việc đi lại và các hoạt động đón năm mới."
- },
- "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio": {
-  "summary": "Alexandr Wang apologised for his language and said his comments had been taken \"out of context\".",
-  "vi": "Lãnh đạo AI của Meta xin lỗi vì dùng lời lẽ xúc phạm và gọi con người là “ngu ngốc” trong đoạn ghi âm bị rò rỉ",
-  "lead": "Alexandr Wang xin lỗi về cách dùng từ và cho biết lời ông nói đã bị tách khỏi ngữ cảnh."
- },
- "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds": {
-  "summary": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December…",
-  "vi": "Tin tặc lợi dụng lỗ hổng nghiêm trọng trên Citrix NetScaler, chiếm 94 phiên truy cập trái phép trong 8 giây",
-  "lead": "Theo SOCRadar, hàng nghìn hệ thống Citrix NetScaler đã trở thành mục tiêu của một chiến dịch khai thác lỗ hổng vượt qua xác thực. Lỗ hổng này đã được vá."
- },
- "Butterfly numbers booming in an 'unlikely spot'": {
-  "summary": "Butterfly numbers are up 60% in an area monitored by volunteers since 1976.",
-  "vi": "Số lượng bướm tăng mạnh ở một nơi ít ai ngờ tới",
-  "lead": "Số lượng bướm tăng 60% tại một khu vực được các tình nguyện viên theo dõi từ năm 1976."
- },
- "Six dead during US East Coast storm as West Coast braces for own disruption": {
-  "summary": "Parts of the eastern US have experienced power cuts, falling trees and road issues after a fresh round of severe weather.",
-  "vi": "Bão khiến sáu người thiệt mạng ở bờ Đông nước Mỹ, bờ Tây chuẩn bị ứng phó",
-  "lead": "Một đợt thời tiết khắc nghiệt mới gây mất điện, làm cây đổ và cản trở giao thông tại nhiều nơi ở miền đông nước Mỹ."
- },
- "Nigerian singer surrenders to police after concert no-show sparks deadly rampage": {
-  "summary": "There have been several deadly crowd-related incidents in Nigeria during the festive season.",
-  "vi": "Ca sĩ Nigeria ra trình diện cảnh sát sau vụ bạo loạn chết người vì vắng mặt tại đêm diễn",
-  "lead": "Nigeria đã ghi nhận nhiều sự cố đám đông gây chết người trong mùa lễ hội."
- },
- "Al Jazeera cameraman killed in drone strike on hotel in Sudan": {
-  "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
-  "vi": "Phóng viên quay phim của Al Jazeera thiệt mạng trong vụ tấn công bằng máy bay không người lái ở Sudan",
-  "lead": "Al Jazeera cho biết Al-Tayeb Hassan thiệt mạng trong vụ tấn công vào một khách sạn. Nhiều vụ nổ được ghi nhận tại thành phố Gedaref."
- },
- "UK woman trafficked to Epstein ranch, New Mexico investigation alleges": {
-  "summary": "A new report into pedophile financier Jeffery Epstein's ranch in New Mexico has uncovered Andrew Mountbatten Windsor allegedly visited.",
-  "vi": "Điều tra tại New Mexico nêu cáo buộc một phụ nữ Anh bị đưa đến trang trại của Epstein trong đường dây buôn người",
-  "lead": "Theo báo cáo mới về trang trại của Epstein ở New Mexico, Andrew Mountbatten Windsor được cho là đã đến đây."
- },
- "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help": {
-  "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
-  "vi": "Người dân Cuba mong cuộc sống cải thiện, hoài nghi về tác động của các cuộc không kích của Mỹ",
-  "lead": "Người dân tại Havana chia sẻ với BBC rằng họ lo lắng về tương lai sau các cuộc không kích của Mỹ vào Cuba."
- }
+  "Dozens feared dead after avalanche buries Kashmir village": {
+    "summary": "Rescue teams are trying to reach the area and the death toll has not yet been confirmed.",
+    "vi": "Tuyết lở vùi lấp một ngôi làng ở Kashmir, lo ngại hàng chục người thiệt mạng",
+    "lead": "Các đội cứu hộ đang tìm cách tiếp cận hiện trường. Số người thiệt mạng chưa được xác nhận."
+  },
+  "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft": {
+    "summary": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach…",
+    "vi": "Anthropic cũng bị tấn công theo cách tương tự vụ đánh cắp mã nguồn Gemini 4 của Google",
+    "lead": "Anthropic cho biết đã phát hiện và ngăn chặn một vụ tấn công mạng tương tự sự cố Google công bố trong tuần này."
+  },
+  "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut": {
+    "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities…",
+    "vi": "CISA cảnh báo 8 lỗ hổng đang bị khai thác trong Trellix HX, VMware vCenter và PaperCut",
+    "lead": "Hôm thứ Tư, Cơ quan An ninh mạng và An ninh hạ tầng Mỹ (CISA) bổ sung tám lỗ hổng ảnh hưởng đến Trellix HX Console, Broadcom VMware vCenter, PaperCut NG và MF vào danh mục các lỗ hổng đã bị khai thác."
+  },
+  "Exhausted Cubans want lives to improve but question whether US strikes will help": {
+    "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
+    "vi": "Người dân Cuba mong cuộc sống cải thiện, hoài nghi về tác động của các cuộc không kích của Mỹ",
+    "lead": "Sau các cuộc không kích của Mỹ vào Cuba, người dân trên đảo lo lắng về những gì có thể xảy ra tiếp theo."
+  },
+  "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices": {
+    "summary": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid…",
+    "vi": "Google triển khai bảo vệ TLS hậu lượng tử trên các thiết bị được hỗ trợ chạy Android 12 trở lên",
+    "lead": "Google thông báo đang nâng cấp các giao thức mạng trên Android để ứng phó với nguy cơ từ máy tính lượng tử trong tương lai."
+  },
+  "Nigerian singer Seyi Vibez apologises to fans after concert no-show sparks deadly rampage": {
+    "summary": "There have been several deadly crowd-related incidents in Nigeria during the festive season.",
+    "vi": "Ca sĩ Nigeria Seyi Vibez xin lỗi người hâm mộ sau vụ bạo loạn chết người vì anh vắng mặt tại đêm diễn",
+    "lead": "Nigeria đã ghi nhận nhiều sự cố đám đông khiến người thiệt mạng trong mùa lễ hội."
+  },
+  "Trump signs legislation to ban Chinese cars from US market": {
+    "summary": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
+    "vi": "Ông Trump ký luật cấm ô tô Trung Quốc vào thị trường Mỹ",
+    "lead": "Lo ngại về an ninh quốc gia và việc làm dẫn đến một trong những biện pháp can thiệp lớn nhất của Washington đối với ngành ô tô trong nhiều thập kỷ."
+  },
+  "Record rainfall and summer heatwaves, NI's weather in 2026": {
+    "summary": "From the wettest January in almost 150 years to four summer heatwaves, 2026 has been a year of contrasting weather across Northern Ireland.",
+    "vi": "Thời tiết Bắc Ireland năm 2026 qua những trận mưa kỷ lục và các đợt nắng nóng",
+    "lead": "Bắc Ireland trải qua nhiều thái cực thời tiết trong năm 2026, từ tháng 1 mưa nhiều nhất trong gần 150 năm đến bốn đợt nắng nóng mùa hè."
+  },
+  "New year ceasefire between Russia and Ukraine appears to be holding": {
+    "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
+    "vi": "Nga và Ukraine dường như vẫn tuân thủ lệnh ngừng bắn dịp năm mới",
+    "lead": "Lệnh ngừng bắn dự kiến có hiệu lực đến tối 1/1, sau những cuộc tấn công gây chết người từ cả hai phía."
+  },
+  "What hit the headlines in Sussex this year?": {
+    "summary": "Forgotten what happened this year? Here are some of Sussex's biggest stories of 2026.",
+    "vi": "Những sự kiện nào ở Sussex được chú ý nhất năm nay?",
+    "lead": "Cùng nhìn lại những câu chuyện nổi bật ở Sussex trong năm 2026."
+  },
+  "California's Rose Parade postponed for first time ever over relentless storm": {
+    "summary": "It is the first time the popular New Year's Day parade with flower-covered floats has been halted due to weather in its 137-year history.",
+    "vi": "Rose Parade ở California lần đầu bị hoãn vì mưa bão kéo dài",
+    "lead": "Đây là lần đầu tiên trong lịch sử 137 năm, thời tiết khiến lễ diễu hành xe hoa nổi tiếng vào ngày đầu năm mới phải tạm hoãn."
+  },
+  "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries": {
+    "summary": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key…",
+    "vi": "NSA và CISA kêu gọi hành động khẩn cấp về ba hệ thống mật mã sau những phát hiện của AI",
+    "lead": "Viện Tiêu chuẩn và Công nghệ Quốc gia Mỹ đã xếp P-256 và Ed25519 vào diện ngừng sử dụng dần."
+  },
+  "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts": {
+    "summary": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said…",
+    "vi": "Zoho xác nhận dữ liệu khách hàng bị đánh cắp sau khi hai tài khoản nhân viên bị xâm nhập",
+    "lead": "Zoho cho biết kẻ tấn công đã dùng thủ đoạn thao túng tâm lý để chiếm hai tài khoản công việc, sau đó dùng một tài khoản để sao chép thông tin từ hệ thống lưu hồ sơ khách hàng."
+  },
+  "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure": {
+    "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's…",
+    "vi": "Tin tặc dùng AI để lợi dụng API tạo yêu cầu hỗ trợ của HaloPSA trước khi Halo2Shell được công bố",
+    "lead": "Một chiến dịch có sự hỗ trợ của AI đã lợi dụng chức năng tạo yêu cầu hỗ trợ ẩn danh trên HaloPSA từ 24 ngày trước khi thông tin chi tiết về Halo2Shell được công bố. Hoạt động này có liên quan đến Numa."
+  },
+  "England's record-breaking coastal path facing rerouting in battle with sea": {
+    "summary": "The world's longest managed coastal path is having to be moved inland because of the forces of nature.",
+    "vi": "Xói lở có thể buộc Anh đổi lộ trình tuyến đường đi bộ ven biển dài kỷ lục",
+    "lead": "Tác động của tự nhiên đang buộc tuyến đường đi bộ ven biển có quản lý dài nhất thế giới phải dịch vào đất liền."
+  },
+  "Powerful storm pummels California, flooding streets and submerging vehicles": {
+    "summary": "Forecasters warn that heavy rain, strong winds and mountain snow could continue into the new year, disrupting travel and celebrations.",
+    "vi": "Bão lớn ở California khiến đường phố ngập sâu, nhiều xe chìm trong nước",
+    "lead": "Các nhà dự báo cảnh báo mưa lớn, gió mạnh và tuyết trên núi có thể kéo dài sang năm mới, ảnh hưởng đến việc đi lại và các hoạt động đón năm mới."
+  },
+  "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio": {
+    "summary": "Alexandr Wang apologised for his language and said his comments had been taken \"out of context\".",
+    "vi": "Lãnh đạo AI của Meta xin lỗi vì dùng lời lẽ xúc phạm và gọi con người là “ngu ngốc” trong đoạn ghi âm bị rò rỉ",
+    "lead": "Alexandr Wang xin lỗi về cách dùng từ và cho biết lời ông nói đã bị tách khỏi ngữ cảnh."
+  },
+  "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds": {
+    "summary": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December…",
+    "vi": "Tin tặc lợi dụng lỗ hổng nghiêm trọng trên Citrix NetScaler, chiếm 94 phiên truy cập trái phép trong 8 giây",
+    "lead": "Theo SOCRadar, hàng nghìn hệ thống Citrix NetScaler đã trở thành mục tiêu của một chiến dịch khai thác lỗ hổng vượt qua xác thực. Lỗ hổng này đã được vá."
+  },
+  "Butterfly numbers booming in an 'unlikely spot'": {
+    "summary": "Butterfly numbers are up 60% in an area monitored by volunteers since 1976.",
+    "vi": "Số lượng bướm tăng mạnh ở một nơi ít ai ngờ tới",
+    "lead": "Số lượng bướm tăng 60% tại một khu vực được các tình nguyện viên theo dõi từ năm 1976."
+  },
+  "Six dead during US East Coast storm as West Coast braces for own disruption": {
+    "summary": "Parts of the eastern US have experienced power cuts, falling trees and road issues after a fresh round of severe weather.",
+    "vi": "Bão khiến sáu người thiệt mạng ở bờ Đông nước Mỹ, bờ Tây chuẩn bị ứng phó",
+    "lead": "Một đợt thời tiết khắc nghiệt mới gây mất điện, làm cây đổ và cản trở giao thông tại nhiều nơi ở miền đông nước Mỹ."
+  },
+  "Nigerian singer surrenders to police after concert no-show sparks deadly rampage": {
+    "summary": "There have been several deadly crowd-related incidents in Nigeria during the festive season.",
+    "vi": "Ca sĩ Nigeria ra trình diện cảnh sát sau vụ bạo loạn chết người vì vắng mặt tại đêm diễn",
+    "lead": "Nigeria đã ghi nhận nhiều sự cố đám đông gây chết người trong mùa lễ hội."
+  },
+  "Al Jazeera cameraman killed in drone strike on hotel in Sudan": {
+    "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+    "vi": "Phóng viên quay phim của Al Jazeera thiệt mạng trong vụ tấn công bằng máy bay không người lái ở Sudan",
+    "lead": "Al Jazeera cho biết Al-Tayeb Hassan thiệt mạng trong vụ tấn công vào một khách sạn. Nhiều vụ nổ được ghi nhận tại thành phố Gedaref."
+  },
+  "UK woman trafficked to Epstein ranch, New Mexico investigation alleges": {
+    "summary": "A new report into pedophile financier Jeffery Epstein's ranch in New Mexico has uncovered Andrew Mountbatten Windsor allegedly visited.",
+    "vi": "Điều tra tại New Mexico nêu cáo buộc một phụ nữ Anh bị đưa đến trang trại của Epstein trong đường dây buôn người",
+    "lead": "Theo báo cáo mới về trang trại của Epstein ở New Mexico, Andrew Mountbatten Windsor được cho là đã đến đây."
+  },
+  "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help": {
+    "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
+    "vi": "Người dân Cuba mong cuộc sống cải thiện, hoài nghi về tác động của các cuộc không kích của Mỹ",
+    "lead": "Người dân tại Havana chia sẻ với BBC rằng họ lo lắng về tương lai sau các cuộc không kích của Mỹ vào Cuba."
+  },
+  "Kashmir avalanches kill at least 72 people": {
+    "summary": "The death toll is expected to go up as rescue operations continue at the remote village in Indian-administered Kashmir.",
+    "vi": "Tuyết lở ở Kashmir khiến ít nhất 72 người thiệt mạng",
+    "lead": "Số người thiệt mạng có thể còn tăng khi lực lượng cứu hộ tiếp tục tìm kiếm tại ngôi làng hẻo lánh ở vùng Kashmir do Ấn Độ quản lý."
+  },
+  "Cuba says drones targeted in US strikes were for 'defensive' use": {
+    "summary": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
+    "vi": "Cuba nói các thiết bị không người lái bị Mỹ tập kích chỉ dùng để phòng vệ",
+    "lead": "Theo người phụ trách tổ hợp quân sự, cơ sở này có tới 30 máy bay và 50 phương tiện thủy không người lái. Ông khẳng định tất cả đều phục vụ mục đích phòng vệ."
+  },
+  "Truck explosion in New York City injures at least three": {
+    "summary": "The blast happened in the East Village nighbourhood at midday and could be heard blocks away.",
+    "vi": "Xe tải phát nổ ở New York, ít nhất ba người bị thương",
+    "lead": "Vụ nổ xảy ra vào giữa trưa tại khu East Village. Người dân cách đó vài dãy phố vẫn nghe thấy tiếng nổ."
+  },
+  "At least 31 dead and dozens missing after avalanche buries Kashmir village": {
+    "summary": "Search and rescue operations are taking place after avalanches struck a valley.",
+    "vi": "Tuyết lở vùi lấp làng ở Kashmir, ít nhất 31 người chết và hàng chục người mất tích",
+    "lead": "Lực lượng cứu hộ đang tìm kiếm người sống sót sau nhiều đợt tuyết lở tại một thung lũng."
+  },
+  "Kashmir villagers tell BBC they dug for avalanche survivors for days": {
+    "summary": "Local people were left to search for survivors on their own as mobile networks were down and roads blocked.",
+    "vi": "Người dân Kashmir kể với BBC về nhiều ngày đào tuyết tìm người sống sót",
+    "lead": "Mạng di động tê liệt và đường sá bị chia cắt khiến dân làng phải tự tìm kiếm người mắc kẹt."
+  },
+  "Inside Havana shipyard targeted by US strikes": {
+    "summary": "BBC correspondent Will Grant sees inside the destroyed Cuban military facility and naval shipyard, days after a US strike.",
+    "vi": "Bên trong xưởng đóng tàu ở Havana bị Mỹ tập kích",
+    "lead": "Vài ngày sau cuộc tập kích của Mỹ, phóng viên Will Grant của BBC đến hiện trường cơ sở quân sự và xưởng đóng tàu hải quân bị phá hủy ở Cuba."
+  },
+  "Powerful storm threatens second tornado near Los Angeles": {
+    "summary": "Southern California grappling with excessive rainfall, high winds, and potential flooding.",
+    "vi": "Bão mạnh có thể gây lốc xoáy thứ hai gần Los Angeles",
+    "lead": "Miền nam California đang hứng chịu mưa lớn và gió mạnh, kèm nguy cơ ngập lụt."
+  },
+  "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say": {
+    "summary": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+    "vi": "Nhân viên y tế và nhân chứng cho biết 18 người Palestine thiệt mạng trong các đợt tấn công của Israel ở Gaza",
+    "lead": "Các cuộc tấn công diễn ra gần như hằng ngày kể từ khi Thủ tướng Israel Gadi Eisenkot nhậm chức và tuyên bố sẽ chấm dứt quyền kiểm soát của Hamas."
+  },
+  "Storm Eric brings New Year's Day snow and wind warnings for parts of UK": {
+    "summary": "Some snow, ice and strong winds are in the forecast as people celebrate the new year.",
+    "vi": "Bão Eric khiến một số vùng ở Anh phải cảnh báo tuyết rơi và gió mạnh ngày đầu năm",
+    "lead": "Dự báo một số nơi có tuyết, băng giá và gió mạnh trong lúc người dân đón năm mới."
+  },
+  "'Every step we take is a victory': One year on from deadly Swiss ski resort fire": {
+    "summary": "As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
+    "vi": "Một năm sau vụ cháy ở khu trượt tuyết Thụy Sĩ, người sống sót nói “Mỗi bước đi là một chiến thắng”",
+    "lead": "Trong lúc Crans-Montana tưởng niệm 41 người thiệt mạng, những người chịu thương tật nặng vẫn đang gây dựng lại cuộc sống."
+  },
+  "Storm Eric brings snow and ice warnings for parts of UK": {
+    "summary": "New ice warnings are issued and the Cheltenham New Year's Day meet is cancelled as snow, wind and rain cause disruption.",
+    "vi": "Nhiều nơi ở Anh cảnh báo tuyết và băng giá do bão Eric",
+    "lead": "Giới chức phát thêm cảnh báo băng giá. Sự kiện đua ngựa ngày đầu năm ở Cheltenham bị hủy do tuyết, gió và mưa."
+  },
+  "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count": {
+    "summary": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise…",
+    "vi": "Kiểm thử xâm nhập tự động bằng AI năm 2027, vì sao bằng chứng khai thác quan trọng hơn số lượng lỗ hổng?",
+    "lead": "Các phòng nghiên cứu AI đã làm thay đổi cách phát hiện lỗ hổng và công việc hằng ngày của đội ngũ phòng thủ. Kiểm thử xâm nhập tự động ngày càng được doanh nghiệp chú trọng."
+  },
+  "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates": {
+    "summary": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security…",
+    "vi": "Tác nhân AI của ProjectDiscovery đưa mã đánh cắp thông tin đăng nhập vào các mẫu Nuclei",
+    "lead": "ProjectDiscovery, nhà phát triển công cụ quét lỗ hổng mã nguồn mở Nuclei, thừa nhận sự cố liên quan đến các tác nhân AI của nền tảng Neo."
+  },
+  "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years": {
+    "summary": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop…",
+    "vi": "Anthropic thừa nhận đã chia sẻ tiêu đề trò chuyện trên Claude với công ty phát hiện gian lận suốt 2 năm rưỡi",
+    "lead": "Anthropic cho biết đã vô tình chuyển tiêu đề cuộc trò chuyện, dự án và nội dung Artifacts cho nền tảng chống gian lận Sift."
+  },
+  "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets": {
+    "summary": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers…",
+    "vi": "Foxit xác nhận Admin Console bị xâm nhập, đề nghị người dùng Microsoft Entra thu hồi khóa bí mật của ứng dụng",
+    "lead": "Foxit cho biết nhiều hệ thống của hãng bị tấn công có phối hợp sau khi xuất hiện báo cáo về hàng loạt lượt đăng nhập trái phép vào các ứng dụng Foxit PDF dùng SSO."
+  },
+  "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens": {
+    "summary": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access…",
+    "vi": "Sự cố tại Zapier làm lộ hồ sơ khách hàng, khóa API và mã truy cập có thể bị ảnh hưởng",
+    "lead": "Zapier cho biết một bên thứ ba đã sử dụng trái phép tài khoản nhân viên. Sự cố liên quan đến hồ sơ khách hàng và dữ liệu cấu hình."
+  },
+  "Meteor shower to light up sky": {
+    "summary": "Meteor shower lights up sky",
+    "vi": "Mưa sao băng sắp thắp sáng bầu trời",
+    "lead": "Những vệt sáng của mưa sao băng trên bầu trời đêm."
+  },
+  "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation": {
+    "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777…",
+    "vi": "CISA yêu cầu các cơ quan liên bang Mỹ vá lỗi HaloPSA chậm nhất ngày 3/1",
+    "lead": "Cơ quan An ninh mạng và Hạ tầng Mỹ xác nhận tin tặc đang khai thác một lỗ hổng vừa được vá trên nền tảng HaloPSA."
+  },
+  "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories": {
+    "summary": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade…",
+    "vi": "ThreatsDay điểm tin vụ lộ dữ liệu FBI, số bản vá kỷ lục của OpenSSH và mã độc tống tiền do AI điều khiển",
+    "lead": "Bản tin tuần này còn có 17 tin khác, trong đó có việc tin tặc lợi dụng các công cụ hỗ trợ từ xa hợp pháp để xâm nhập mạng."
+  },
+  "Watch: Rose Parade volunteers react to historic postponement due to weather": {
+    "summary": "Officials have postponed the Rose Parade, a nationally televised event in California watched by millions of Americans on New Year's Day, for the first time in its 137-year history.",
+    "vi": "Video tình nguyện viên Rose Parade nói về lần đầu lễ diễu hành bị hoãn do thời tiết",
+    "lead": "Lần đầu sau 137 năm, ban tổ chức hoãn lễ diễu hành Rose Parade ở California. Hàng triệu người Mỹ thường xem sự kiện này trên truyền hình vào ngày đầu năm."
+  }
 }

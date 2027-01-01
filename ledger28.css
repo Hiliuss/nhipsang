@@ -1,0 +1,147 @@
+/* Thu chi */
+@media(min-width:741px) and (max-width:1370px){#root .mast19 nav button{padding-inline:8px;font-size:14px}#root .mast19 nav{gap:2px}}
+#root .edit27 .open28{display:flex;width:100%;justify-content:center;margin-top:12px;background:var(--chip);color:var(--blue)}
+#root .ledger28{--seg0:#12b697;--seg1:#ff9852;--seg2:#5287ed;--seg3:#9771dc;--seg4:#e45c7c;--gap28:clamp(16px,1.55vw,26px);--pad28:clamp(21px,2.1vw,36px);font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink);padding-bottom:22px}
+#root .ledger28 :is(h1,h2,h3,p){padding:0;margin:0;color:inherit;line-height:1.25}
+#root .ledger28 h1{font:800 clamp(52px,5.6vw,94px)/1.1 var(--ui9);letter-spacing:-.065em}
+#root .ledger28 h1 em{font:italic normal 1.1em/1 var(--serif);letter-spacing:-.06em;color:var(--mint)}
+#root .ledger28 h1 em span{color:var(--spot)}
+#root .ledger28 h2{font-size:clamp(22px,1.8vw,30px);letter-spacing:-.045em;font-weight:800}
+#root .ledger28 h3{font-size:17px;letter-spacing:-.02em}
+#root .ledger28 :is(p,small){color:var(--sub);line-height:1.6;font-size:15px;font-weight:500}
+#root .ledger28 small{font-size:13px}
+#root .ledger28 button,#root .ledger28 summary{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;min-height:44px;min-width:44px;padding:8px 13px;font:700 14px/1.45 var(--ui9);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;white-space:normal;overflow-wrap:anywhere;box-shadow:none}
+#root .ledger28 svg{flex-shrink:0}
+#root .ledger28 button:disabled{cursor:default;opacity:.59}
+#root .ledger28 button.primary28{background:var(--ink);color:var(--bg);border-color:transparent;padding-inline:21px}
+#root .ledger28 .row28{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#root .ledger28 .mast28{justify-content:flex-start;margin:8px 0 26px;gap:clamp(16px,2.4vw,42px)}
+#root .ledger28 .actions28{margin-left:auto}
+#root .ledger28 .month28{display:flex;align-items:center;border:1px solid var(--line);background:var(--paper);border-radius:40px}
+#root .ledger28 .month28 button{border:0;background:none;padding-inline:4px;border-radius:30px}
+#root .ledger28 .month28 svg{width:18px}
+#root .ledger28 .status28:not(:empty){position:fixed;z-index:45;bottom:calc(86px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;pointer-events:none;border-radius:15px;background:var(--ink);color:var(--bg);padding:12px 20px;font-weight:700;box-shadow:0 6px 24px #06171736}
+#root .ledger28 :is(.headGrid28,.mainGrid28){display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:var(--gap28);margin-bottom:var(--gap28);align-items:start}
+#root .ledger28 .headGrid28{align-items:stretch}
+#root .ledger28 :is(.box28,.balance28){padding:var(--pad28);border-radius:26px;background:var(--paper);border:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+#root .ledger28 .balance28{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;color:#fffaf1;border:0;background:radial-gradient(ellipse at 102% -15%,#11796d,transparent 60%),linear-gradient(120deg,#0c3939,#0d2126)}
+#root .ledger28 .balance28:before{content:"";position:absolute;z-index:-1;right:-22%;top:-74%;width:91%;aspect-ratio:1;background:repeating-radial-gradient(closest-side,transparent 0 11px,#b8fff62e 12px,transparent 13px);transform:skewX(-27deg);mask-image:linear-gradient(115deg,transparent 18%,black);pointer-events:none}
+#root .ledger28 .cap28,#root .ledger28 .inout28 span{display:flex;align-items:center;gap:8px;font-weight:650}
+#root .ledger28 .balance28>.row28{color:#b7efe4}
+#root .ledger28 .balance28>.row28>span+span{font:700 13px var(--mono);letter-spacing:.1em}
+#root .ledger28 .balance28>strong{display:block;font-size:clamp(36px,3.8vw,68px);line-height:1.25;letter-spacing:-.05em;margin:8px 0 24px}
+#root .ledger28 .inout28{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:auto 0 24px}
+#root .ledger28 .inout28 div+div{border-left:1px solid #baf5e442;padding-left:6%}
+#root .ledger28 .inout28 span{color:#93eed8;font-size:14px}
+#root .ledger28 .inout28 div+div span{color:#ffc79c}
+#root .ledger28 .inout28 b{display:block;font-size:clamp(17px,1.55vw,25px);letter-spacing:-.035em;margin-top:6px}
+#root .ledger28 .limit28{margin-top:auto;border-top:1px solid #baf5e442;padding-top:14px}
+#root .ledger28 .limit28 button{color:#fff;border-color:#e9fff956;background:#effffc12}
+#root .ledger28 .limit28 :is(p,small){color:#d3e9e5;display:block;margin-top:7px}
+#root .ledger28 .bar28{border-radius:6px;overflow:hidden;background:#ccffed36;margin-top:14px}
+#root .ledger28 .bar28 i{display:block;height:7px;background:#85efce;transform-origin:left;border-radius:inherit}
+#root .ledger28 .split28{display:flex;flex-direction:column}
+#root .ledger28 .split28>.row28 svg{color:var(--mint)}
+#root .ledger28 .viz28{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:4%;margin:auto 0;padding:14px 0}
+#root .ledger28 .donut28{display:grid;place-items:center;position:relative}
+#root .ledger28 .donut28 svg{width:100%;height:auto;transform:rotate(-90deg)}
+#root .ledger28 .donut28 div{position:absolute;text-align:center}
+#root .ledger28 .donut28 b{display:block;font-size:clamp(27px,3vw,50px);line-height:1.1}
+#root .ledger28 :is(.legend28 button,.category28,.entry28){display:flex;justify-content:flex-start;text-align:left;width:100%;gap:9px;padding:8px 2px;border:0;background:transparent;border-radius:6px}
+#root .ledger28 .legend28 i{width:10px;height:10px;flex:none;border-radius:50%}
+#root .ledger28 .legend28 b,#root .ledger28 .category28 span{margin-left:auto;text-align:right}
+#root .ledger28 .split28 details{border:0;border-top:1px solid var(--line);padding:6px 0 0;background:none;border-radius:0;margin:0}
+#root .ledger28 .split28 summary{display:list-item;list-style:disclosure-closed inside;border:0;padding:12px 0 6px;background:none;color:var(--mint)}
+#root .ledger28 .split28 details[open] summary{list-style-type:disclosure-open}
+#root .ledger28 .history28{scroll-margin-top:24px}
+#root .ledger28 :is(input,select){display:block;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:0;width:100%;max-width:100%;height:48px;font:500 16px var(--ui9);padding:0 12px}
+#root .ledger28 .tools28{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;margin:19px 0 8px}
+#root .ledger28 .tools28 label{display:flex;align-items:center;position:relative;min-width:0}
+#root .ledger28 .tools28 svg{position:absolute;left:12px;color:var(--sub)}
+#root .ledger28 .tools28 input{padding-left:38px}
+#root .ledger28 .entry28{padding:14px 0;gap:12px}
+#root .ledger28 .entry28+.entry28,#root .ledger28 .bill28+.bill28{border-top:1px solid var(--line);border-radius:0}
+#root .ledger28 .entry28 i{width:41px;height:41px;border-radius:15px;display:grid;place-items:center;background:var(--tile);color:var(--mint);flex:none}
+#root .ledger28 .entry28 small{display:block}
+#root .ledger28 .entry28 strong{margin-left:auto;text-align:right;max-width:45%}
+#root .ledger28 .gain28{color:var(--pos)}
+#root .ledger28 .empty28{text-align:center;background:var(--tile);padding:26px 10px;border-radius:16px;margin-top:20px}
+#root .ledger28 .empty28 button{margin-top:10px;color:var(--mint)}
+#root .ledger28 .pending28{display:flex;align-items:center;gap:14px;padding:17px 20px;background:var(--tile);border-radius:16px;font-size:14px;margin:20px 0;color:var(--sub)}
+#root .ledger28 .pending28 svg{color:var(--blue)}
+#root .ledger28 .pending28 b{display:block;font-size:23px;letter-spacing:-.03em;color:var(--ink);margin-top:3px}
+#root .ledger28 .bill28{padding:10px 0}
+#root .ledger28 .bill28 .row28:first-child button{padding:0;border:none;text-align:left;font-size:16px;justify-content:flex-start}
+#root .ledger28 .bill28 .row28+div button{color:var(--mint)}
+#root .ledger28 .local28{display:block;text-align:center}
+#root .ledger28 .form28{width:min(488px,calc(100% - 24px));margin:auto;padding:0;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:24px;color:var(--ink);box-shadow:0 24px 90px #010d1a3d}
+#root .ledger28 .form28::backdrop{background:#0315159c;backdrop-filter:blur(6px)}
+#root .ledger28 .form28 form{display:grid;padding:clamp(16px,3vw,28px);gap:15px;grid-template-columns:minmax(0,1fr)}
+#root .ledger28 .form28 label{display:grid;min-width:0;gap:7px;font-size:14px;font-weight:700}
+#root .ledger28 .form28 .amount28{height:60px;font-size:26px;font-weight:700}
+#root .ledger28 .form28 #value28{margin-top:-10px}
+#root .ledger28 .fields28,#root .ledger28 .switch28{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#root .ledger28 .switch28{padding:4px;gap:3px;background:var(--soft);border-radius:16px}
+#root .ledger28 .switch28 button{background:none;border:none;padding-inline:5px;color:var(--sub)}
+#root .ledger28 .switch28 button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#root .ledger28 .form28 .foot28{justify-content:flex-end;border-top:1px solid var(--line);padding-top:16px}
+#root .ledger28 .foot28 button:not(.primary28){margin-right:auto}
+#root .ledger28 :is(.foot28 button:not(.primary28),.delete28 button:last-child,[role=alert]),#root .ledger28 .form28 label:has([aria-invalid=true])+small{color:var(--neg)}
+#root .ledger28 .delete28 p{margin-bottom:10px}
+@media(hover:hover){
+#root .ledger28 button:enabled:not(.primary28):hover{background:var(--soft);color:var(--ink)}
+#root .ledger28 .primary28:hover{background:var(--mint);color:var(--paper)}
+}
+@media(min-width:901px) and (max-width:1120px){#root .ledger28 .viz28{grid-template-columns:40% 1fr;gap:2%}#root .ledger28 .legend28 button{font-size:13px}}
+@media(max-width:900px){
+#root .ledger28 :is(.headGrid28,.mainGrid28){grid-template-columns:1fr}
+#root .ledger28 .mast28{gap:12px}
+#root .ledger28 .donut28{max-width:236px}
+}
+@media(max-width:740px){
+#root .ledger28{--pad28:18px;--gap28:14px}
+#root .ledger28 .mast28{justify-content:space-between;margin:0 0 16px}
+#root .ledger28 h1{font-size:clamp(36px,10vw,54px)}
+#root .ledger28 .actions28{width:100%;display:grid;grid-template-columns:46px 1fr 1.3fr}
+#root .ledger28 .month28 button{font-size:13px}
+#root .ledger28 :is(.box28,.balance28){border-radius:21px}
+#root .ledger28 .inout28 b{font-size:16px}
+#root .ledger28 .balance28>strong{font-size:clamp(28px,8vw,42px)}
+#root .ledger28 .viz28{gap:3%;grid-template-columns:40% 1fr}
+#root .ledger28 .legend28 button{gap:6px;font-size:13px}
+#root .ledger28 .donut28 small{font-size:11px}
+#root .ledger28 .entry28{gap:7px;font-size:13px}
+#root .ledger28 .entry28 small{font-size:12px}
+#root .ledger28 .entry28 i{width:34px;height:37px;border-radius:12px}
+#root .ledger28 .tools28{grid-template-columns:minmax(0,1fr) 42%;gap:6px}
+#root .ledger28 .tools28 select{padding:0 4px}
+#root .ledger28 .history28>.row28 button{font-size:12px;padding:6px 8px}
+#root .ledger28 .form28{max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
+@media(max-width:365px){
+#root .ledger28{--pad28:14px}
+#root .ledger28 .mast28{gap:10px}
+#root .ledger28 .mast28 h1{font-size:33px}
+#root .ledger28 .month28 button{padding:2px;font-size:12px}
+#root .ledger28 .tools28,#root .ledger28 .fields28{grid-template-columns:1fr}
+#root .ledger28 .viz28{grid-template-columns:1fr;gap:8px}
+#root .ledger28 .donut28{width:160px;margin:auto}
+#root .ledger28 .entry28>svg{display:none}
+#root .ledger28 h2{font-size:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) #root .ledger28 :is(.balance28,.box28,.form28[open]){animation:rise28 .42s var(--ease) backwards}
+body:not(.still) #root .ledger28 .mainGrid28 .box28{animation-delay:.055s}
+body:not(.still) #root .ledger28 :is(.bar28 i,.donut28 circle,button){transition:transform .32s var(--ease),stroke-dasharray .4s var(--ease),stroke-dashoffset .4s var(--ease),background-color .18s}
+body:not(.still) #root .ledger28 button:enabled:active{transform:scale(.97)}
+}
+@keyframes rise28{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+#root .ledger28 h1 em{padding:0;margin:0}
+#root .ledger28 .compare28{border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+#root .ledger28 .pair28{display:grid;grid-template-columns:auto minmax(34px,1fr) 42%;align-items:center;gap:9px;font-size:14px;margin-top:10px}
+#root .ledger28 .pair28>b{text-align:right}
+#root .ledger28 .pair28>i{background:var(--tile);border-radius:8px}
+#root .ledger28 .pair28 i i{display:block;height:8px;background:var(--seg0);border-radius:8px}
+#root .ledger28 .pair28+.pair28 i i{background:var(--seg2)}
+#root .ledger28 .compare28 p{font-size:14px;margin-top:12px}
+@media(max-width:405px){#root .ledger28 .tools28,#root .ledger28 .fields28{grid-template-columns:1fr}#root .ledger28 .donut28 small{font-size:10px}}

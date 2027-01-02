@@ -21,13 +21,13 @@
  })
  const theme = document.querySelector('meta[name="theme-color"]')
  function syncColor() {
-   theme.content = document.documentElement.dataset.night === 'true' ? '#111214' : '#f6f4ed'
+   theme.content = document.documentElement.dataset.night === 'true' ? '#10101a' : '#f6f6fc'
  }
  syncColor()
  new MutationObserver(syncColor).observe(document.documentElement, {attributes:true, attributeFilter:['data-night']})
  if ('serviceWorker' in navigator && window.isSecureContext) {
    navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'}).catch(() => {
-     console.warn('Mạch chưa thể bật màn hình ngoại tuyến.')
+     console.warn('Luma chưa thể bật màn hình ngoại tuyến.')
    })
  }
 })()

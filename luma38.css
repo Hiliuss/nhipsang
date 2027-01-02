@@ -1,0 +1,234 @@
+/* Luma — shared surfaces, iPhone navigation and health diary */
+html[data-night=false]{background:#f6f6fc}html[data-night=true]{background:#10101a}
+#root .atlas19[data-page],#welcome.atlas19{
+ --bg:#f6f6fc;--ink:#1d1a36;--paper:#fff;--line:#e2e1ee;--tile:#f4f3fc;--soft:#ecebf7;--sub:#605e78;--mint:#6142d4;--blue:#503aba;--chip:#ede8ff;--spot:#cd4e35;
+ --nav29:#6646dd;--on29:#fff;--depth29:0 5px 18px #37268308;--raise32:var(--depth29);--haze:#eae6ff;--copy29:#261c51;--edge38:#6d4ee9;--lilac38:#e8e2ff;--peach38:#ffbd8c;--lift38:0 8px 34px #261b6910;--tap38:cubic-bezier(.21,.79,.26,1)
+}
+#root .atlas19.dark[data-page],html[data-night=true] #welcome.atlas19,#welcome.atlas19.dark{
+ --bg:#10101a;--ink:#f8f7ff;--paper:#1c1c2d;--line:#313147;--tile:#25243b;--soft:#302d4b;--sub:#b7b6cf;--mint:#c0adff;--blue:#bbb8ff;--chip:#373058;--spot:#ffb580;
+ --nav29:#c3b4ff;--on29:#241c46;--depth29:none;--raise32:none;--haze:#292342;--copy29:#fbf8ff;--lilac38:#342b5d;--lift38:0 8px 24px #0002
+}
+#root .atlas19 .flow31,#welcome.atlas19 .flow31{--a0:#6f54e3;--a1:#8d73ff;--a2:#e897fe;--b0:#fc8358;--b1:#c356ad;--b2:#654ac6;--c0:#9567e8;--c1:#ffac8f;--c2:#ff8c60;--spark31:#ec7939}
+#root .atlas19.dark .flow31,html[data-night=true] #welcome .flow31{--a0:#7964ff;--b2:#bea0fe;--b1:#fb98cd;--c0:#bc86fa;--c2:#ffc572;--spark31:#ffbd70}
+#welcome.atlas19 .gateArt19{background:radial-gradient(ellipse at 20% 80%,#f4a9ad52,transparent 62%),linear-gradient(135deg,#301969,#664aaf 65%,#131630);border-radius:30px}
+#welcome.atlas19 .gateArt19 canvas{filter:hue-rotate(95deg) saturate(1.15)}
+#welcome.atlas19 .manifest19 h1{font-weight:820;letter-spacing:-.055em;color:var(--ink)}
+#welcome.atlas19 .manifest19 h1 span{color:var(--mint)}
+#welcome.atlas19 .access32 input{accent-color:var(--edge38)}
+#root .atlas19 .mast19 .brand,#welcome.atlas19 .bar .brand{font-size:1.38rem;letter-spacing:-.055em;font-weight:820;gap:9px}
+#root .atlas19 .mast19 .brand img,#welcome.atlas19 .brand img{width:35px;box-shadow:0 4px 15px #7055fd2b;border-radius:28%}
+#root .atlas19 :focus-visible,#welcome :focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#root .atlas19 :is(button,summary,a,label){touch-action:manipulation}
+#root .atlas19 .health38{margin:0}
+#root .health38 .title38,#root .health38 .daily38>div:first-child,#root .health38 .back38{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#root .health38 .title38{margin:10px 0 18px;flex-wrap:wrap}
+#root .health38 .title38 h1{font:800 clamp(2rem,3.6vw,3rem)/1.17 var(--ui9);letter-spacing:-.05em;word-spacing:0;margin:0}
+#root .health38 .title38 p{font:550 .855rem/1.5 var(--ui9);color:var(--sub);margin:5px 0 0;letter-spacing:-.015em}
+#root .title38 label,#root .health38 .back38 button{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:18px;min-height:44px;min-width:44px;padding:0 14px;color:var(--mint);font-size:.87rem;font-weight:700;overflow:hidden;cursor:pointer}
+#root .title38 label:focus-within{outline:2px solid var(--mint)}
+#root .title38 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#root .health38 .back38{margin:-4px 0 12px}
+#root .health38 .week38{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(0px,1vw,12px);margin:0 auto 18px}
+#root .health38 .week38 button{display:grid;place-items:center;grid-template-rows:auto auto 4px;gap:3px;padding:8px 0 6px;min-height:62px;line-height:1.28;border-radius:18px;color:var(--ink);background:transparent}
+#root .health38 .week38 button span{font-size:.75rem;font-weight:620;color:var(--sub)}
+#root .health38 .week38 button strong{font-size:1.05rem;font-weight:750}
+#root .health38 .week38 i{height:4px;width:4px;border-radius:50%}
+#root .health38 .week38 i[data-dot="true"]{background:var(--mint)}
+#root .health38 .week38 button[aria-pressed=true]{background:var(--edge38);color:#fff;box-shadow:0 5px 12px #7554df36}
+#root .health38 .week38 button[aria-pressed=true] span{color:#fff}
+#root .health38 .week38 button[aria-pressed=true] i[data-dot=true]{background:#ffdb8c}
+#root .healthGrid38{display:grid;gap:20px;grid-template-columns:1.15fr 1fr;margin-bottom:18px}
+#root .run38{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 95% 39%,#fb897e 0%,transparent 37%),linear-gradient(130deg,#342483,#643cce 55%,#321975);border-radius:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 26px -12px #5533ba69}
+#root .run38:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,#2d186caf,transparent 65%),linear-gradient(0deg,#201456 5%,transparent 33%)}
+#root .run38 .sprint38{height:auto;position:absolute;right:-1%;top:0;width:min(65%,340px);z-index:-2;mask-image:linear-gradient(90deg,transparent,#000 31%);pointer-events:none}
+#root .run38 .sunCopy38{padding:22px 22px 12px;position:relative;display:grid;gap:15px;justify-items:start;flex:1;align-content:center}
+#root .health38 .steps38{display:grid;justify-items:start;gap:3px;color:inherit;padding:0;min-height:50px}
+#root .health38 .steps38 span,#root .health38 .slot38>span{display:flex;gap:7px;align-items:center;line-height:1.45;font-weight:680;font-size:.9rem}
+#root .health38 .steps38 strong{font:800 clamp(2.625rem,11.5vw,3.875rem)/1.13 var(--ui9);letter-spacing:-.06em}
+#root .health38 .journal38{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 15px;min-height:44px;background:#fff;color:#382174;font-weight:760;font-size:.86rem;border-radius:17px}
+#root .health38 .band38{position:relative;display:grid;grid-template-columns:1.1fr 1fr;margin:8px 12px 12px;background:#201450a8;border:1px solid #ffffff24;border-radius:19px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#root .health38 .band38:after{content:'';position:absolute;left:52.38%;height:52%;width:1px;background:#ffffff3b;top:24%}
+#root .health38 .slot38{text-align:left;padding:13px 17px;display:grid;gap:4px;align-content:center;min-height:72px;color:inherit;position:relative}
+#root .health38 .slot38 b{font-size:1.46rem;font-weight:780;letter-spacing:-.04em;line-height:1.24;overflow-wrap:anywhere}
+#root .health38 .slot38 small{font-size:.85rem;letter-spacing:-.015em;font-weight:550}
+#root .health38 .band38 .slot38 span,#root .health38 .band38 .slot38 small{color:#eeeaff;font-size:.82rem}
+#root .health38 .band38 .slot38 b{font-size:1.36rem}
+#root .health38 .slot38 svg{flex:none;color:var(--signal)}
+#root .slot38-kcal{--signal:#ffb580}
+#root .slot38-move{--signal:#80f8c9}
+#root .slot38-sleep{--signal:#a390ff;--tint38:#eee9ff;--symbol38:#6946c4}
+#root .slot38-water{--signal:#66d1ff;--tint38:#dff4ff;--symbol38:#0c709f}
+#root .slot38-weight{--signal:#fda6bd;--tint38:#ffe8ee;--symbol38:#b93568}
+#root .slot38-mood{--signal:#ffcb71;--tint38:#fff0d7;--symbol38:#ac5e16}
+#root .health38 .daily38{display:flex;flex-direction:column;gap:13px}
+#root .health38 .daily38 h2{font:780 1.25rem/1.4 var(--ui9);letter-spacing:-.035em;margin:0}
+#root .health38 .daily38 small{font-size:.82rem;font-weight:600}
+#root .health38 .stats38{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1;grid-auto-rows:1fr}
+#root .health38 .stats38 .slot38{background:linear-gradient(117deg,color-mix(in srgb,var(--tint38) 46%,var(--paper)),var(--paper));box-shadow:var(--depth29);border:1px solid color-mix(in srgb,var(--symbol38) 12%,var(--paper));border-radius:21px;gap:12px;min-height:104px;padding:16px}
+#root .dark .health38 .stats38 .slot38{background:linear-gradient(118deg,color-mix(in srgb,var(--signal) 9%,var(--paper)),var(--paper));border-color:color-mix(in srgb,var(--signal) 17%,var(--paper))}
+#root .health38 .stats38 .slot38[aria-pressed=true]{border-color:var(--mint)}
+#root .health38 .stats38 .slot38 span{padding-right:14px;font-size:.86rem}
+#root .health38 .stats38 .slot38 span svg{width:30px;height:30px;padding:6px;border-radius:11px;background:var(--tint38);color:var(--symbol38);stroke-width:2.25}
+#root .dark .health38 .stats38 .slot38 span svg{color:var(--signal);background:color-mix(in srgb,var(--signal) 14%,transparent)}
+#root .health38 .stats38 .corner38{color:var(--sub);position:absolute;right:13px;top:17px}
+#root .health38 .choose38{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+#root .health38 .choose38 button{min-height:44px;font-weight:650;color:var(--ink);background:var(--tile);border-radius:14px;padding:8px 12px;font-size:.85rem}
+#root .health38 .choose38 button[aria-pressed=true]{background:var(--nav29);color:var(--on29)}
+#root .health38 .wellGrid23{scroll-margin-top:16px;margin-bottom:18px}
+#root .health38 .phone32>.spread32 h2{font-size:1.08rem}
+#root .health38 .phone32 .connect38[open]>summary{margin-bottom:10px}
+#root .health38 .phone32 .connect38>summary{color:var(--mint);border-top:1px solid var(--line)}
+#root .health38 .phone32>p{margin:5px 0 9px}
+#root .health38 .phone32>p[role=status]{font-size:.8rem}
+#root .health38 .phone32 .kit36{margin-bottom:14px}
+
+@media(max-width:1059px){
+ #root .atlas19 .mast19{min-height:62px;flex-flow:row nowrap;justify-content:space-between;gap:4px;padding-block:8px;margin-bottom:4px}
+ #root .atlas19 .mast19 .action19{gap:4px}
+ #root .atlas19 .mast19 .action19 :is(button,label){min-width:44px;min-height:44px}
+ #root .atlas19 .mast19 .action19 .options29{display:grid;place-items:center;color:var(--mint);background:var(--chip);border-radius:16px}
+ #root .mast19 .settings29{width:min(490px,100%);max-height:92dvh;max-height:calc(100dvh - env(safe-area-inset-top) - 20px);overflow:auto;overscroll-behavior:contain;border-radius:30px 30px 0 0}
+ #root .atlas19 .mast19 .settings29 .shelf32{display:grid;position:static;width:100%;height:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0;margin:0 0 16px;box-shadow:none;border:none;background:none}
+ #root .atlas19 .mast19 .settings29 .shelf32 button{display:flex;flex-direction:row;justify-content:flex-start;width:100%;padding:0 12px;gap:10px;text-align:left;background:var(--tile);font-size:.91rem;min-height:54px;border-radius:16px;font-weight:680;white-space:normal}
+ #root .atlas19 .mast19 .settings29 .shelf32 button[aria-current]{background:var(--chip)}
+ #root .atlas19 .mast19 .settings29 .shelf32 svg{color:var(--mint);width:20px;height:20px}
+ #root .atlas19 .mast19 #nav29{position:fixed;display:grid;top:auto;grid-template-columns:repeat(5,minmax(0,1fr));left:0;bottom:0;width:100%;height:auto;gap:3px;z-index:26;border:0;border-top:1px solid var(--line);border-radius:23px 23px 0 0;padding:7px max(9px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -5px 28px #1715380d}
+ #root .atlas19 .mast19 #nav29 button:not(.extra23){display:flex;flex-flow:column;min-width:0;padding:4px 0;min-height:54px;justify-content:center;gap:4px;align-items:center;font-size:.75rem;letter-spacing:-.01em;color:var(--sub)}
+ #root .atlas19 .mast19 #nav29 button span{display:none}
+ #root .atlas19 .mast19 #nav29 button :is(small,svg){display:block}
+ #root .atlas19 .mast19 #nav29 button small{font:inherit;font-weight:690;color:inherit;white-space:normal}
+ #root .atlas19 .mast19 #nav29 button svg{width:21px;height:21px}
+ #root .atlas19 .mast19 #nav29 button.active{color:var(--mint)}
+ #root .atlas19 .mast19 #nav29 button.active:before{background:var(--chip);border-radius:18px}
+ #root .atlas19 .mast19 #nav29 button.active svg{stroke-width:2.35}
+ #root .atlas19[data-page]{padding-bottom:calc(96px + env(safe-area-inset-bottom));--edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ #root .atlas19 :is(a,button,input,textarea,select,summary){scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}
+ #root .atlas19 .mast19 .settings29 button{scroll-margin:10px}
+ html.standalone22 #root .atlas19 .mast19{padding-top:calc(8px + env(safe-area-inset-top))}
+}
+@media(max-width:790px){
+ #root .healthGrid38{grid-template-columns:1fr}
+ #root .health38 .title38{margin:8px 0 14px}
+ #root .health38 .title38 h1{font-size:clamp(1.9rem,7.8vw,2.35rem)}
+ #root .atlas19 .run38 .sunCopy38{padding:20px 20px 12px;min-height:clamp(167px,45vw,215px)}
+ #root .run38 .sprint38{width:auto;height:75%;right:-2%}
+ #root .health38 .stats38{gap:11px}
+#root .health38 .stats38 .slot38{gap:10px;padding:13px;min-height:99px}
+ #root .health38 .stats38 .slot38 b{font-size:1.32rem}
+ #root .health38 .week38{margin-bottom:15px;gap:min(1vw,6px)}
+ #root .atlas19 .health38 .phone32{padding:16px}
+ #root .atlas19 .health38 .spread32{gap:6px}
+ #root .atlas19 .health38 .phone32 .spread32 button{padding:8px 10px}
+ #root .atlas19 .health38 .phone32>.spread32 h2{font-size:1rem}
+ #root .atlas19 .folio19 .flow31 svg{opacity:.72}
+ #root .atlas19 #content9[data-view="0"] .folio19{border-radius:24px;padding:20px;min-height:222px}
+ #root .atlas19 #content9[data-view="0"] .folio19 h1{font-size:clamp(1.85rem,7.5vw,2.65rem)}
+ #root .atlas19 .folio19 .brief31{font-size:.855rem}
+ #root .atlas19 .folio19 .flow31{--haze:var(--chip)}
+}
+@media(max-width:370px){
+ #root .atlas19[data-page]{--edge:12px}
+ #root .atlas19 .mast19 .action19{gap:0}
+ #root .atlas19 .mast19 .brand{font-size:1.15rem;gap:6px}
+ #root .atlas19 .mast19 .brand img{width:29px}
+ #root .health38 .stats38 .corner38{display:none}
+ #root .health38 .stats38 .slot38 span{padding:0;font-size:.82rem}
+ #root .health38 .stats38 .slot38{padding:11px}
+ #root .health38 .slot38{padding:12px 10px}
+ #root .health38 .band38 .slot38 span{font-size:.76rem;gap:4px}
+ #root .run38 .sprint38{right:-8%;height:72%}
+ #root .health38 .title38 label{font-size:.8rem;padding:0 10px}
+ #root .health38 .title38 p{font-size:.78rem}
+ #root .health38 .week38{margin-inline:-5px;gap:0}
+ #root .atlas19 .mast19 #nav29{padding-inline:4px;gap:0}
+ #root .atlas19 .mast19 #nav29 button:not(.extra23){font-size:.75rem}
+}
+@media(min-width:791px){
+ #root .health38 .week38{background:var(--paper);border-radius:23px;border:1px solid var(--line);padding:6px}
+ #root .health38 .week38 button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:16px}
+ #root .run38 .sprint38{width:68%;top:auto;bottom:24%}
+ #root .run38 .steps38 strong{font-size:clamp(2.75rem,4vw,4rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) #root .atlas19 .health38 :is(.week38 button,.slot38,.journal38,.choose38 button){transition:transform .19s var(--tap38),background-color .24s ease,color .2s ease}
+ body:not(.still) #root .atlas19 .health38 :is(.week38 button,.slot38,.journal38,.choose38 button):active{transform:scale(.96)}
+ body:not(.still) #root .health38 .rush38{animation:sprint38 3.8s ease-in-out infinite alternate}
+ body:not(.still) #root .health38 .sprint38{animation:race38 .65s var(--tap38) backwards}
+ body:not(.still) #root .settings29[open]{animation:sheet38 .28s var(--tap38)}
+ @keyframes sprint38{from{transform:translateX(0);opacity:.85}to{transform:translateX(-20px);opacity:.45}}
+ @keyframes race38{from{transform:translateX(-15%);opacity:0}}
+ @keyframes sheet38{from{transform:translateY(12%);opacity:0}}
+}
+
+#root .atlas19 .health38 .slot38 small{display:inline;margin:0}
+#root .atlas19 .health38 .slot38 b.missing38{font-size:.89rem;font-weight:620;display:inline-flex;gap:4px;align-items:center;color:var(--sub);letter-spacing:0}
+#root .atlas19 .health38 .slot38 b.missing38 svg{color:currentColor}
+#root .atlas19 .health38 .band38 .slot38 b.missing38{color:#fff}
+#root .atlas19 .health38 .steps38[data-long=true] strong{font-size:clamp(2rem,9.5vw,3rem)}
+#root .health38 .band38 .slot38{padding-block:12px}
+#root .atlas19 .health38 .stats38 .slot38{min-height:92px;gap:9px}
+#root .atlas19 .health38 .phone32>details.connect38{border-top:0}
+#root .atlas19 .health38 .run38 .sprint38{height:72%;width:auto;right:-1.8%;top:1%;bottom:auto}
+#root .atlas19 .health38 .run38{container-type:inline-size}
+#root .atlas19 .health38 .run38 .sprint38{max-width:67%}
+@media(max-width:370px){
+ #root .atlas19 .health38 .run38 .sprint38{right:-5%}
+ #root .health38 .journal38{font-size:.8rem;padding-inline:10px}
+}
+@media(min-width:791px){
+ #root .atlas19 .health38 .run38{min-height:296px}
+ #root .atlas19 .health38 .run38 .sprint38{right:1%;height:70%}
+ #root .health38 .sunCopy38{padding-left:28px}
+ #root .health38 .steps38 strong{font-size:3.35rem}
+}
+#root .atlas19 .folio19 .cosmos38,#welcome.atlas19 .cosmos38{background:radial-gradient(ellipse at 90% 110%,#eca4ca 0%,transparent 51%),linear-gradient(125deg,#412b91 8%,#7153d6 65%,#afa1fd);overflow:hidden}
+html[data-night=true] #welcome.atlas19 .cosmos38,#root .atlas19.dark .folio19 .cosmos38{background:radial-gradient(ellipse at 83% 120%,#ac508f,transparent 54%),linear-gradient(115deg,#251e54 12%,#472c8d 73%,#6754bc)}
+#root .atlas19 .folio19 .cosmos38:after,#welcome.atlas19 .cosmos38:after{display:none}
+#root .atlas19 .folio19 .cosmos38 svg,#welcome.atlas19 .cosmos38 svg{position:absolute;mask-image:none;width:auto;height:124%;right:3%;top:-10%;opacity:1;max-width:none}
+#welcome.atlas19 .cosmos38 svg{width:108%;height:110%;right:5%;top:-3%}
+#root .atlas19 #content9[data-view="0"] .folio19 :is(h1,h1 em,.brief31,.mono19){color:#fff}
+#root .atlas19 #content9[data-view="0"] .folio19 h1 em span{color:#ffc484}
+#root .atlas19 #content9[data-view="0"] .folio19 .brief31{color:#f5f2ff}
+#root .atlas19 .folio19 .meta29 :is(summary,.clock29){background:var(--paper);color:var(--ink)}
+@media(max-width:1059px){
+ #root .atlas19 .folio19 .cosmos38 svg{right:-2%;height:108%}
+}
+@media(max-width:740px){
+ #root .atlas19 .folio19 .cosmos38 svg{height:auto;width:54%;max-width:268px;right:-6%;top:8%}
+ #root .atlas19 #content9[data-view="0"] .folio19 .heading29{width:100%}
+ #root .atlas19 #content9[data-view="0"] .folio19 .heading29 h1{max-width:64%;font-size:clamp(1.94rem,8vw,2.38rem);line-height:1.12;text-wrap:balance}
+ #root .atlas19 #content9[data-view="0"] .folio19 .brief31{max-width:72%;font-size:.83rem;line-height:1.45;margin:10px 0 6px}
+ #root .atlas19 .folio19 .meta29{gap:8px}
+ #root .atlas19 .folio19 .meta29 :is(summary,.clock29){padding:0 10px;min-height:48px}
+ #root .atlas19 .folio19 .mono19{min-height:44px}
+ #root .atlas19 #content9[data-view="0"] .folio19{padding:12px 17px 17px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) .twinkle38{animation:glow38 2.8s ease-in-out infinite alternate}
+ @keyframes glow38{to{opacity:.45}}
+}
+
+#root .atlas19 .health38 .run38 .sprint38{right:-1px}
+#root .atlas19 .health38 .slot38 b small{margin-left:3px}
+@media(max-width:370px){
+ #root .atlas19 .health38 .run38 .sprint38{right:-4%}
+ #root .atlas19 .mast19 .action19{gap:0}
+}
+@media(min-width:741px) and (max-width:1059px){
+ #root .atlas19 .mast19 .action19 .desktop29{display:none}
+}
+@media(max-width:740px){
+ #root .atlas19 #content9[data-view="0"] .folio19 .brief31{max-width:62%;text-wrap:balance}
+ #root .atlas19 #content9[data-view="0"] .folio19 .heading29 h1{max-width:61%}
+ #root .atlas19 .health38 .phone32 .spread32 button{min-height:44px}
+}
+@media(max-width:520px){
+ #root .health38 .title38 p{font-size:.84rem}
+ #root .health38 .week38{gap:clamp(0px,100vw - 344px,5px)}
+ #root .atlas19 .health38 .run38 .sunCopy38{padding-left:18px}
+ #root .atlas19 .health38 input{min-width:0}
+}
+@media(max-width:350px){
+ #root .atlas19 .health38 .week38{margin-inline:-7px}
+ #root .atlas19 .mast19 .brand img{width:28px}
+}

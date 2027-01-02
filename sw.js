@@ -3,10 +3,10 @@ const home = new URL(self.registration.scope)
 const offline = `<!doctype html><html lang="vi"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mạch · Ngoại tuyến</title>
+<title>Luma · Ngoại tuyến</title>
 <style>
-:root{color-scheme:light dark;--paper:#f6f4ed;--ink:#1c1c19}
-@media(prefers-color-scheme:dark){:root{--paper:#111214;--ink:#fffaf1}}
+:root{color-scheme:light dark;--paper:#f6f6fc;--ink:#1c1c19}
+@media(prefers-color-scheme:dark){:root{--paper:#10101a;--ink:#fffaf1}}
 body{background:var(--paper);color:var(--ink);margin:0;font:17px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;display:grid;place-items:center;min-height:100svh}
 main{text-align:center;padding:28px;max-width:320px}
 svg{height:60px;display:block;margin:0 auto 16px}
@@ -14,7 +14,13 @@ h1{font-size:30px;letter-spacing:-.04em;margin:18px auto 8px}
 p{margin:0 auto 24px}
 button{font:inherit;padding:12px 28px;background:var(--ink);color:var(--paper);border:none;border-radius:15px;font-weight:650}
 </style></head>
-<body><main><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#073737"/><path d="M16 60h13l8-31 13 43 13-43 8 31h13" fill="none" stroke="#9bf7d1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="26" r="6" fill="#ffb276"/></svg><b>Mạch</b>
+<body><main><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+<defs><linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#9674ff"/><stop offset=".52" stop-color="#7553ed"/><stop offset="1" stop-color="#4325bc"/></linearGradient><linearGradient id="tail" x2=".7" y2=".4"><stop stop-color="#c5a2ff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+<rect width="100" height="100" rx="28" fill="url(#bg)"/>
+<path d="M29 30Q30 18 42 18h11L42 61l-19 6Z" fill="white"/>
+<path d="M23 67Q23 60 35 59l42-7-2 11q-1 9-10 11l-30 5q-13 1-12-12Z" fill="url(#tail)"/>
+<path d="M72 17Q73 30 87 33Q73 34 70 49Q68 35 55 33Q69 31 72 17Z" fill="#ffdb75"/>
+</svg><b>Luma</b>
 <h1>Chưa có kết nối</h1>
 <p>Hãy kết nối Wi-Fi hoặc dữ liệu di động để mở bản tin cá nhân.</p>
 <button type="button" onclick="location.reload()">Thử lại</button></main>
